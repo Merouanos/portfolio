@@ -5,6 +5,7 @@ import { documents } from '../content/documents';
 import { education, experience } from '../content/experience';
 import { sectionNav } from '../content/navigation';
 import { yakPullRequests, yakRepo } from '../content/openSource';
+import { alsoBuilt, portfolioProjects, wenariTraceSteps } from '../content/portfolio';
 import { principles } from '../content/principles';
 import {
   aetherWatchProject,
@@ -27,6 +28,10 @@ const KNOWN_ROUTES = [
 
 const KNOWN_HASH_TARGETS = new Set([
   'work',
+  'wenari',
+  'occibo',
+  'climatecraft',
+  'yak',
   'open-source',
   'about',
   'experience',
@@ -82,6 +87,33 @@ describe('Portfolio content integrity', () => {
       if (pr.issue) expect(pr.issue.url).toBe(`https://github.com/galaxuslabs/yak/issues/${pr.issue.number}`);
       expect(pr.status).toBe('open');
     }
+  });
+
+  it('keeps the evidence index complete and the secondary work concise', () => {
+    expect(portfolioProjects.map((project) => project.id)).toEqual([
+      'wenari',
+      'occibo',
+      'climatecraft',
+      'yak',
+    ]);
+
+    for (const project of portfolioProjects) {
+      expect(project.problem.trim()).not.toBe('');
+      expect(project.work.trim()).not.toBe('');
+      expect(project.result.trim()).not.toBe('');
+      expect(project.bullets.length).toBeLessThanOrEqual(3);
+      expect(project.links.length).toBeGreaterThan(0);
+      expect(existsSync(publicPath(project.image.src))).toBe(true);
+      for (const link of project.links) expectInternalHrefResolves(link.href);
+    }
+
+    expect(wenariTraceSteps).toHaveLength(4);
+    for (const step of wenariTraceSteps) {
+      if (step.image) expect(existsSync(publicPath(step.image.src))).toBe(true);
+    }
+
+    expect(alsoBuilt.map((item) => item.title)).toEqual(['AetherWatch', 'US client landing page']);
+    expect(alsoBuilt.every((item) => item.links.length > 0)).toBe(true);
   });
 
   it('ships every professional document with real PDFs and rendered page previews', () => {

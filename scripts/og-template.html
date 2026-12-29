@@ -4,182 +4,232 @@
     <meta charset="utf-8" />
     <style>
       @font-face {
-        font-family: 'Plus Jakarta Sans';
-        src: url('file:///C:/Users/PC/Desktop/portfolio/public/fonts/plus-jakarta-sans-latin-wght.woff2') format('woff2');
+        font-family: 'Schibsted Grotesk';
+        src: url('../public/fonts/schibsted-grotesk-latin-wght.woff2') format('woff2');
         font-weight: 200 800;
+        font-display: block;
       }
       @font-face {
         font-family: 'JetBrains Mono';
-        src: url('file:///C:/Users/PC/Desktop/portfolio/public/fonts/jetbrains-mono-latin-var.woff2') format('woff2');
+        src: url('../public/fonts/jetbrains-mono-latin-var.woff2') format('woff2');
         font-weight: 100 800;
+        font-display: block;
       }
 
-      * { box-sizing: border-box; margin: 0; padding: 0; }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
       body {
         width: 1200px;
         height: 630px;
         overflow: hidden;
-        background-color: #f7f5ef;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
-        color: #20211f;
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        background: #f7f9fc;
+        color: #111827;
+        font-family: 'Schibsted Grotesk', Arial, sans-serif;
       }
+
       .card {
-        position: relative;
         display: grid;
-        grid-template-columns: 1fr 360px;
-        gap: 48px;
+        grid-template-columns: minmax(0, 1.08fr) minmax(420px, 0.92fr);
+        align-items: center;
+        gap: 56px;
         width: 1200px;
         height: 630px;
-        padding: 54px 60px 46px;
+        padding: 52px 60px 76px;
       }
+
+      .copy {
+        align-self: center;
+      }
+
       .eyebrow {
-        display: inline-flex;
+        display: flex;
         align-items: center;
-        gap: 12px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 13px;
-        font-weight: 500;
-        letter-spacing: 2.1px;
-        text-transform: uppercase;
-        color: #9f3c16;
+        gap: 10px;
+        color: #1d4ed8;
+        font-size: 16px;
+        font-weight: 650;
+        line-height: 1.4;
       }
-      .eyebrow::before { content: ''; width: 26px; height: 1px; background: #9f3c16; }
+
+      .eyebrow::before {
+        width: 9px;
+        height: 9px;
+        background: #1d4ed8;
+        content: '';
+      }
+
       h1 {
+        max-width: 10ch;
         margin-top: 26px;
-        font-family: 'Plus Jakarta Sans', sans-serif;
-        font-size: 72px;
-        font-weight: 500;
-        line-height: 1.03;
-        letter-spacing: -1.9px;
-        color: #20211f;
+        font-size: 62px;
+        font-weight: 650;
+        letter-spacing: -3.9px;
+        line-height: 0.99;
       }
+
       .intro {
-        margin-top: 24px;
-        max-width: 560px;
+        max-width: 540px;
+        margin-top: 22px;
+        color: #46536a;
         font-size: 19px;
-        line-height: 1.62;
-        color: #555651;
+        line-height: 1.5;
       }
-      .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; }
-      .chip {
-        padding: 7px 12px;
-        border: 1px solid #d4d0c5;
-        border-radius: 3px;
-        background: #fcfbf7;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 12.5px;
-        color: #20211f;
-      }
-      .chip strong { color: #9f3c16; font-weight: 600; }
-      .chips .sage { background: #e3ece7; border-color: #c3d5cb; color: #163324; }
-      .foot {
+
+      .status {
         position: absolute;
         left: 60px;
-        right: 60px;
-        bottom: 34px;
+        bottom: 36px;
         display: flex;
         align-items: center;
+        gap: 10px;
+        color: #46536a;
+        font-size: 14px;
+        line-height: 1.4;
+      }
+
+      .status strong {
+        color: #111827;
+        font-weight: 650;
+      }
+
+      .rule {
+        width: 1px;
+        height: 14px;
+        background: #aab6c8;
+      }
+
+      .index {
+        align-self: center;
+        border-top: 1px solid #aab6c8;
+        border-bottom: 1px solid #aab6c8;
+        background: #ffffff;
+      }
+
+      .index-heading {
+        display: flex;
+        align-items: baseline;
         justify-content: space-between;
-        padding-top: 16px;
-        border-top: 1px solid #d4d0c5;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 12.5px;
-        letter-spacing: 0.4px;
-        color: #555651;
+        gap: 10px;
+        padding: 13px 15px 11px;
+        border-bottom: 1px solid #d7deea;
       }
-      .place { display: inline-flex; align-items: center; gap: 9px; color: #20211f; }
-      .flag { width: 23px; height: 15.3px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(32,33,31,.18); }
-      .portrait {
-        position: relative;
-        align-self: stretch;
-        display: flex;
+
+      .index-heading strong {
+        font-size: 15px;
+        font-weight: 650;
+        letter-spacing: -0.15px;
+      }
+
+      .index-heading span {
+        color: #46536a;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 72px minmax(0, 1fr);
         align-items: center;
-        justify-content: center;
-        padding: 12px;
-        margin-top: 2px;
-        border: 1px solid #d4d0c5;
-        border-radius: 10px;
-        background: #fcfbf7;
-        box-shadow: 0 26px 50px -34px rgba(32, 33, 31, 0.45);
+        gap: 13px;
+        min-height: 84px;
+        padding: 9px 14px;
+        border-bottom: 1px solid #d7deea;
       }
-      .portrait img {
-        width: 100%;
-        height: 100%;
+
+      .row:last-child {
+        border-bottom: 0;
+      }
+
+      .row img {
+        display: block;
+        width: 72px;
+        height: 57px;
+        border: 1px solid #d7deea;
         object-fit: cover;
-        border: 1px solid #d4d0c5;
-        border-radius: 6px;
       }
-      .badge {
+
+      .project {
+        color: #111827;
+        font-size: 16px;
+        font-weight: 680;
+        letter-spacing: -0.35px;
+        line-height: 1.25;
+      }
+
+      .result {
+        margin-top: 4px;
+        color: #46536a;
+        font-size: 12.5px;
+        line-height: 1.35;
+      }
+
+      .site {
         position: absolute;
-        left: -28px;
-        bottom: 34px;
-        display: flex;
-        flex-direction: column;
-        gap: 3px;
-        padding: 12px 16px 13px;
-        border: 1px solid #d4d0c5;
-        border-left: 2px solid #c85a32;
-        border-radius: 0 6px 6px 0;
-        background: #f0ede4;
-        box-shadow: 0 14px 28px -20px rgba(32, 33, 31, 0.5);
-      }
-      .badge span:first-child {
+        right: 60px;
+        bottom: 36px;
+        color: #1d4ed8;
         font-family: 'JetBrains Mono', monospace;
-        font-size: 10.5px;
-        letter-spacing: 1.2px;
-        text-transform: uppercase;
-        color: #9f3c16;
-      }
-      .badge span:last-child {
-        font-family: 'Plus Jakarta Sans', sans-serif;
-        font-size: 20px;
-        font-weight: 500;
-        color: #20211f;
+        font-size: 12px;
+        letter-spacing: 0.15px;
       }
     </style>
   </head>
   <body>
-    <div class="card">
-      <div>
+    <main class="card">
+      <section class="copy">
         <p class="eyebrow">Merouane Belmokhtar · Full-Stack Product Engineer</p>
-        <h1>I build products<br />and the systems<br />behind them.</h1>
+        <h1>I build full-stack products and keep them running.</h1>
         <p class="intro">
-          Full-stack product engineering, from the first data model through launch and the work
-          that follows.
+          From a money tracker built solo to production engineering and Rust compiler fixes — with
+          proof you can open.
         </p>
-        <div class="chips">
-          <span class="chip"><strong>Wenari</strong> · Web &amp; Google Play</span>
-          <span class="chip">IndieKidz · ~83% smaller exports</span>
-          <span class="chip sage">Yak · 2 open Rust/SWC PRs</span>
-        </div>
-      </div>
+      </section>
 
-      <div class="portrait">
-        <img
-          src="file:///C:/Users/PC/Desktop/portfolio/public/images/wenari-screen-01.webp"
-          alt=""
-        />
-        <div class="badge">
-          <span>Flagship product</span>
-          <span>Wenari · 0 → 1</span>
+      <section class="index" aria-label="Selected work">
+        <div class="index-heading">
+          <strong>Selected work</strong>
+          <span>PRODUCT · PRODUCTION · OPEN SOURCE</span>
         </div>
-      </div>
+        <div class="row">
+          <img src="../public/images/wenari-screen-01.webp" alt="" />
+          <div>
+            <p class="project">Wenari</p>
+            <p class="result">Built solo · web app and Google Play</p>
+          </div>
+        </div>
+        <div class="row">
+          <img src="../public/images/occibo-story-example-720.webp" alt="" />
+          <div>
+            <p class="project">Occibo / IndieKidz</p>
+            <p class="result">Asset ZIPs: ~860 MB → ~150 MB</p>
+          </div>
+        </div>
+        <div class="row">
+          <img src="../public/images/climatecraft-gameplay-640.webp" alt="" />
+          <div>
+            <p class="project">ClimateCraft</p>
+            <p class="result">400+ organic downloads · sole developer</p>
+          </div>
+        </div>
+        <div class="row">
+          <img src="../public/images/yak-pr-871-code.svg" alt="" />
+          <div>
+            <p class="project">Yak</p>
+            <p class="result">Two open Rust / SWC pull requests</p>
+          </div>
+        </div>
+      </section>
 
-      <div class="foot">
-        <span class="place">
-          <svg class="flag" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
-            <rect width="900" height="600" fill="#fff" />
-            <path fill="#006233" d="M0 0h450v600H0z" />
-            <path
-              fill="#d21034"
-              d="M579.904 225a150 150 0 1 0 0 150 120 120 0 1 1 0-150M585.676 300 450 255.916l83.853 115.413v-142.658L450 344.084z"
-            />
-          </svg>
-          Blida, Algeria · UTC+1 · Remote roles &amp; B2B
-        </span>
-        <span>merouanos.com</span>
-      </div>
-    </div>
+      <p class="status">
+        <strong>Blida, Algeria · UTC+1</strong>
+        <span class="rule" aria-hidden="true"></span>
+        Open to remote roles and B2B contracts
+      </p>
+      <p class="site">merouanos.com</p>
+    </main>
   </body>
 </html>

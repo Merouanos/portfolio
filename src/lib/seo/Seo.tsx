@@ -51,8 +51,8 @@ function upsertRobots(content: string | null): void {
 }
 
 /**
- * Keeps document metadata in sync with the active route in this client-rendered app.
- * Static markup in index.html carries the homepage defaults for crawlers and social scrapers.
+ * Keeps metadata in sync during client-side navigation. The same metadata is emitted
+ * into each route's static HTML during the production prerender step.
  */
 export function Seo({
   title,

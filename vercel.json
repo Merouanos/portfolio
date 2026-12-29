@@ -1,11 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [
-    {
-      "source": "/:path((?!assets/|images/|documents/|fonts/|favicon|robots\\.txt|sitemap\\.xml|site\\.webmanifest|og-image).*)",
-      "destination": "/index.html"
-    }
-  ],
   "headers": [
     {
       "source": "/assets/(.*)",
