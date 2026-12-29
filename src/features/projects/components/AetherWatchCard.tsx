@@ -9,6 +9,7 @@ import styles from './SelectedWork.module.css';
 
 export function AetherWatchCard() {
   const project = aetherWatchProject;
+  const systemFlow = project.systemFlow ?? [];
 
   return (
     <m.article
@@ -19,18 +20,17 @@ export function AetherWatchCard() {
       viewport={VIEWPORT}
       aria-labelledby="project-aetherwatch-title"
     >
-      <figure className={cx(styles.media, styles.ratio169)}>
-        <img
-          src={project.image.src}
-          srcSet={project.image.srcSet}
-          sizes="(max-width: 900px) 92vw, 38vw"
-          width={project.image.width}
-          height={project.image.height}
-          alt={project.image.alt}
-          loading="lazy"
-          decoding="async"
-        />
-      </figure>
+      <div className={styles.systemMap}>
+        <p className={styles.systemMapLabel}>Architecture at a glance</p>
+        <ol className={styles.systemFlow} aria-label={`${project.name} data flow`}>
+          {systemFlow.map((step, index) => (
+            <li key={step}>
+              <span className={cx(styles.systemIndex, 'num')}>0{index + 1}</span>
+              <span className={styles.systemStep}>{step}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
 
       <div className={styles.intro}>
         <div className={styles.metaRow}>

@@ -27,8 +27,7 @@ export function ContactSection() {
             <li className={styles.fact}>
               <AlgerianFlag className={styles.flag} decorative />
               <span>
-                Blida, Algeria · <span className={cx('num', styles.time)}>{localTime}</span> CET
-                (UTC+1)
+                Blida, Algeria · <span className={cx('num', styles.time)}>{localTime}</span> UTC+1
               </span>
             </li>
             <li className={styles.fact}>

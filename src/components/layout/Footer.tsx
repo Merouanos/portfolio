@@ -22,7 +22,7 @@ export function Footer() {
             <p className={styles.location}>
               <AlgerianFlag className={styles.flag} decorative />
               <span>
-                Blida, Algeria · <span className="num">{localTime}</span> CET (UTC+1)
+                Blida, Algeria · <span className="num">{localTime}</span> UTC+1
               </span>
             </p>
           </div>

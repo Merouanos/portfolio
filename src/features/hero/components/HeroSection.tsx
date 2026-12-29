@@ -1,60 +1,44 @@
 import { AlgerianFlag } from '../../../components/ui/AlgerianFlag';
 import { Badge } from '../../../components/ui/Badge';
 import { ButtonLink } from '../../../components/ui/Button';
+import { Icon } from '../../../components/ui/Icon';
 import { AppLink } from '../../../components/ui/Link';
 import { highlights, profile } from '../../../content/profile';
 import { cx } from '../../../lib/utils/cx';
-import { HeroArtifact } from './HeroArtifact';
-import { InterestExplorer } from './InterestExplorer';
 import styles from './HeroSection.module.css';
 
-/**
- * Hero entrance is choreographed with CSS animations (not Motion) so above-the-fold
- * content paints immediately from the document stylesheet — independent of any
- * asynchronously loaded animation runtime.
- */
 export function HeroSection() {
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
       <div className={cx('container', styles.inner)}>
         <div className={styles.copy}>
-          <div className={cx(styles.metaRow, styles.animRise)} style={{ animationDelay: '20ms' }}>
-            <span className="eyebrow">{profile.heroEyebrow}</span>
+          <p className={cx('eyebrow', styles.eyebrow)}>{profile.heroEyebrow}</p>
+          <h1 id="hero-title" className={cx('display-xl', styles.title)}>
+            {profile.heroTitle}
+          </h1>
+          <p className={cx('lead', styles.intro)}>{profile.heroIntro}</p>
+
+          <div className={styles.metaRow}>
             <span className={styles.metaItem}>
               <AlgerianFlag className={styles.flag} decorative />
-              <span>Blida, Algeria · CET (UTC+1)</span>
+              <span>{profile.location.label} · {profile.location.utcOffset}</span>
             </span>
-            <Badge tone="sage" dot pulse>
-              Open to remote roles &amp; B2B contracts
+            <Badge tone="sage" dot className={styles.availability}>
+              {profile.availability}
             </Badge>
           </div>
 
-          <h1 id="hero-title" className={cx('display-xl', styles.title)} aria-label={profile.heroTitle}>
-            {profile.heroTitleLines.map((line, index) => (
-              <span key={line} className={styles.titleLine}>
-                <span
-                  className={styles.titleLineInner}
-                  style={{ animationDelay: `${80 + index * 75}ms` }}
-                >
-                  {line}
-                </span>
-              </span>
-            ))}
-          </h1>
-
-          <p
-            className={cx('lead', styles.intro, styles.animRise)}
-            style={{ animationDelay: '340ms' }}
-          >
-            {profile.heroIntro}
+          <p className={styles.stack}>
+            <span className={styles.stackLabel}>Core stack</span>
+            <span>TypeScript · React · React Native · Node.js · PostgreSQL</span>
           </p>
 
-          <div className={cx(styles.actions, styles.animRise)} style={{ animationDelay: '420ms' }}>
+          <div className={styles.actions}>
             <ButtonLink to="/#work" size="lg" variant="primary" iconEnd="arrow-down">
-              Explore my work
+              Selected work
             </ButtonLink>
             <ButtonLink to="/#contact" size="lg" variant="secondary">
-              Get in touch
+              Let’s talk
             </ButtonLink>
             <ButtonLink
               to={profile.cvHref}
@@ -63,45 +47,48 @@ export function HeroSection() {
               iconStart="download"
               download="Merouane-Belmokhtar-CV.pdf"
             >
-              Download CV (PDF)
+              Download CV
             </ButtonLink>
           </div>
 
           <ul className={styles.proof} aria-label="Selected proof points">
-            {highlights.map((item, index) => (
-              <li
-                key={item.kicker}
-                className={styles.animRise}
-                style={{ animationDelay: `${500 + index * 70}ms` }}
-              >
-                <AppLink to={item.href} className={styles.proofCard}>
+            {highlights.map((item) => (
+              <li key={item.kicker}>
+                <AppLink to={item.href} className={styles.proofLink}>
                   <span className={styles.proofKicker}>{item.kicker}</span>
-                  <span className={styles.proofText}>{item.text}</span>
+                  <span className={styles.proofText}>
+                    {item.text}
+                    <Icon name="arrow-up-right" size={14} />
+                  </span>
                 </AppLink>
               </li>
             ))}
           </ul>
-
-          <div
-            className={cx(styles.animRise, styles.explorerWrap)}
-            style={{ animationDelay: '660ms' }}
-          >
-            <InterestExplorer />
-          </div>
         </div>
 
-        <div className={styles.visual}>
-          <div className={styles.visualIn} style={{ animationDelay: '120ms' }}>
-            <HeroArtifact />
+        <figure className={styles.visual}>
+          <div className={styles.visualFrame}>
+            <img
+              className={styles.visualImage}
+              src="/images/wenari-wide-1280.webp"
+              srcSet="/images/wenari-wide-800.webp 800w, /images/wenari-wide-1024.webp 1024w, /images/wenari-wide-1280.webp 1280w"
+              sizes="(max-width: 900px) 92vw, 42vw"
+              width={1280}
+              height={720}
+              alt="Wenari store artwork showing the home and spending screens side by side."
+              fetchPriority="high"
+              decoding="async"
+            />
           </div>
-
-          <blockquote
-            className={cx(styles.quote, styles.animFade)}
-            style={{ animationDelay: '480ms' }}
-          >
-            <p>“{profile.quote}”</p>
-          </blockquote>
-        </div>
+          <figcaption className={styles.visualCaption}>
+            <span>
+              <span className={styles.visualIndex}>01 /</span> Wenari · solo-built, publicly released
+            </span>
+            <AppLink to="/work/wenari" className={styles.visualLink}>
+              Case study <Icon name="arrow-right" size={15} />
+            </AppLink>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

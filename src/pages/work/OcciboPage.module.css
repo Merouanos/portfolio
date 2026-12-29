@@ -27,6 +27,33 @@
   text-wrap: pretty;
 }
 
+.productStatusNote {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 1.35rem;
+  padding: 0.85rem 1rem;
+  border-left: 2px solid var(--color-sage);
+  background: var(--color-sage-container);
+}
+
+.statusNoteLabel {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-sage);
+}
+
+.productStatusNote p {
+  max-width: 84ch;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-on-sage-container);
+}
+
 .letterNote {
   display: flex;
   flex-direction: column;

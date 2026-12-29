@@ -50,7 +50,7 @@ export function Header() {
             Merouane Belmokhtar
           </AppLink>
           <Badge tone="outline" dot pulse className={styles.statusBadge}>
-            CET · Remote
+            UTC+1 · Remote
           </Badge>
         </div>
 

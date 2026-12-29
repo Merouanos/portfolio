@@ -72,7 +72,7 @@ describe('Portfolio content integrity', () => {
     for (const project of projects) {
       expectInternalHrefResolves(project.caseStudy.href);
       for (const link of project.externalLinks) expectInternalHrefResolves(link.href);
-      expect(existsSync(publicPath(project.image.src))).toBe(true);
+      if (project.image) expect(existsSync(publicPath(project.image.src))).toBe(true);
     }
     for (const link of freelanceWork.links) expectInternalHrefResolves(link.href);
 

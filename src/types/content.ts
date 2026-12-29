@@ -88,21 +88,6 @@ export interface BeyondCodeCard {
   };
 }
 
-export interface Interest {
-  id: string;
-  label: string;
-  note: string;
-}
-
-export interface Hotspot {
-  id: string;
-  index: string;
-  label: string;
-  note: string;
-  x: number;
-  y: number;
-}
-
 export interface DocumentPage {
   label: string;
   src: string;
@@ -160,13 +145,15 @@ export interface ProjectHighlight {
   points: string[];
   stackLabel: string;
   statusLabel: string;
-  image: {
+  image?: {
     src: string;
     srcSet: string;
     width: number;
     height: number;
     alt: string;
   };
+  imageNote?: string;
+  systemFlow?: string[];
   caseStudy: {
     label: string;
     href: string;

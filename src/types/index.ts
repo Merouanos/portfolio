@@ -9,8 +9,6 @@ export type {
   ExperienceEntry,
   Fact,
   FlowStep,
-  Hotspot,
-  Interest,
   LanguageSkill,
   LinkedInRecommendation,
   Metric,

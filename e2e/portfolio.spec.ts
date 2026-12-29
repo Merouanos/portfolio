@@ -11,7 +11,7 @@ test.describe('Homepage and project navigation', () => {
     await page.goto('/');
 
     await expect(
-      page.getByRole('heading', { level: 1, name: /Curious by nature/ }),
+      page.getByRole('heading', { level: 1, name: /build products and the systems behind them/i }),
     ).toBeVisible();
     await expect(page).toHaveTitle('Merouane Belmokhtar — Full-Stack Product Engineer');
 
@@ -26,10 +26,34 @@ test.describe('Homepage and project navigation', () => {
       await expect(page.locator(`#${id}`)).toBeAttached();
     }
 
-    // The hero location includes the Algerian flag SVG rendered next to accessible text.
     const hero = page.locator('main section').first();
     await expect(hero.locator('svg[viewBox="0 0 900 600"]')).toBeVisible();
-    await expect(hero.getByText('Blida, Algeria · CET (UTC+1)')).toBeVisible();
+    await expect(hero.getByText('Blida, Algeria · UTC+1')).toBeVisible();
+    await expect(hero.getByText('Open to remote roles & B2B contracts')).toBeVisible();
+    await expect(hero.getByText(/TypeScript · React · React Native · Node\.js · PostgreSQL/)).toBeVisible();
+    await expect(hero.getByRole('link', { name: 'Selected work' })).toBeVisible();
+    await expect(hero.getByRole('link', { name: 'Let’s talk' })).toBeVisible();
+    await expect(hero.getByRole('link', { name: 'Download CV' })).toHaveAttribute(
+      'download',
+      'Merouane-Belmokhtar-CV.pdf',
+    );
+    await expect(hero.getByRole('link', { name: /2 open pull requests/i })).toHaveAttribute(
+      'href',
+      '/open-source/yak',
+    );
+
+    const heroImage = hero.getByRole('img', { name: /Wenari store artwork/i });
+    await expect(heroImage).toBeVisible();
+    await expect.poll(() => heroImage.evaluate((image: HTMLImageElement) => image.naturalWidth))
+      .toBeGreaterThan(0);
+
+    const viewport = page.viewportSize();
+    expect(viewport).not.toBeNull();
+    for (const name of ['Selected work', 'Let’s talk', 'Download CV']) {
+      const box = await hero.getByRole('link', { name, exact: true }).boundingBox();
+      expect(box).not.toBeNull();
+      if (box && viewport) expect(box.y + box.height).toBeLessThan(viewport.height);
+    }
 
     expect(errors).toEqual([]);
   });
@@ -47,14 +71,23 @@ test.describe('Homepage and project navigation', () => {
       'aria-current',
       'location',
     );
-    await expect
-      .poll(async () =>
-        page.evaluate(() => {
-          const section = document.getElementById('open-source');
-          return section ? Math.round(section.getBoundingClientRect().top) : 99999;
-        }),
-      )
-      .toBeGreaterThan(60);
+    await page.waitForFunction(
+      async () => {
+        const section = document.getElementById('open-source');
+        if (!section) return false;
+
+        const top = section.getBoundingClientRect().top;
+        if (top <= 60 || top >= 120) return false;
+
+        const scrollY = window.scrollY;
+        await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+        const nextScrollY = window.scrollY;
+        await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+        return Math.abs(nextScrollY - scrollY) < 1 && Math.abs(window.scrollY - nextScrollY) < 1;
+      },
+      undefined,
+      { timeout: 10_000 },
+    );
 
     const sectionTop = await page.evaluate(() => {
       const section = document.getElementById('open-source');
@@ -133,7 +166,9 @@ test.describe('Homepage and project navigation', () => {
     ).toBeVisible();
     await page.getByRole('link', { name: 'Back to the homepage' }).click();
     await expect(page).toHaveURL(/\/$/);
-    await expect(page.getByRole('heading', { level: 1, name: /Curious by nature/ })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { level: 1, name: /build products and the systems behind them/i }),
+    ).toBeVisible();
   });
 });
 
@@ -187,11 +222,12 @@ test.describe('Contact and documents', () => {
 
     // Wenari links: live web app + Play Store, and a phone number in contact.
     await page.goto('/');
-    await expect(page.getByRole('link', { name: /Open the web app/i }).first()).toHaveAttribute(
+    const wenariWork = page.locator('#work');
+    await expect(wenariWork.getByRole('link', { name: /Open the web app/i })).toHaveAttribute(
       'href',
       'https://wenari-mobile.vercel.app/',
     );
-    await expect(page.getByRole('link', { name: /Google Play/i }).first()).toHaveAttribute(
+    await expect(wenariWork.getByRole('link', { name: /Google Play/i })).toHaveAttribute(
       'href',
       'https://play.google.com/store/apps/details?id=com.wenari.app',
     );
@@ -231,7 +267,7 @@ test.describe('Contact and documents', () => {
 
     // Download CV triggers a file download with a clean filename.
     const downloadPromise = page.waitForEvent('download');
-    await page.getByRole('link', { name: 'Download CV (PDF)', exact: true }).click();
+    await page.locator('#contact').getByRole('link', { name: 'Download CV', exact: true }).click();
     const download = await downloadPromise;
     expect(download.suggestedFilename()).toBe('Merouane-Belmokhtar-CV.pdf');
   });
@@ -252,10 +288,11 @@ test.describe('Contact and documents', () => {
     await disclosure.click();
     await expect(page.getByText('Mobile client → API → ledger')).toBeVisible();
 
-    const tabs = page.getByRole('tab');
-    await tabs.nth(2).click();
-    await expect(page.getByRole('tabpanel')).toContainText('Rust and SWC inside Yak');
+    await page.getByRole('link', { name: /2 open pull requests/i }).click();
+    await expect(page).toHaveURL(/\/open-source\/yak$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Yak' })).toBeVisible();
 
+    await page.goto('/');
     await page.locator('#recognition').scrollIntoViewIfNeeded();
     await page.getByRole('button', { name: /Preview Internship Certificate/i }).click();
     await expect(page.getByRole('dialog', { name: 'Internship Certificate' })).toBeVisible();

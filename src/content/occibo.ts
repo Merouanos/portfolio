@@ -1,14 +1,14 @@
 import type { CaseLink, FlowStep } from '../types';
 
 export const occiboHero = {
-  eyebrow: 'Case study · Production SaaS',
+  eyebrow: 'Case study · Product engineering',
   title: 'Occibo Studio',
-  lede: 'Production engineering on an AI-powered SaaS for personalised children’s books — cutting asset exports by about 83%, establishing observability and making destructive workflows safer.',
+  lede: 'Full-stack engineering work on IndieKidz’s personalised children’s-book platform — reducing asset exports by about 83%, adding observability and making destructive workflows safer.',
   meta: [
     { label: 'Role', value: 'Full-Stack Developer Intern' },
     { label: 'Company', value: 'IndieKidz GmbH · Berlin (Remote)' },
     { label: 'Timeline', value: '11 Sep — 10 Dec 2026 · Part-time, up to 20 h/week' },
-    { label: 'Scope', value: 'Frontend · Backend · APIs · Auth · Observability · CI/CD' },
+    { label: 'Scope', value: 'Frontend · Backend · APIs · Auth · Observability · Delivery' },
   ],
   metrics: [
     { value: '~83%', label: 'smaller asset export archives' },
@@ -20,24 +20,24 @@ export const occiboHero = {
     { label: 'See the signed records', href: '/#recognition', external: false },
   ] satisfies CaseLink[],
   image: {
-    src: '/images/work-occibo-1376.webp',
-    srcSet:
-      '/images/work-occibo-720.webp 720w, /images/work-occibo-1024.webp 1024w, /images/work-occibo-1376.webp 1376w',
-    width: 1376,
-    height: 768,
-    alt: 'Illustrative concept of the Occibo children’s book editor on a tablet, showing a fox illustration across a story spread.',
-    caption:
-      'Illustrative concept of the Occibo editor — not a screenshot of the production application.',
+    src: '/images/occibo-story-example-1200.webp',
+    srcSet: '/images/occibo-story-example-720.webp 720w, /images/occibo-story-example-1200.webp 1200w',
+    width: 1200,
+    height: 800,
+    alt: 'An illustrated fox story spread from an official Occibo public story example.',
+    caption: 'Official Occibo story artwork for product context — not a screenshot of my implementation.',
   },
 };
 
 export const occiboContext = {
   eyebrow: '01 · Context',
-  title: 'A live product with real users and real failure modes.',
+  title: 'Engineering beyond the happy path.',
   paragraphs: [
-    'Occibo is IndieKidz’s AI-powered SaaS platform for creating personalised children’s books. I joined the Berlin-based team as a part-time Full-Stack Developer Intern, working remotely for up to 20 hours a week from September to December 2026.',
-    'The work spanned frontend and backend features, API implementation, production configuration and deployment automation. Just as importantly, it included the unglamorous parts of a live product: monitoring, safer background jobs, authentication flows and defects that only appear in production.',
+    'Occibo is IndieKidz’s platform for creating personalised children’s books. I joined the Berlin-based team as a part-time Full-Stack Developer Intern, working remotely for up to 20 hours a week from September to December 2026.',
+    'My work crossed frontend and backend features, APIs, production configuration and delivery automation. Some of the most valuable changes were operational: monitoring, safer background jobs, authentication flows and production defects that needed careful investigation.',
   ],
+  productStatusNote:
+    'The public Occibo site currently describes the product as in development/internal testing. This case study documents my engineering work and does not imply general public availability.',
 };
 
 export const occiboWork = [

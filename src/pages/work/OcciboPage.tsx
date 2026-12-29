@@ -22,9 +22,9 @@ import styles from './OcciboPage.module.css';
 const seoJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Occibo Studio — production SaaS engineering case study',
+  headline: 'Occibo Studio — product engineering case study',
   description:
-    'Full-stack internship at IndieKidz GmbH: ~83% asset ZIP reduction, Grafana monitoring from scratch, safer background deletion and production authentication work on Occibo.',
+    'Full-stack internship at IndieKidz GmbH: ~83% smaller asset ZIPs, Grafana monitoring, safer background deletion and authentication work on Occibo.',
   author: {
     '@type': 'Person',
     name: 'Merouane Belmokhtar',
@@ -62,8 +62,8 @@ export default function OcciboPage() {
   return (
     <>
       <Seo
-        title="Occibo Studio case study — production SaaS"
-        description="Full-stack internship at IndieKidz GmbH: ~83% asset ZIP reduction, Grafana from scratch, safer background deletion and production auth on Occibo."
+        title="Occibo Studio case study — product engineering"
+        description="Full-stack internship at IndieKidz GmbH: ~83% smaller asset ZIPs, Grafana monitoring, safer background deletion and authentication work on Occibo."
         path="/work/occibo"
         type="article"
         jsonLd={seoJsonLd}
@@ -103,12 +103,16 @@ export default function OcciboPage() {
               </p>
             </aside>
           </div>
+          <aside className={styles.productStatusNote} aria-label="Public product status">
+            <span className={styles.statusNoteLabel}>Public product status</span>
+            <p>{occiboContext.productStatusNote}</p>
+          </aside>
         </CaseSection>
 
         <CaseSection
           eyebrow="02 · What I changed"
           title="Six contributions across the stack."
-          intro="The work spanned frontend, backend and APIs, plus the production plumbing that keeps a SaaS reliable after a feature ships."
+          intro="Frontend, backend and APIs, alongside delivery infrastructure, observability and safer failure paths."
         >
           <m.ol
             className={styles.workGrid}

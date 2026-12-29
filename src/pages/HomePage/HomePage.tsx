@@ -5,7 +5,7 @@ import { Seo } from '../../lib/seo/Seo';
 
 const title = 'Merouane Belmokhtar — Full-Stack Product Engineer';
 const description =
-  'Full-Stack Product Engineer in Blida, Algeria. Founder of Wenari (live on the web and Google Play), production SaaS engineering at IndieKidz Berlin, and open-source compiler work.';
+  'Full-Stack Product Engineer in Blida, Algeria (UTC+1). Founder of Wenari, with production engineering experience at IndieKidz and open Rust/SWC compiler work.';
 
 /** Below-the-fold chapters load in their own chunk immediately after first paint. */
 const BelowFold = lazy(() => import('./BelowFold'));

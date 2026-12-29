@@ -57,7 +57,7 @@ export default function WenariPage() {
         next={{
           label: 'Next case study',
           title: 'Occibo Studio',
-          meta: 'Production SaaS · IndieKidz GmbH · Berlin, remote',
+          meta: 'Full-stack internship · IndieKidz GmbH · Berlin, remote',
           href: '/work/occibo',
         }}
       >

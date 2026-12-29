@@ -2,7 +2,7 @@
 
 Production portfolio for **Merouane Belmokhtar**, Full-Stack Product Engineer — live at [merouanos.com](https://merouanos.com).
 
-An editorial-meets-engineering-journal portfolio built with React, TypeScript, Vite, React Router and Motion. It pairs a complete professional overview on the homepage with dedicated case-study pages for Wenari, Occibo Studio, ClimateCraft and Yak.
+A warm, product-led portfolio built with React, TypeScript, Vite, React Router and Motion. The first screen establishes the role, core stack, location, availability and direct paths to work, contact and CV; the rest documents shipped products, production engineering and compiler contributions.
 
 ---
 
@@ -22,7 +22,7 @@ Quality gates:
 ```bash
 npm run typecheck  # tsc --noEmit (strict)
 npm run lint       # eslint . (TypeScript, hooks, jsx-a11y)
-npm run test       # Vitest + Testing Library (22 tests)
+npm run test       # Vitest + Testing Library (23 tests)
 npm run build      # production build
 npm run verify     # typecheck + lint + unit tests + build
 
@@ -44,7 +44,7 @@ npm run og                         # regenerate public/og-image.png with Playwri
 | Routing | **React Router 7** (`createBrowserRouter`) | Real URLs, back/forward, hash-section navigation, 404 route. |
 | Styling | **Design tokens + CSS Modules** | Precise editorial typography and grid control with zero CSS-in-JS runtime. Tokens live in `src/styles/tokens.css`. |
 | Typography | **Fraunces** (display serif) + **DM Sans** (UI/body) + **JetBrains Mono** (technical accents) | Warmer, friendlier and easier to read than the earlier Playfair/Poppins pairing. Self-hosted latin variable subsets, `font-display: swap`. |
-| Motion | **motion/react** (`LazyMotion` + `m`) + CSS | Animation features stream in a separate 24 KB gzip chunk; above-the-fold hero choreography is pure CSS so LCP never waits on JS. |
+| Motion | **motion/react** (`LazyMotion` + `m`) + CSS | Scroll reveals and interactive motion use an async 24 KB gzip feature chunk; the hero renders synchronously without an entrance animation. |
 | Content | Typed data modules under `src/content/` | Sections render from typed records; adding a role, recommendation, document or project entry is a data edit. |
 | State | Local component state + hooks only | No global state library; no fake contact form (direct email, phone and clipboard copy instead). |
 | Testing | Vitest + Testing Library + Playwright + axe-core | Unit/component behaviour, desktop + mobile browser flows, automated WCAG 2.2 AA scans. |
@@ -58,30 +58,19 @@ npm run og                         # regenerate public/og-image.png with Playwri
 
 ### Code splitting & performance strategy
 
-- **All case-study routes are eager in the main bundle** so cold deep links render immediately (mobile case-study Performance: 98).
-- **Homepage below-the-fold chapters** (`OpenSource`, `about` / philosophy, experience, capabilities, `BeyondCode`, `Recognition`, `Contact`) live in a separate `BelowFold` chunk that loads right after first paint (`34.6 KB` / `11.6 KB` gzip JS + `27 KB` / `4.8 KB` gzip CSS). Hero + Selected Work stay in the 153 KB gzip entry.
-- **Motion features are async** via `LazyMotion`: hero and page entrance animations are CSS; scroll reveals and dialogs activate once the feature chunk arrives.
-- **No layout-shift-inducing placeholder**: Suspense fallbacks are `null` and `<main>` reserves viewport height; every route keeps CLS at 0 (homepage measures 0.012 from a web-font micro-shift, still scored 1).
+- **All case-study routes are eager in the main bundle** for reliable cold deep links.
+- **Homepage below-the-fold chapters** (`OpenSource`, `about` / philosophy, experience, capabilities, `BeyondCode`, `Recognition`, `Contact`) live in a separate `BelowFold` chunk loaded after first paint. The latest production build reports `34.6 KB` / `11.6 KB` gzip JS and `27 KB` / `4.8 KB` gzip CSS for that chunk.
+- **Motion features are async** via `LazyMotion`; scroll reveals and dialogs activate once the feature chunk arrives.
+- Suspense fallbacks are `null`; the hero and its local, preloaded product artwork render directly.
 - Route changes fade in via CSS; the initial page has no opacity animation so LCP is never delayed.
 - **Fonts**: self-hosted latin variable subsets — Fraunces normal (37 KB) + italic (46 KB, loaded on demand), DM Sans (35 KB), JetBrains Mono (39 KB). Only Fraunces normal and DM Sans are preloaded (72 KB total, versus ~86 KB previously).
-- **Images**: WebP with responsive `srcset`/`sizes`, explicit dimensions, lazy loading below the fold, intermediate high-DPR variants (`hero-artifact-560/760/896`, Wenari wide `800/1024/1280`, Occibo `720/1024/1376`, ClimateCraft `640/960/1200`). The hero visual is preloaded with matching `imagesrcset`/`imagesizes`.
+- **Images**: WebP with responsive `srcset`/`sizes`, explicit dimensions and lazy loading below the fold. The hero uses the Wenari product artwork (`800/1024/1280`); the Wenari work card uses genuine store screens; Occibo uses an official story example (clearly labelled as product context, not a screenshot of my implementation); ClimateCraft uses an in-game CurseForge gallery capture. AetherWatch is represented by a factual, text-led architecture path rather than an invented dashboard.
 - **Documents**: previews are pre-rendered WebP images of the real PDFs; no PDF viewer library is shipped.
 - The only external links are user-triggered navigations (GitHub, LinkedIn, Upwork, Wenari, Play Store, CurseForge, live demos); zero third-party scripts or fonts are loaded at runtime.
 
-### Measured Lighthouse results
+### Current build notes
 
-Run locally on 29 December 2026 against `vite preview` with Lighthouse 13.9.1 and headless Microsoft Edge (lab conditions, not field data):
-
-| Page | Form factor | Performance | Accessibility | Best Practices | SEO | LCP | TBT | CLS |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Homepage | Mobile | **96** | 100 | 100 | 100 | 1.9 s | 170 ms | 0.012 |
-| Homepage | Desktop | **100** | 100 | 100 | 100 | 0.4 s | 10 ms | 0.016 |
-| Wenari case study | Mobile | **98** | 100 | 100 | 100 | 1.8 s | 90 ms | 0 |
-| Occibo case study | Mobile | **98** | 100 | 100 | 100 | 1.8 s | 90 ms | 0 |
-| ClimateCraft case study | Mobile | **98** | 100 | 100 | 100 | 1.8 s | 90 ms | 0 |
-| Yak notes | Mobile | **98** | 100 | 100 | 100 | 1.9 s | 100 ms | 0 |
-
-Previous iteration for comparison: case-study mobile Performance was 79–94 with lazy routes; moving case studies into the entry bundle and splitting the homepage's below-fold chapters lifted every case study to 98 while the homepage stayed at 96+ mobile / 100 desktop.
+The latest local production build reports a `151.32 KB` gzip entry, an `11.58 KB` gzip `BelowFold` chunk and a `24.25 KB` gzip async Motion chunk. The redesigned layout and asset set have **not** had a fresh Lighthouse run yet; earlier Lighthouse scores described a previous version and should not be treated as current results.
 
 ---
 
@@ -92,7 +81,7 @@ Previous iteration for comparison: case-study mobile Performance was 79–94 wit
 ├─ index.html                  # Static metadata, JSON-LD (telephone + Person), font/image preloads, noscript
 ├─ public/
 │  ├─ documents/               # Original PDFs (byte-identical copies)
-│  ├─ images/                  # Optimised WebP project art + documents/ page previews
+│  ├─ images/                  # Genuine product/gameplay material + documents/ page previews
 │  ├─ fonts/                   # Fraunces, DM Sans, JetBrains Mono (woff2, latin)
 │  ├─ favicon* / icon-*.png    # Monogram icons
 │  ├─ og-image.png             # 1200×630 social card (Fraunces)
@@ -112,8 +101,8 @@ Previous iteration for comparison: case-study mobile Performance was 79–94 wit
 │  │  └─ ui/                   # Button, Badge, Tag, Link, Icon, AlgerianFlag,
 │  │                           # SectionHeading, Reveal, Disclosure
 │  ├─ features/
-│  │  ├─ hero/                 # HeroSection (CSS choreography), HeroArtifact, InterestExplorer
-│  │  ├─ projects/             # SelectedWorkSection + cards, OtherWorkStrip, DisclosureFlow,
+│  │  ├─ hero/                 # Compact role, availability, proof points and Wenari feature
+│  │  ├─ projects/             # Distinct project presentations, OtherWorkStrip, DisclosureFlow,
 │  │  │                        # ArchitectureExplorer
 │  │  ├─ open-source/          # Yak PR band on homepage
 │  │  ├─ philosophy/ experience/ capabilities/ beyond-code/
@@ -143,10 +132,10 @@ Previous iteration for comparison: case-study mobile Performance was 79–94 wit
 
 | URL | Content |
 | --- | --- |
-| `/` | Hero, selected work (Wenari, Occibo, ClimateCraft, AetherWatch, freelance strip), then streamed below-the-fold chapters: open source, philosophy, experience, capabilities, beyond code, recognition, contact |
+| `/` | Hero, selected work (Wenari, Occibo, ClimateCraft, AetherWatch, freelance strip), then a separate below-the-fold chunk: open source, philosophy, experience, capabilities, beyond code, recognition, contact |
 | `/work/wenari` | Flagship case study: web app + Google Play links, product decisions, interactive logical architecture, real store screens, lessons |
-| `/work/occibo` | Production SaaS case study: six contributions, asset pipeline + deletion workflows, signed records |
-| `/work/climatecraft` | Climate & games case study: brief, dual-CO₂ loop, effects, collaboration with founder + The Hunter, maintenance practices |
+| `/work/occibo` | IndieKidz internship case study: six contributions, asset pipeline + deletion workflows, signed records, and a note that the public product is described as in development/internal testing |
+| `/work/climatecraft` | Climate & games case study: brief, dual-CO₂ loop, effects, collaboration with founder + The Hunter, maintenance practices and an authentic in-game capture |
 | `/open-source/yak` | PR #871 and #872 (both open as of 29 Dec 2026), code specimens, approach, takeaways |
 | `*` | Designed 404 page with `noindex, follow` |
 
@@ -156,7 +145,7 @@ Previous iteration for comparison: case-study mobile Performance was 79–94 wit
 
 All copy and structured data live in `src/content/`:
 
-- **Profile, phone, hero, interests, blueprint annotations, socials** → `profile.ts`
+- **Profile, phone, hero, availability, socials** → `profile.ts`
 - **Homepage work cards, freelance strip** → `projects.ts`
 - **Recommendations** → `recommendations.ts` (featured signed letter + verbatim LinkedIn recommendations) and `documents.ts` (PDF metadata, facts, previews)
 - **Yak pull requests and page copy** → `openSource.ts`
@@ -180,9 +169,8 @@ To replace a document: copy the new PDF into `public/documents/`, update `fileHr
 
 Shared presets live in `src/lib/motion/variants.ts` (cubic-bezier `0.2, 0, 0, 1`; 120 ms state, 240 ms surfaces, 0.55–0.8 s reveals).
 
-- **Hero** — CSS-choreographed: masked line rise, staggered metadata/intro/CTAs/proof points/interest tabs, scale-settling blueprint figure; four numbered blueprint markers swap an `aria-live` note.
-- **Interest explorer** — WAI-ARIA tabs with roving tabindex and arrow/Home/End keys.
-- **Header** — sticky glass bar, scroll-progress rule, scroll-spy underline (`aria-current="location"`), smooth section scrolling; desktop nav collapses below 920 px and the header CTA hides below 520 px (available in the drawer and hero).
+- **Hero** — concise product-led introduction with role, stack, Blida / UTC+1, remote and B2B availability, work/contact/CV links, three proof links and genuine Wenari product artwork.
+- **Header** — sticky solid bar, scroll-progress rule, scroll-spy underline (`aria-current="location"`), smooth section scrolling; desktop nav collapses below 920 px and the header CTA hides below 520 px (available in the drawer and hero).
 - **Mobile menu** — portalled full-screen dialog: focus trap, Escape, scroll lock, focus restoration, staggered items, CV download, email and socials.
 - **Work cards** — scroll reveals, image zoom, accessible expandable drawers with flow diagrams and animated ZIP comparison bars.
 - **Wenari case study** — four-layer architecture explorer with live inspector; decisions ledger; store screenshot gallery.
@@ -198,7 +186,7 @@ Shared presets live in `src/lib/motion/variants.ts` (cubic-bezier `0.2, 0, 0, 1`
 - Semantic landmarks, skip link, one `h1` per page, logical heading order, section `aria-labelledby`, visible focus rings.
 - Modal mobile drawer and native document dialog: focus trapping, Escape to close, focus restoration; focus moves to `<main>` on client-side route changes.
 - Keyboard-scrollable code specimens (`tabIndex={0}` with labels) and full keyboard access to all interactive controls (no hover-only content).
-- Algerian flag SVG (official geometry) paired with visible “Blida, Algeria” text in hero, drawer, contact and footer.
+- Algerian flag SVG (official geometry) paired with visible “Blida, Algeria” text in hero, drawer, contact and footer; the hero states UTC+1 directly.
 
 ---
 
@@ -222,19 +210,21 @@ Previews (`public/images/documents/*.webp`) are rasterised from the original PDF
 
 ### Images & fonts
 
-- Hero blueprint, Occibo studio, ClimateCraft terrain, AetherWatch board and Wenari phone composition from the Stitch drop, converted to responsive WebP.
-- Authentic Wenari store artwork (`wenari-screen-01…05, 08`, wide tablet artwork) from the supplied store assets.
+- The previous generated/illustrative hero and project mockups have been removed. Project visuals now use genuine product material or a restrained, labelled CSS/text composition.
+- Wenari: supplied product/store artwork (`wenari-screen-01…05, 08`, wide artwork) from the public listing.
+- Occibo: official story artwork from Occibo’s public examples. It is shown only as product context, not as a screenshot of Merouane’s implementation.
+- ClimateCraft: authentic gameplay capture sourced from the [CurseForge gallery](https://www.curseforge.com/minecraft-bedrock/addons/climatecraft/gallery).
+- AetherWatch: a text-based architecture flow based on the described Arduino/simulator, API, database, Socket.IO and React dashboard.
 - Fonts generated from Fontsource packages into `public/fonts/` (Fraunces, DM Sans, JetBrains Mono — latin variable subsets).
 - `og-image.png`, favicons and PWA icons generated from the design tokens (`npm run og`, Pillow).
 
 ### Items to confirm / replace
 
-1. **Occibo visuals** — no production screenshots were supplied, so the Occibo card/case study use the generated visual and label it “Illustrative concept … not a screenshot of the production application.” Send approved real screenshots to swap in.
+1. **Occibo status** — the public site describes Occibo as in development/internal testing. The case study now states this explicitly and describes the internship work without implying general public availability; update the note if the public status changes.
 2. **Publication permission** — the signed certificate and recommendation letter are publicly downloadable; please confirm IndieKidz is happy for them (and the company register details) to stay public.
-3. **Play Store link** — `https://play.google.com/store/apps/details?id=com.wenari.app` is included as provided and confirmed by you; automated checks from this environment returned HTTP 404 (possibly regional/anti-bot), so verify it loads in a normal browser. The web app `https://wenari-mobile.vercel.app/` was verified (HTTP 200).
+3. **Play Store link** — `https://play.google.com/store/apps/details?id=com.wenari.app` is included as provided and confirmed by you, but both automated fetch and a direct browser visit from this environment returned Google Play’s “Not Found” 404 on 29 Dec 2026. I have left the URL unchanged; re-check the listing/package ID from its target region. The web app `https://wenari-mobile.vercel.app/` was verified (HTTP 200).
 4. **Yak PR statuses** — both PRs were verified as **open** on 29 Dec 2026 (`#871`, and `#872` which carries the fix for issue `#849`). Update `prStatusVerifiedOn` / statuses in `src/content/openSource.ts` when they change.
 5. **Wenari architecture diagram** — a logical view derived from the documented stack; adjust copy if any detail differs from the private codebase.
-6. **ClimateCraft visual** — illustrative artwork, not an in-game screenshot.
 
 ---
 
@@ -243,7 +233,7 @@ Previews (`public/images/documents/*.webp`) are rasterised from the original PDF
 **Unit / component (Vitest + Testing Library + jsdom)** — `src/**/*.test.{ts,tsx}`
 
 - Header links, CV target/rel, mobile menu modal semantics, focus-trap wrap, Escape, scroll lock, focus restoration.
-- InterestExplorer tabs, click updates, arrow/Home/End roving focus.
+- Homepage role, availability, stack, proof links, product artwork and above-the-fold CTAs.
 - CopyEmailButton: Clipboard API success, `execCommand` fallback, explicit error.
 - RecognitionSection: featured letter quotes, both LinkedIn recommendations + expandable full text, document links/downloads, preview dialog open/page switch/close.
 - WenariFeatureCard (case-study link, web app + Google Play links, disclosure) and ArchitectureExplorer inspector.
@@ -260,7 +250,7 @@ Latest local runs (29 December 2026):
 
 - `npm run typecheck` — passed
 - `npm run lint` — passed (0 errors, 0 warnings)
-- `npm run test` — **7 files, 22 tests passed**
+- `npm run test` — **6 files, 23 tests passed**
 - `npm run build` — passed
 - `npm run test:e2e` — **17 passed** (Edge)
 

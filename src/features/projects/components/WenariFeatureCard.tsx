@@ -5,10 +5,15 @@ import { Disclosure } from '../../../components/ui/Disclosure';
 import { Icon } from '../../../components/ui/Icon';
 import { AppLink } from '../../../components/ui/Link';
 import { wenariProject } from '../../../content/projects';
+import { wenariScreens } from '../../../content/wenari';
 import { VIEWPORT, revealVariants } from '../../../lib/motion/variants';
 import { cx } from '../../../lib/utils/cx';
 import { DisclosureFlow } from './DisclosureFlow';
 import styles from './SelectedWork.module.css';
+
+const showcaseScreens = wenariScreens.filter(
+  (screen) => screen.id === 'home' || screen.id === 'categories',
+);
 
 export function WenariFeatureCard() {
   const project = wenariProject;
@@ -35,17 +40,25 @@ export function WenariFeatureCard() {
       </div>
 
       <div className={styles.visual}>
-        <figure className={cx(styles.media, styles.ratio43)}>
-          <img
-            src={project.image.src}
-            srcSet={project.image.srcSet}
-            sizes="(max-width: 900px) 92vw, 44vw"
-            width={project.image.width}
-            height={project.image.height}
-            alt={project.image.alt}
-            loading="lazy"
-            decoding="async"
-          />
+        <figure className={styles.screenFigure}>
+          <div className={cx(styles.media, styles.screenShowcase)}>
+            <div className={styles.screenPair}>
+              {showcaseScreens.map((screen) => (
+                <img
+                  key={screen.id}
+                  src={screen.src}
+                  width={screen.width}
+                  height={screen.height}
+                  alt={`${screen.title}. ${screen.caption}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ))}
+            </div>
+          </div>
+          <figcaption className={styles.screenCaption}>
+            Two product screens from Wenari’s store artwork
+          </figcaption>
         </figure>
         <p className={styles.visualMeta}>
           <span>{project.stackLabel}</span>

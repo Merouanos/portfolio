@@ -14,8 +14,8 @@ export function SelectedWorkSection() {
         <SectionHeading
           id="work-title"
           eyebrow="01 · Selected work"
-          title="Products shipped, systems hardened, and open-source internals explored."
-          lede="Each project below reflects real ownership — from a solo consumer product launch to production SaaS optimisation. Deeper write-ups live on their own pages."
+          title="Built, shipped, and kept running."
+          lede="A solo product release, production engineering, and systems work with measurable outcomes. The case studies go deeper."
           wide
         />
 

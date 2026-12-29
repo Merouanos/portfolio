@@ -9,6 +9,7 @@ import styles from './SelectedWork.module.css';
 
 export function ClimateCraftCard() {
   const project = climateCraftProject;
+  const image = project.image;
   const curseForge = project.externalLinks[0];
 
   return (
@@ -33,18 +34,23 @@ export function ClimateCraftCard() {
         <p className={styles.summary}>{project.summary}</p>
       </div>
 
-      <figure className={cx(styles.media, styles.ratio43)}>
-        <img
-          src={project.image.src}
-          srcSet={project.image.srcSet}
-          sizes="(max-width: 900px) 92vw, 52vw"
-          width={project.image.width}
-          height={project.image.height}
-          alt={project.image.alt}
-          loading="lazy"
-          decoding="async"
-        />
-      </figure>
+      {image && (
+        <div className={styles.visual}>
+          <figure className={cx(styles.media, styles.ratio21)}>
+            <img
+              src={image.src}
+              srcSet={image.srcSet}
+              sizes="(max-width: 900px) 92vw, 52vw"
+              width={image.width}
+              height={image.height}
+              alt={image.alt}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          {project.imageNote && <p className={styles.visualNote}>{project.imageNote}</p>}
+        </div>
+      )}
 
       <div className={styles.body}>
         <ul className={styles.metrics}>

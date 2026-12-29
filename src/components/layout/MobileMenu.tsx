@@ -158,7 +158,7 @@ export function MobileMenu({ open, onClose, activeSection }: MobileMenuProps) {
               </div>
               <p className={styles.location}>
                 <AlgerianFlag className={styles.flag} decorative />
-                <span>Blida, Algeria · CET (UTC+1)</span>
+                <span>Blida, Algeria · UTC+1</span>
               </p>
             </div>
           </div>

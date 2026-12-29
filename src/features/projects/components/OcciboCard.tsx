@@ -13,6 +13,7 @@ const REDUCED_FILL = '17.5%';
 
 export function OcciboCard() {
   const project = occiboProject;
+  const image = project.image;
   const reduceMotion = useReducedMotion();
   const compressionMetric = project.metrics[0];
 
@@ -38,19 +39,21 @@ export function OcciboCard() {
       </div>
 
       <div className={styles.visual}>
-        <figure className={cx(styles.media, styles.ratio43)}>
-          <img
-            src={project.image.src}
-            srcSet={project.image.srcSet}
-            sizes="(max-width: 900px) 92vw, 38vw"
-            width={project.image.width}
-            height={project.image.height}
-            alt={project.image.alt}
-            loading="lazy"
-            decoding="async"
-          />
-        </figure>
-        <p className={styles.visualNote}>Illustrative concept of the Occibo editor — not a production screenshot.</p>
+        {image && (
+          <figure className={cx(styles.media, styles.ratio32)}>
+            <img
+              src={image.src}
+              srcSet={image.srcSet}
+              sizes="(max-width: 900px) 92vw, 38vw"
+              width={image.width}
+              height={image.height}
+              alt={image.alt}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        )}
+        {project.imageNote && <p className={styles.visualNote}>{project.imageNote}</p>}
       </div>
 
       <div className={styles.body}>

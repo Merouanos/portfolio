@@ -31,7 +31,7 @@ test.describe('Mobile experience (390px)', () => {
   test('hero calls to action and mobile document preview work with touch', async ({ page }) => {
     await page.goto('/');
 
-    await page.getByRole('link', { name: 'Explore my work' }).click();
+    await page.getByRole('link', { name: 'Selected work' }).click();
     await expect(page).toHaveURL(/\/#work$/);
     await expect(page.getByRole('heading', { level: 3, name: 'Wenari' })).toBeVisible();
 

@@ -33,7 +33,7 @@ export const experience: ExperienceEntry[] = [
     org: 'IndieKidz GmbH',
     orgNote: 'Berlin · Remote · Part-time',
     summary:
-      'Shipped frontend, backend and API features for Occibo, an AI-powered SaaS for children’s book creation, collaborating with developers, UI/UX and QA. Cut asset ZIPs by about 83%, established Grafana from scratch, made file deletion verifiable, and worked across Google OAuth, production environments and CI/CD.',
+      'Contributed frontend, backend and API work to Occibo, an AI-powered children’s-book platform, alongside developers, UI/UX and QA. Reduced asset ZIPs by about 83%, established Grafana monitoring, hardened file deletion and worked across Google OAuth, production environments and CI/CD.',
     tags: ['Occibo SaaS', 'Grafana', 'Google OAuth', 'CI/CD', 'Cloudflare'],
     caseStudy: { label: 'Occibo case study', href: '/work/occibo' },
   },

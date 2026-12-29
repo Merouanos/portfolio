@@ -29,13 +29,12 @@ export const climateCraftHero = {
     },
   ] satisfies CaseLink[],
   image: {
-    src: '/images/work-climatecraft-1200.webp',
-    srcSet:
-      '/images/work-climatecraft-640.webp 640w, /images/work-climatecraft-960.webp 960w, /images/work-climatecraft-1200.webp 1200w',
-    width: 1200,
-    height: 896,
-    alt: 'Isometric voxel landscape shifting from dense green forest to dry desert terracotta terrain.',
-    caption: 'Illustrative visual: the forest-to-desert transition at the heart of ClimateCraft.',
+    src: '/images/climatecraft-gameplay-1024.webp',
+    srcSet: '/images/climatecraft-gameplay-640.webp 640w, /images/climatecraft-gameplay-1024.webp 1024w',
+    width: 1024,
+    height: 515,
+    alt: 'ClimateCraft gameplay under a block-built forest canopy, with the CO₂ meter visible in the HUD.',
+    caption: 'In-game capture from the ClimateCraft CurseForge gallery.',
   },
 };
 

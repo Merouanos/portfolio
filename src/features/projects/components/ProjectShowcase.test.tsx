@@ -4,6 +4,9 @@ import { describe, expect, it } from 'vitest';
 import { wenariArchitecture } from '../../../content/wenari';
 import { renderWithProviders } from '../../../test/render';
 import { ArchitectureExplorer } from './ArchitectureExplorer';
+import { AetherWatchCard } from './AetherWatchCard';
+import { ClimateCraftCard } from './ClimateCraftCard';
+import { OcciboCard } from './OcciboCard';
 import { WenariFeatureCard } from './WenariFeatureCard';
 
 describe('WenariFeatureCard', () => {
@@ -14,6 +17,14 @@ describe('WenariFeatureCard', () => {
     expect(screen.getByRole('heading', { level: 3, name: 'Wenari' })).toBeInTheDocument();
     expect(screen.getByText('140+')).toBeInTheDocument();
     expect(screen.getByText('7')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /Home & safe to spend/ })).toHaveAttribute(
+      'src',
+      '/images/wenari-screen-01.webp',
+    );
+    expect(screen.getByRole('img', { name: /See where money goes/ })).toHaveAttribute(
+      'src',
+      '/images/wenari-screen-02.webp',
+    );
 
     const caseStudyLink = screen.getByRole('link', { name: /Read the Wenari case study/i });
     expect(caseStudyLink).toHaveAttribute('href', '/work/wenari');
@@ -71,5 +82,35 @@ describe('ArchitectureExplorer', () => {
       expect(screen.getByText(/All AI workflows — text and voice entry/)).toBeInTheDocument(),
     );
     expect(screen.getByText(wenariArchitecture.flowNote)).toBeInTheDocument();
+  });
+});
+
+describe('Project evidence', () => {
+  it('labels official Occibo story artwork as product context, not an implementation screenshot', () => {
+    renderWithProviders(<OcciboCard />);
+
+    expect(
+      screen.getByRole('img', { name: /official Occibo public story example/i }),
+    ).toHaveAttribute('src', '/images/occibo-story-example-1200.webp');
+    expect(screen.getByText(/not a screenshot of my implementation/i)).toBeInTheDocument();
+  });
+
+  it('uses an authentic ClimateCraft gameplay capture with a clear source note', () => {
+    renderWithProviders(<ClimateCraftCard />);
+
+    expect(screen.getByRole('img', { name: /ClimateCraft gameplay/i })).toHaveAttribute(
+      'src',
+      '/images/climatecraft-gameplay-1024.webp',
+    );
+    expect(screen.getByText(/CurseForge gallery/i)).toBeInTheDocument();
+  });
+
+  it('shows AetherWatch architecture as text rather than a fabricated dashboard image', () => {
+    renderWithProviders(<AetherWatchCard />);
+
+    expect(screen.getByRole('list', { name: 'AetherWatch data flow' })).toBeInTheDocument();
+    expect(screen.getByText('Arduino sensor + simulator')).toBeInTheDocument();
+    expect(screen.getByText('PostgreSQL + Socket.IO')).toBeInTheDocument();
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
   });
 });

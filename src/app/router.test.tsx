@@ -10,7 +10,7 @@ describe('Application routing', () => {
     expect(
       await screen.findByRole('heading', {
         level: 1,
-        name: /Curious by nature\. Driven to build things that matter\./,
+        name: /build products and the systems behind them/i,
       }),
     ).toBeInTheDocument();
 
@@ -57,7 +57,10 @@ describe('Application routing', () => {
     const user = userEvent.setup();
     const { router } = renderApp(['/']);
 
-    await screen.findByRole('heading', { level: 1, name: /Curious by nature/ });
+    await screen.findByRole('heading', {
+      level: 1,
+      name: /build products and the systems behind them/i,
+    });
 
     await user.click(screen.getByRole('link', { name: /Read the Wenari case study/i }));
 
@@ -84,14 +87,18 @@ describe('Application routing', () => {
     expect(
       await screen.findByRole('heading', {
         level: 1,
-        name: /Curious by nature\. Driven to build things that matter\./,
+        name: /build products and the systems behind them/i,
       }),
     ).toBeInTheDocument();
     expect(document.title).toBe('Merouane Belmokhtar — Full-Stack Product Engineer');
   });
 
   it.each([
-    ['/work/occibo', 'Occibo Studio', 'Occibo Studio case study — production SaaS — Merouane Belmokhtar'],
+    [
+      '/work/occibo',
+      'Occibo Studio',
+      'Occibo Studio case study — product engineering — Merouane Belmokhtar',
+    ],
     [
       '/work/climatecraft',
       'ClimateCraft',
@@ -109,6 +116,13 @@ describe('Application routing', () => {
       await screen.findByRole('heading', { level: 1, name: heading }, { timeout: 5000 }),
     ).toBeInTheDocument();
     await waitFor(() => expect(document.title).toBe(expectedTitle));
+    if (path === '/work/occibo') {
+      expect(
+        await screen.findByText(
+          /public Occibo site currently describes the product as in development\/internal testing/i,
+        ),
+      ).toBeInTheDocument();
+    }
     expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
       'href',
       `https://merouanos.com${path}`,

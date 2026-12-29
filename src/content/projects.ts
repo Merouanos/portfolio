@@ -7,25 +7,18 @@ export const wenariProject: ProjectHighlight = {
   category: 'Flagship product',
   timeline: 'Sep 2026 — Present · Live on the web & Google Play',
   summary:
-    'An AI-powered personal finance app taken from an empty repository to a public Google Play release — designed, engineered and shipped end-to-end to help people understand their money without spreadsheet friction.',
+    'A personal finance app I founded and built solo, from a blank repository to a live web app and public Google Play release. Designed around real accounts, 140+ currencies and AI-assisted entry that stays reviewable.',
   metrics: [
     { value: '140+', label: 'currencies in a multi-account ledger' },
     { value: '7', label: 'languages, localised end to end' },
   ],
   points: [
-    'React Native and Expo client written in TypeScript, backed by Node.js, Express and PostgreSQL.',
-    'AI text and voice entry, receipt and bank-statement scanning, plus a financial assistant grounded in your ledger.',
-    'AI output stays an editable suggestion — validated before saving, with usage quotas to keep costs under control.',
+    'React Native and Expo client in TypeScript, backed by a Node.js and Express API with PostgreSQL.',
+    'Text, voice, receipt and bank-statement workflows draft entries for review before saving.',
+    'Seven languages, 140+ currencies, a 14-day closed test with 12 testers, and operational alerts.',
   ],
   stackLabel: 'React Native · Expo · TypeScript · Node.js · PostgreSQL · AI',
   statusLabel: 'Live on web & Google Play',
-  image: {
-    src: '/images/work-wenari-1200.webp',
-    srcSet: '/images/work-wenari-640.webp 640w, /images/work-wenari-1200.webp 1200w',
-    width: 1200,
-    height: 896,
-    alt: 'A smartphone resting on warm stone, showing the Wenari money tracker with a total balance, spending trend and linked accounts.',
-  },
   caseStudy: { label: 'Read the Wenari case study', href: '/work/wenari' },
   externalLinks: [
     {
@@ -51,30 +44,30 @@ export const occiboProject: ProjectHighlight = {
   id: 'occibo',
   name: 'Occibo / IndieKidz GmbH',
   role: 'Full-Stack Developer Intern',
-  category: 'Production SaaS',
+  category: 'Production engineering',
   timeline: 'Sep — Dec 2026 · Berlin · Remote',
   summary:
-    'Contributed across frontend, backend and APIs for a live production SaaS for personalised children’s books — working alongside engineering, design and QA to ship features and harden the platform.',
+    'Full-stack internship work on IndieKidz’s personalised children’s-book platform, spanning frontend, backend and APIs alongside engineering, design and QA.',
   metrics: [
     { value: '~860 → ~150 MB', label: 'asset export ZIP' },
     { value: '83%', label: 'smaller downloads' },
   ],
   points: [
-    'Cut asset export ZIPs from about 860 MB to 150 MB through image compression.',
-    'Set up Grafana observability from scratch, replacing manual log checks.',
-    'Made book deletion safer with background jobs that archive, verify and retry.',
-    'Implemented Google OAuth, email confirmation, password recovery and CI/CD.',
+    'Shrank asset-export ZIPs from about 860 MB to 150 MB with image compression.',
+    'Introduced Grafana observability, replacing manual log checks.',
+    'Made book deletion a verified, retryable background job.',
+    'Implemented Google OAuth and email account flows; maintained CI/CD.',
   ],
   stackLabel: 'React · Node.js · PostgreSQL · Supabase · Cloudflare · Grafana · CI/CD',
-  statusLabel: 'Production SaaS · Berlin',
+  statusLabel: 'Internship · Berlin · Remote',
   image: {
-    src: '/images/work-occibo-1376.webp',
-    srcSet:
-      '/images/work-occibo-720.webp 720w, /images/work-occibo-1024.webp 1024w, /images/work-occibo-1376.webp 1376w',
-    width: 1376,
-    height: 768,
-    alt: 'Illustrative concept of the Occibo children’s book editor on a tablet, showing an illustrated fox story spread beside a notebook and pencil.',
+    src: '/images/occibo-story-example-1200.webp',
+    srcSet: '/images/occibo-story-example-720.webp 720w, /images/occibo-story-example-1200.webp 1200w',
+    width: 1200,
+    height: 800,
+    alt: 'An illustrated fox story spread from an official Occibo public story example.',
   },
+  imageNote: 'Official Occibo story artwork — product context, not a screenshot of my implementation.',
   caseStudy: { label: 'Read the Occibo case study', href: '/work/occibo' },
   externalLinks: [],
   disclosure: {
@@ -105,13 +98,13 @@ export const climateCraftProject: ProjectHighlight = {
   stackLabel: 'TypeScript · Minecraft Bedrock · Game Systems · CI/CD',
   statusLabel: 'CurseForge release · Project 2042',
   image: {
-    src: '/images/work-climatecraft-1200.webp',
-    srcSet:
-      '/images/work-climatecraft-640.webp 640w, /images/work-climatecraft-960.webp 960w, /images/work-climatecraft-1200.webp 1200w',
-    width: 1200,
-    height: 896,
-    alt: 'Isometric voxel landscape splitting from a dense green forest into dry, eroded desert terracotta terrain.',
+    src: '/images/climatecraft-gameplay-1024.webp',
+    srcSet: '/images/climatecraft-gameplay-640.webp 640w, /images/climatecraft-gameplay-1024.webp 1024w',
+    width: 1024,
+    height: 515,
+    alt: 'ClimateCraft gameplay under a block-built forest canopy, with the CO₂ meter visible in the HUD.',
   },
+  imageNote: 'In-game capture from the ClimateCraft CurseForge gallery.',
   caseStudy: { label: 'Read the ClimateCraft case study', href: '/work/climatecraft' },
   externalLinks: [
     {
@@ -140,20 +133,9 @@ export const aetherWatchProject: ProjectHighlight = {
   ],
   stackLabel: 'React · Express · TypeScript · Socket.IO · PostgreSQL · Docker',
   statusLabel: 'Live demo & source available',
-  image: {
-    src: '/images/work-aetherwatch-1376.webp',
-    srcSet: '/images/work-aetherwatch-720.webp 720w, /images/work-aetherwatch-1376.webp 1376w',
-    width: 1376,
-    height: 768,
-    alt: 'A dark Arduino-style microcontroller board connected to fine schematic circuit lines on a warm paper background.',
-  },
-  caseStudy: { label: 'Explore the live demo', href: 'https://aetherwatch-drab.vercel.app' },
+  systemFlow: ['Arduino sensor + simulator', 'Express API', 'PostgreSQL + Socket.IO', 'React dashboard'],
+  caseStudy: { label: 'Open live demo', href: 'https://aetherwatch-drab.vercel.app' },
   externalLinks: [
-    {
-      label: 'Live demo',
-      href: 'https://aetherwatch-drab.vercel.app',
-      handle: 'AetherWatch dashboard',
-    },
     {
       label: 'Source on GitHub',
       href: 'https://github.com/Merouanos/arduino-IoT',

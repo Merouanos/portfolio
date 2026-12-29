@@ -2,17 +2,15 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(247, 245, 239, 0.92);
+  background: var(--color-surface);
   border-bottom: 1px solid var(--color-line);
-  backdrop-filter: blur(14px) saturate(1.1);
-  -webkit-backdrop-filter: blur(14px) saturate(1.1);
   transition:
     box-shadow var(--duration-base) var(--ease-out),
     background-color var(--duration-base) var(--ease-out);
 }
 
 .scrolled {
-  background: rgba(247, 245, 239, 0.96);
+  background: var(--color-surface-lowest);
   box-shadow: 0 14px 34px -30px rgba(32, 33, 31, 0.55);
 }
 
