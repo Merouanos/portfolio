@@ -24,7 +24,7 @@ export const climateCraftHero = {
     },
     {
       label: 'Source on GitHub',
-      href: 'https://github.com/ReduceCO2Now-com/ClimateCraft-Bedrock-Edition',
+      href: 'https://github.com/ReduceCO2Now-com/ClimateCraft',
       external: true,
     },
   ] satisfies CaseLink[],

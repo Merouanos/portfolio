@@ -7,7 +7,7 @@ export function Footer() {
     <footer className={styles.footer}>
       <div className={`container ${styles.inner}`}>
         <p>© 2026 {profile.name}</p>
-        <Link to="/#top" className={styles.topLink}>
+        <Link to="#top" className={styles.topLink}>
           Back to top
         </Link>
       </div>
