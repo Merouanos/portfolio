@@ -210,7 +210,7 @@
   height: auto;
   aspect-ratio: 640 / 1138;
   object-fit: cover;
-  transition: transform 0.65s var(--ease-out);
+  transition: transform 260ms var(--ease-out);
 }
 
 .screen:hover .screenMedia img {

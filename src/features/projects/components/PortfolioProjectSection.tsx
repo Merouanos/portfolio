@@ -33,18 +33,11 @@ export function PortfolioProjectSection({
           </h2>
 
           <div className={styles.statements}>
-            <p>
-              <span className={styles.label}>Problem</span>
-              {project.problem}
-            </p>
-            <p>
-              <span className={styles.label}>What I did</span>
-              {project.work}
-            </p>
+            <p>{project.problem}</p>
+            <p>{project.work}</p>
           </div>
 
           <p className={styles.result}>
-            <span className={styles.label}>Key result</span>
             <strong>{project.result}</strong>
           </p>
 

@@ -7,6 +7,7 @@ import { sectionNav } from '../content/navigation';
 import { yakPullRequests, yakRepo } from '../content/openSource';
 import { alsoBuilt, portfolioProjects, wenariTraceSteps } from '../content/portfolio';
 import { principles } from '../content/principles';
+import { portfolioTestimonials } from '../content/testimonials';
 import {
   aetherWatchProject,
   climateCraftProject,
@@ -108,12 +109,17 @@ describe('Portfolio content integrity', () => {
     }
 
     expect(wenariTraceSteps).toHaveLength(4);
+    expect(wenariTraceSteps.map((step) => step.title)).toEqual(['Enter', 'API', 'Review', 'Save']);
     for (const step of wenariTraceSteps) {
       if (step.image) expect(existsSync(publicPath(step.image.src))).toBe(true);
     }
 
     expect(alsoBuilt.map((item) => item.title)).toEqual(['AetherWatch', 'US client landing page']);
     expect(alsoBuilt.every((item) => item.links.length > 0)).toBe(true);
+    expect(portfolioTestimonials).toHaveLength(2);
+    for (const testimonial of portfolioTestimonials) {
+      for (const link of testimonial.links) expectInternalHrefResolves(link.href);
+    }
   });
 
   it('ships every professional document with real PDFs and rendered page previews', () => {

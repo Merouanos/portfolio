@@ -41,6 +41,10 @@ export function ClimateCraftCaseStudy() {
           The project has more than 400 organic downloads without paid marketing. It was built for
           ReduceCO2Now and is published on CurseForge.
         </p>
+        <p>
+          I’m now a Software and Systems Engineer at Project 2042, working on requirements,
+          automated tests and CI/CD releases for Bedrock and Java.
+        </p>
       </section>
     </CaseStudyShell>
   );

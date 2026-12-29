@@ -14,19 +14,30 @@ describe('Application routing', () => {
       }),
     ).toBeInTheDocument();
     expect(screen.getByText(/Based in Blida, Algeria \(UTC\+1\)/)).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: 'Work you can open' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'Wenari, a money tracker I built on my own' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'Making book exports much smaller' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'A Minecraft mod about climate change' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'Fixes I’ve sent to Yak' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'Also built' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: 'About' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'What people say' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { level: 2, name: 'Work you can open' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { level: 2, name: 'About' })).not.toBeInTheDocument();
 
     const wenariSection = document.querySelector<HTMLElement>('#wenari');
     expect(wenariSection).not.toBeNull();
     expect(within(wenariSection as HTMLElement).getByText(/One expense, from entry to ledger/)).toBeInTheDocument();
-    expect(within(wenariSection as HTMLElement).getAllByText(/documented architecture/i).length).toBeGreaterThan(0);
-    expect(wenariSection?.querySelectorAll('details').length).toBe(4);
+    expect(
+      within(wenariSection as HTMLElement).getAllByRole('heading', { level: 4 }).map((heading) =>
+        heading.textContent?.trim(),
+      ),
+    ).toEqual(['Enter', 'API', 'Review', 'Save']);
+    expect(document.body.textContent).not.toMatch(/documented architecture|this workspace|12 testers/i);
+    expect(
+      screen.getByText('I recommend him without hesitation for future employment opportunities.'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('He combines creativity with execution and consistently delivers results.'),
+    ).toBeInTheDocument();
 
     await waitFor(() =>
       expect(document.title).toBe('Merouane Belmokhtar — Full-Stack Product Engineer'),

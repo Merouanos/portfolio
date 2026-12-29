@@ -68,6 +68,21 @@ a {
   text-decoration: none;
 }
 
+a,
+button {
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    text-decoration-color 150ms ease,
+    transform 100ms ease;
+}
+
+a:active,
+button:active {
+  transform: translateY(1px);
+}
+
 button,
 input,
 textarea,

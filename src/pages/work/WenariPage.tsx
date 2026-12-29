@@ -45,7 +45,7 @@ export default function WenariPage() {
     <>
       <Seo
         title="Wenari case study — AI personal finance app"
-        description="How Merouane Belmokhtar built Wenari solo: an AI-powered money tracker with 140+ currencies, from empty repository to a live web app and Google Play release."
+        description="How Merouane Belmokhtar built Wenari solo: an AI-powered money tracker with 140+ currencies, now live on the web and Google Play."
         path="/work/wenari"
         type="article"
         jsonLd={seoJsonLd}
@@ -183,7 +183,7 @@ export default function WenariPage() {
 
         <CaseSection
           eyebrow="06 · What shipping taught me"
-          title="From an empty repository to a maintained product."
+          title="From first build to maintained product."
         >
           <ul className={styles.lessons}>
             {wenariLessons.map((lesson) => (

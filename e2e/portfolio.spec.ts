@@ -8,7 +8,7 @@ const projectRoutes = [
 ];
 
 test.describe('Portfolio content and navigation', () => {
-  test('shows every project with a problem, contribution, image, result and proof links', async ({
+  test('shows every project with concise copy, an image and proof links', async ({
     page,
   }) => {
     const errors: string[] = [];
@@ -30,9 +30,6 @@ test.describe('Portfolio content and navigation', () => {
     for (const id of ['wenari', 'occibo', 'climatecraft', 'yak']) {
       const section = page.locator(`#${id}`);
       await expect(section).toBeAttached();
-      await expect(section.getByText('Problem', { exact: true })).toBeVisible();
-      await expect(section.getByText('What I did', { exact: true })).toBeVisible();
-      await expect(section.getByText('Key result', { exact: true })).toBeVisible();
       await expect(section.locator('img').first()).toBeVisible();
       expect(await section.locator('.bullets li').count(), `${id} bullet count`).toBeLessThanOrEqual(
         3,
@@ -40,15 +37,28 @@ test.describe('Portfolio content and navigation', () => {
       expect(await section.locator('nav a').count(), `${id} proof links`).toBeGreaterThan(0);
     }
 
-    await expect(page.getByText(/about 860 MB → about 150 MB/)).toBeVisible();
+    await expect(page.getByText(/export archives fell from about 860 MB to about 150 MB/i)).toBeVisible();
     await expect(page.locator('#climatecraft')).toContainText(/400\+ organic downloads/);
-    await expect(page.getByText('Two open pull requests')).toBeVisible();
+    await expect(page.locator('#climatecraft')).toContainText(
+      'I’m now a Software and Systems Engineer at Project 2042.',
+    );
+    await expect(page.locator('#yak')).toContainText('PR #871 and #872 are open');
     await expect(page.getByRole('heading', { level: 2, name: 'Also built' })).toBeVisible();
     await expect(page.getByText('AetherWatch')).toBeVisible();
     await expect(page.getByText('US client landing page')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'What people say' })).toBeVisible();
+    await expect(
+      page.getByText('I recommend him without hesitation for future employment opportunities.'),
+    ).toBeVisible();
+    await expect(
+      page.getByText('He combines creativity with execution and consistently delivers results.'),
+    ).toBeVisible();
+    await expect(page.getByText(/12 testers/i)).toHaveCount(0);
+    await expect(page.getByText('Work you can open', { exact: true })).toHaveCount(0);
+    await expect(page.getByRole('heading', { level: 2, name: 'About', exact: true })).toHaveCount(0);
 
-    await expect(page.locator('#wenari details')).toHaveCount(4);
-    await expect(page.locator('#wenari details').nth(1)).toHaveAttribute('open', '');
+    await expect(page.locator('#wenari [data-trace-step]')).toHaveCount(4);
+    await expect(page.locator('#wenari [data-trace-step="02"] h4')).toHaveText('API');
     expect(errors).toEqual([]);
   });
 
@@ -80,21 +90,24 @@ test.describe('Portfolio content and navigation', () => {
   });
 
   test('local links resolve to real pages and documents', async ({ page, request }) => {
-    await page.goto('/');
-    const paths = await page.locator('a[href^="/"]').evaluateAll((anchors) => {
-      return Array.from(
-        new Set(
-          anchors.map((anchor) => {
-            const url = new URL((anchor as HTMLAnchorElement).href);
-            return `${url.pathname}${url.search}`;
-          }),
-        ),
-      );
-    });
+    const routes = ['/', ...projectRoutes];
+    for (const route of routes) {
+      await page.goto(route);
+      const paths = await page.locator('a[href^="/"]').evaluateAll((anchors) => {
+        return Array.from(
+          new Set(
+            anchors.map((anchor) => {
+              const url = new URL((anchor as HTMLAnchorElement).href);
+              return `${url.pathname}${url.search}`;
+            }),
+          ),
+        );
+      });
 
-    for (const path of paths) {
-      const response = await request.get(path);
-      expect(response.status(), `${path} returned ${response.status()}`).toBe(200);
+      for (const path of paths) {
+        const response = await request.get(path);
+        expect(response.status(), `${route}: ${path} returned ${response.status()}`).toBe(200);
+      }
     }
   });
 
@@ -108,7 +121,7 @@ test.describe('Portfolio content and navigation', () => {
 });
 
 test.describe('Keyboard and contact', () => {
-  test('keeps the static trace keyboard-operable and copies email feedback accessibly', async ({
+  test('supports keyboard navigation and copies email feedback accessibly', async ({
     page,
   }) => {
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
@@ -117,13 +130,12 @@ test.describe('Keyboard and contact', () => {
     await page.keyboard.press('Tab');
     await expect(page.getByRole('link', { name: 'Skip to main content' })).toBeFocused();
 
-    const secondStep = page.locator('#wenari details').nth(1);
-    const summary = secondStep.locator('summary');
-    await summary.focus();
+    const caseStudyLink = page.getByRole('link', { name: 'Wenari case study' });
+    await caseStudyLink.focus();
+    await expect(caseStudyLink).toBeFocused();
     await page.keyboard.press('Enter');
-    await expect(secondStep).not.toHaveAttribute('open');
-    await page.keyboard.press('Space');
-    await expect(secondStep).toHaveAttribute('open', '');
+    await expect(page).toHaveURL(/\/work\/wenari$/);
+    await page.goBack();
 
     const copyButton = page.getByRole('button', { name: 'Copy email address' });
     await copyButton.click();
@@ -132,6 +144,59 @@ test.describe('Keyboard and contact', () => {
       'href',
       'mailto:jessemerouane@gmail.com',
     );
+  });
+});
+
+test.describe('Motion preferences', () => {
+  test('keeps rendered transitions below 300ms on every route', async ({ page }) => {
+    for (const route of ['/', ...projectRoutes]) {
+      await page.goto(route);
+      const durations = await page.locator('body *').evaluateAll((elements) =>
+        elements.flatMap((element) =>
+          getComputedStyle(element)
+            .transitionDuration.split(',')
+            .map((duration) => {
+              const value = Number.parseFloat(duration);
+              return duration.trim().endsWith('ms') ? value : value * 1000;
+            }),
+        ),
+      );
+      expect(Math.max(...durations), route).toBeLessThan(300);
+    }
+  });
+
+  test('highlights trace steps and shrinks the Occibo comparison once', async ({ page }) => {
+    await page.goto('/');
+    const firstStep = page.locator('#wenari [data-trace-step="01"]');
+    await firstStep.scrollIntoViewIfNeeded();
+    await expect(firstStep).toHaveAttribute('data-highlighted', 'true');
+
+    const comparison = page.locator('#occibo-comparison');
+    await comparison.scrollIntoViewIfNeeded();
+    await expect(comparison).toHaveAttribute('data-animation-complete', 'true');
+    await page.locator('#wenari').scrollIntoViewIfNeeded();
+    await comparison.scrollIntoViewIfNeeded();
+    await expect(comparison).toHaveAttribute('data-animation-complete', 'true');
+  });
+
+  test('keeps both scroll effects static when reduced motion is requested', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const firstStep = page.locator('#wenari [data-trace-step="01"]');
+    await firstStep.scrollIntoViewIfNeeded();
+    await expect(firstStep).not.toHaveAttribute('data-highlighted', 'true');
+
+    const comparison = page.locator('#occibo-comparison');
+    await comparison.scrollIntoViewIfNeeded();
+    await expect(comparison).not.toHaveAttribute('data-animation-ready', 'true');
+    const afterFill = await comparison.locator('[data-size-fill="after"]').evaluate((element) => ({
+      width: element.getBoundingClientRect().width,
+      transitionProperty: getComputedStyle(element).transitionProperty,
+      transition: getComputedStyle(element).transitionDuration,
+    }));
+    expect(afterFill.width).toBeGreaterThan(0);
+    expect(afterFill.transitionProperty).toBe('none');
+    expect(Number.parseFloat(afterFill.transition)).toBeLessThanOrEqual(0.00001);
   });
 });
 

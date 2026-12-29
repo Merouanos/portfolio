@@ -24,6 +24,10 @@
   white-space: nowrap;
 }
 
+.wordmark:hover {
+  color: var(--color-primary);
+}
+
 .nav {
   display: flex;
   align-items: center;

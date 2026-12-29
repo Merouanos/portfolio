@@ -16,10 +16,10 @@ export function OcciboCaseStudy() {
       timeline="11 September–10 December 2026 · part-time, up to 20 h/week"
     >
       <section className={styles.detailSection}>
-        <h2>Asset exports</h2>
+        <h2>Smaller asset exports</h2>
         <p>
-          Image compression brought the generated asset ZIP from about 860 MB to about 150 MB,
-          reducing the download by roughly 83%.
+          Image-heavy book exports reached about 860 MB. I compressed the images, bringing the ZIPs
+          down to about 150 MB.
         </p>
       </section>
 
@@ -33,17 +33,15 @@ export function OcciboCaseStudy() {
       </section>
 
       <section className={styles.detailSection}>
-        <h2>Production work</h2>
+        <h2>Production monitoring and delivery</h2>
+        <p>
+          I built Grafana monitoring from scratch for production environments and maintained CI/CD
+          build and deployment pipelines.
+        </p>
         <ul>
-          <li>Set up Grafana monitoring to replace manual log checks.</li>
           <li>Implemented Google OAuth, email confirmation and password recovery.</li>
-          <li>Configured production environments and maintained CI/CD delivery.</li>
           <li>Worked with engineering, UI/UX and QA on product defects and releases.</li>
         </ul>
-        <p>
-          The public Occibo site describes the product as in development or internal testing. This
-          case study is about my engineering work and does not claim a general public release.
-        </p>
       </section>
 
       <section className={styles.detailSection}>

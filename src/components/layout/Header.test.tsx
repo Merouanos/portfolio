@@ -9,7 +9,7 @@ describe('Header', () => {
 
     const nav = screen.getByRole('navigation', { name: 'Primary' });
     expect(within(nav).getByRole('link', { name: 'Work' })).toHaveAttribute('href', '/#work');
-    expect(within(nav).getByRole('link', { name: 'About' })).toHaveAttribute('href', '/#about');
+    expect(within(nav).queryByRole('link', { name: 'About' })).not.toBeInTheDocument();
     expect(within(nav).getByRole('link', { name: 'Email' })).toHaveAttribute(
       'href',
       'mailto:jessemerouane@gmail.com',

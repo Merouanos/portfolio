@@ -1,0 +1,71 @@
+.comparison {
+  width: min(100%, 34rem);
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--color-line);
+  padding-top: 1rem;
+}
+
+.comparison figcaption {
+  color: var(--color-ink-variant);
+  font-size: 0.875rem;
+  font-weight: 640;
+}
+
+.rows {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 0.8rem;
+}
+
+.rowLabel {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+}
+
+.rowLabel strong {
+  font-size: 1rem;
+  font-weight: 670;
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  height: 0.65rem;
+  margin-top: 0.35rem;
+  overflow: hidden;
+  background: var(--color-surface-container);
+}
+
+.beforeFill,
+.afterFill {
+  display: block;
+  height: 100%;
+  background: var(--color-primary);
+}
+
+.beforeFill {
+  width: 100%;
+}
+
+.afterFill {
+  width: 17.45%;
+}
+
+.comparison[data-animation-ready='true'] .afterFill {
+  width: 100%;
+  transition: none;
+}
+
+.comparison[data-animation-complete='true'] .afterFill {
+  width: 17.45%;
+  transition: width 260ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .afterFill {
+    transition: none;
+  }
+}

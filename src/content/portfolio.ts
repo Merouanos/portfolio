@@ -27,7 +27,6 @@ export interface WenariTraceStep {
   number: string;
   title: string;
   summary: string;
-  detail: string;
   image?: {
     src: string;
     width: number;
@@ -47,15 +46,14 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'wenari',
     title: 'Wenari, a money tracker I built on my own',
-    problem:
-      'People tracking money across accounts and currencies need more than a single-bank view.',
+    problem: 'Keeping track of money across accounts and currencies can get complicated fast.',
     work:
-      'I built the React Native and Expo app, the Node.js and Express API, and the PostgreSQL data layer.',
-    result: 'Live on the web and Google Play · 140+ currencies · 7 languages',
+      'I built Wenari end to end with React Native, Expo, a Node.js and Express API, and PostgreSQL.',
+    result: 'It is live on the web and Google Play, with 140+ currencies and seven languages.',
     bullets: [
       'One ledger covers accounts, transfers, debts and savings goals.',
       'AI-assisted entries stay editable and wait for review before saving.',
-      'Twelve testers used a 14-day Google Play closed test.',
+      'Android is live; the iOS build is in preparation.',
     ],
     image: {
       src: '/images/wenari-wide-1280.webp',
@@ -79,14 +77,14 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'occibo',
     title: 'Making book exports much smaller',
-    problem: 'Large image assets made book export archives heavy to download.',
+    problem: 'Image-heavy book exports created large ZIPs that were slow to download.',
     work:
-      'I compressed exported images and made deletion jobs archive and verify files before removing originals.',
-    result: 'Asset ZIPs went from about 860 MB to about 150 MB.',
+      'I compressed the exported images. Separately, I made deletion jobs archive and verify files before removing originals.',
+    result: 'Export archives fell from about 860 MB to about 150 MB.',
     bullets: [
-      'Deletion jobs verify the archive and retry failed steps before removal.',
-      'Google sign-in and email recovery cover the account flow.',
-      'Grafana monitoring replaced manual log checks.',
+      'I built Grafana monitoring from scratch for production environments.',
+      'I maintained CI/CD and improved account recovery.',
+      'I worked with engineering, UI/UX and QA.',
     ],
     image: {
       src: '/images/occibo-story-example-1200.webp',
@@ -108,14 +106,14 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'climatecraft',
     title: 'A Minecraft mod about climate change',
-    problem: 'The brief was to make climate change consequences visible during play.',
+    problem: 'ClimateCraft makes the consequences of climate change visible through play.',
     work:
-      'I built ClimateCraft as the sole developer for Project 2042 and delivered a first playable version in two weeks.',
-    result: '400+ organic downloads, with no paid marketing.',
+      'I shipped the first playable version as the sole developer in two weeks. I’m now a Software and Systems Engineer at Project 2042.',
+    result: 'The CurseForge release has 400+ organic downloads, without paid marketing.',
     bullets: [
       'Player actions change potential CO₂, which feeds into the global level.',
       'The world responds through canopy mechanics, rising seas, fires and acid rain.',
-      'The release work now includes tests and CI/CD for Bedrock and Java.',
+      'Current work includes specifications, tests and CI/CD for Bedrock and Java.',
     ],
     image: {
       src: '/images/climatecraft-gameplay-1024.webp',
@@ -144,10 +142,10 @@ export const portfolioProjects: PortfolioProject[] = [
     id: 'yak',
     title: 'Fixes I’ve sent to Yak',
     problem:
-      'Yak could drop a component’s default className for a falsy CSS condition or accept a dynamic CSS selector.',
+      'Yak could drop a component’s default className for a falsy CSS condition, or accept a dynamic selector.',
     work:
       'I opened two PRs: one keeps the default className, and the other reports dynamic selectors at build time.',
-    result: 'Both pull requests are open as of 29 December 2026.',
+    result: 'PR #871 and #872 are open (checked 29 December 2026).',
     bullets: [
       'PR #871 addresses the falsy CSS condition and issue #834.',
       'PR #872 adds a clear diagnostic for dynamic selectors and issue #849.',
@@ -178,10 +176,8 @@ export const portfolioProjects: PortfolioProject[] = [
 export const wenariTraceSteps: WenariTraceStep[] = [
   {
     number: '01',
-    title: 'Start with an expense',
-    summary: 'Type it, scan a receipt, or start from a bank statement.',
-    detail:
-      'The public product artwork shows the entry surface and its text, scan and tap paths.',
+    title: 'Enter',
+    summary: 'Add an expense by typing, scanning a receipt, or importing a bank statement.',
     image: {
       src: '/images/wenari-screen-03.webp',
       width: 640,
@@ -191,17 +187,13 @@ export const wenariTraceSteps: WenariTraceStep[] = [
   },
   {
     number: '02',
-    title: 'Send the draft through the API',
-    summary: 'The documented Node.js and Express API handles the entry workflow.',
-    detail:
-      'The portfolio repository documents API validation and AI orchestration. The app source is not in this workspace, so this step is an architecture summary, not a code excerpt.',
+    title: 'API',
+    summary: 'The API prepares an editable draft from the expense details.',
   },
   {
     number: '03',
-    title: 'Review before saving',
-    summary: 'The extracted entry stays editable until the user confirms it.',
-    detail:
-      'This is the documented product rule: AI output is a suggestion, and only a confirmed entry becomes a ledger transaction.',
+    title: 'Review',
+    summary: 'Check or edit the draft before confirming it.',
     image: {
       src: '/images/wenari-screen-01.webp',
       width: 640,
@@ -211,10 +203,8 @@ export const wenariTraceSteps: WenariTraceStep[] = [
   },
   {
     number: '04',
-    title: 'Store the confirmed transaction',
-    summary: 'The ledger uses PostgreSQL; related files use Cloudflare R2.',
-    detail:
-      'The portfolio describes a PostgreSQL ledger and Cloudflare R2 object storage. This is the documented architecture, not a source-level trace.',
+    title: 'Save',
+    summary: 'The confirmed expense joins your multi-account ledger.',
   },
 ];
 
