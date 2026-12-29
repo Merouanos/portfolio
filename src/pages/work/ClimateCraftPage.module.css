@@ -13,7 +13,7 @@
 }
 
 .briefLead {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.4rem);
   font-style: italic;
   line-height: 1.5;
@@ -159,7 +159,7 @@
 }
 
 .loopStepLabel {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 1.2rem;
   font-weight: 500;
   line-height: 1.25;
@@ -227,7 +227,7 @@
 }
 
 .effectTitle {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 1.2rem;
   font-weight: 500;
   line-height: 1.25;
@@ -259,7 +259,7 @@
 }
 
 .whyQuoteText {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.7rem);
   font-style: italic;
   font-weight: 400;

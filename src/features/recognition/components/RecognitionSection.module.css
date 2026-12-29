@@ -40,7 +40,7 @@
   position: absolute;
   top: -1.4rem;
   right: 1rem;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 9.5rem;
   font-weight: 500;
   line-height: 1;
@@ -59,7 +59,7 @@
 
 .quoteMain {
   max-width: 34ch;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(1.25rem, 1.06rem + 0.7vw, 1.6rem);
   font-weight: 500;
   line-height: 1.36;
@@ -137,7 +137,7 @@
 }
 
 .docsTitle {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.5rem);
   font-weight: 500;
   line-height: 1.25;
@@ -184,7 +184,7 @@
   position: absolute;
   top: -1.5rem;
   right: 0.6rem;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 7.5rem;
   font-weight: 500;
   line-height: 1;
@@ -204,7 +204,7 @@
 
 .recExcerpt {
   max-width: 34ch;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
   font-weight: 500;
   line-height: 1.4;

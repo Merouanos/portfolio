@@ -43,7 +43,7 @@ npm run og                         # regenerate public/og-image.png with Playwri
 | UI | **React 19** + **TypeScript 6 (strict)** | `noUncheckedIndexedAccess`, `verbatimModuleSyntax`, unused-symbol checks; no `any` in app code. |
 | Routing | **React Router 7** (`createBrowserRouter`) | Real URLs, back/forward, hash-section navigation, 404 route. |
 | Styling | **Design tokens + CSS Modules** | Precise editorial typography and grid control with zero CSS-in-JS runtime. Tokens live in `src/styles/tokens.css`. |
-| Typography | **Fraunces** (display serif) + **DM Sans** (UI/body) + **JetBrains Mono** (technical accents) | Warmer, friendlier and easier to read than the earlier Playfair/Poppins pairing. Self-hosted latin variable subsets, `font-display: swap`. |
+| Typography | **Plus Jakarta Sans** (headings + body) + **JetBrains Mono** (technical accents) | One clean, consistent sans-serif for reading and headings, with mono reserved for code and compact metadata. Self-hosted Latin variable fonts, `font-display: swap`. |
 | Motion | **motion/react** (`LazyMotion` + `m`) + CSS | Scroll reveals and interactive motion use an async 24 KB gzip feature chunk; the hero renders synchronously without an entrance animation. |
 | Content | Typed data modules under `src/content/` | Sections render from typed records; adding a role, recommendation, document or project entry is a data edit. |
 | State | Local component state + hooks only | No global state library; no fake contact form (direct email, phone and clipboard copy instead). |
@@ -53,7 +53,7 @@ npm run og                         # regenerate public/og-image.png with Playwri
 ### Readability & typography
 
 - Larger type scale: body 17 px / 1.72 line-height, secondary text 16 px, leads 18–21 px, labels lifted to 12–14 px; brighter secondary ink (`#4C4D48` on parchment).
-- Fraunces gives headings a warm, characterful serif voice; DM Sans keeps paragraphs open and easy to scan; JetBrains Mono is reserved for small metadata and code.
+- Plus Jakarta Sans keeps headings and paragraphs in one clear sans-serif family; JetBrains Mono is reserved for small metadata and code.
 - All component font sizes were raised together (CSS Modules), so cards, timelines, dialogs, tables and forms share the more legible rhythm.
 
 ### Code splitting & performance strategy
@@ -63,14 +63,14 @@ npm run og                         # regenerate public/og-image.png with Playwri
 - **Motion features are async** via `LazyMotion`; scroll reveals and dialogs activate once the feature chunk arrives.
 - Suspense fallbacks are `null`; the hero and its local, preloaded product artwork render directly.
 - Route changes fade in via CSS; the initial page has no opacity animation so LCP is never delayed.
-- **Fonts**: self-hosted latin variable subsets — Fraunces normal (37 KB) + italic (46 KB, loaded on demand), DM Sans (35 KB), JetBrains Mono (39 KB). Only Fraunces normal and DM Sans are preloaded (72 KB total, versus ~86 KB previously).
+- **Fonts**: self-hosted Latin variable fonts — Plus Jakarta Sans (27.7 KB) and JetBrains Mono (~39 KB). Only Plus Jakarta Sans is preloaded; the monospace face loads when needed.
 - **Images**: WebP with responsive `srcset`/`sizes`, explicit dimensions and lazy loading below the fold. The hero uses the Wenari product artwork (`800/1024/1280`); the Wenari work card uses genuine store screens; Occibo uses an official story example (clearly labelled as product context, not a screenshot of my implementation); ClimateCraft uses an in-game CurseForge gallery capture. AetherWatch is represented by a factual, text-led architecture path rather than an invented dashboard.
 - **Documents**: previews are pre-rendered WebP images of the real PDFs; no PDF viewer library is shipped.
 - The only external links are user-triggered navigations (GitHub, LinkedIn, Upwork, Wenari, Play Store, CurseForge, live demos); zero third-party scripts or fonts are loaded at runtime.
 
 ### Current build notes
 
-The latest local production build reports a `151.32 KB` gzip entry, an `11.58 KB` gzip `BelowFold` chunk and a `24.25 KB` gzip async Motion chunk. The redesigned layout and asset set have **not** had a fresh Lighthouse run yet; earlier Lighthouse scores described a previous version and should not be treated as current results.
+The latest local production build reports a `151.32 KB` gzip entry, an `11.57 KB` gzip `BelowFold` chunk and a `24.25 KB` gzip async Motion chunk. The redesigned layout and asset set have **not** had a fresh Lighthouse run yet; earlier Lighthouse scores described a previous version and should not be treated as current results.
 
 ---
 
@@ -82,9 +82,9 @@ The latest local production build reports a `151.32 KB` gzip entry, an `11.58 KB
 ├─ public/
 │  ├─ documents/               # Original PDFs (byte-identical copies)
 │  ├─ images/                  # Genuine product/gameplay material + documents/ page previews
-│  ├─ fonts/                   # Fraunces, DM Sans, JetBrains Mono (woff2, latin)
+│  ├─ fonts/                   # Plus Jakarta Sans, JetBrains Mono (woff2, Latin)
 │  ├─ favicon* / icon-*.png    # Monogram icons
-│  ├─ og-image.png             # 1200×630 social card (Fraunces)
+│  ├─ og-image.png             # 1200×630 social card (Plus Jakarta Sans)
 │  ├─ robots.txt, sitemap.xml, site.webmanifest
 ├─ scripts/
 │  ├─ generate-og.mjs + og-template.html   # Renders public/og-image.png
@@ -215,8 +215,8 @@ Previews (`public/images/documents/*.webp`) are rasterised from the original PDF
 - Occibo: official story artwork from Occibo’s public examples. It is shown only as product context, not as a screenshot of Merouane’s implementation.
 - ClimateCraft: authentic gameplay capture sourced from the [CurseForge gallery](https://www.curseforge.com/minecraft-bedrock/addons/climatecraft/gallery).
 - AetherWatch: a text-based architecture flow based on the described Arduino/simulator, API, database, Socket.IO and React dashboard.
-- Fonts generated from Fontsource packages into `public/fonts/` (Fraunces, DM Sans, JetBrains Mono — latin variable subsets).
-- `og-image.png`, favicons and PWA icons generated from the design tokens (`npm run og`, Pillow).
+- Fonts sourced from Fontsource packages into `public/fonts/` (Plus Jakarta Sans and JetBrains Mono — Latin variable fonts; the Plus Jakarta Sans OFL license is included).
+- `og-image.png` is rendered from the social-card template with Playwright + Edge; favicons and PWA icons follow the design tokens.
 
 ### Items to confirm / replace
 

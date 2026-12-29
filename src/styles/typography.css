@@ -9,7 +9,7 @@
 }
 
 .display-xl {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: var(--text-display-xl);
   font-weight: 500;
   line-height: 1.06;
@@ -18,7 +18,7 @@
 }
 
 .display {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: var(--text-display);
   font-weight: 500;
   line-height: 1.1;
@@ -27,18 +27,12 @@
 }
 
 .headline {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: var(--text-headline);
   font-weight: 540;
   line-height: 1.2;
   letter-spacing: -0.014em;
   color: var(--color-ink);
-}
-
-.serif-italic {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
 }
 
 .title-lg {
