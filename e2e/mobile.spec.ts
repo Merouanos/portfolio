@@ -40,7 +40,7 @@ test.describe('Responsive layout', () => {
 
       await page.getByRole('link', { name: 'See my work' }).click();
       await expect(page).toHaveURL(/\/#work$/);
-      await expect(page.locator('#wenari')).toBeVisible();
+      await expect(page.locator('#work')).toBeInViewport();
     });
   }
 });

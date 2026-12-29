@@ -89,6 +89,51 @@ test.describe('Portfolio content and navigation', () => {
     }
   });
 
+  test('work links scroll to the work section and back-to-top returns to the top', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Work' }).click();
+    await expect(page).toHaveURL(/\/#work$/);
+    await expect(page.locator('#wenari-title')).toBeInViewport();
+
+    await page.goto('/work/climatecraft');
+    await page.getByRole('link', { name: '← Work' }).click();
+    await expect(page).toHaveURL(/\/#work$/);
+    await expect(page.locator('#wenari-title')).toBeInViewport();
+
+    await page.goto('/work/occibo');
+    await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Work' }).click();
+    await expect(page).toHaveURL(/\/#work$/);
+    await expect(page.locator('#wenari-title')).toBeInViewport();
+
+    await page.getByRole('link', { name: 'Back to top' }).click();
+    await expect(page).toHaveURL(/\/#top$/);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(2);
+
+    await page.goto('/work/wenari');
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.getByRole('link', { name: 'Back to top' }).click();
+    await expect(page).toHaveURL(/\/work\/wenari#top$/);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(2);
+
+    await page.getByRole('link', { name: 'Merouane Belmokhtar, home' }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(2);
+  });
+
+  test('not-found page links reach the intended homepage sections', async ({ page }) => {
+    await page.goto('/not-a-real-page');
+    await page.getByRole('link', { name: 'See my work' }).click();
+    await expect(page).toHaveURL(/\/#work$/);
+    await expect(page.locator('#wenari-title')).toBeInViewport();
+
+    await page.goto('/not-a-real-page');
+    await page.getByRole('link', { name: 'Email me', exact: true }).click();
+    await expect(page).toHaveURL(/\/#contact$/);
+    await expect(page.locator('#contact')).toBeInViewport();
+  });
+
   test('local links resolve to real pages and documents', async ({ page, request }) => {
     const routes = ['/', ...projectRoutes];
     for (const route of routes) {
@@ -129,6 +174,8 @@ test.describe('Keyboard and contact', () => {
 
     await page.keyboard.press('Tab');
     await expect(page.getByRole('link', { name: 'Skip to main content' })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#main-content')).toBeFocused();
 
     const caseStudyLink = page.getByRole('link', { name: 'Wenari case study' });
     await caseStudyLink.focus();

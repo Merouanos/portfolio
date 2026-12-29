@@ -132,7 +132,7 @@ export const portfolioProjects: PortfolioProject[] = [
       },
       {
         label: 'ClimateCraft source',
-        href: 'https://github.com/ReduceCO2Now-com/ClimateCraft-Bedrock-Edition',
+        href: 'https://github.com/ReduceCO2Now-com/ClimateCraft',
         external: true,
       },
       { label: 'ClimateCraft case study', href: '/work/climatecraft' },
