@@ -1,0 +1,219 @@
+.section {
+  background: var(--color-surface-low);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 1rem + 4vw, 4.5rem);
+  align-items: start;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.introBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  max-width: 46ch;
+}
+
+.repoName {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.tags {
+  margin-top: 0.15rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.15rem;
+  margin-top: 0.35rem;
+}
+
+.repoLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-line-strong);
+  text-underline-offset: 4px;
+  transition:
+    color var(--duration-fast) ease-out,
+    text-decoration-color var(--duration-fast) ease-out;
+}
+
+.repoLink:hover {
+  color: var(--color-primary);
+  text-decoration-color: var(--color-terracotta);
+}
+
+.prs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.prCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: clamp(1.1rem, 0.8rem + 1vw, 1.5rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-lowest);
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.prCard:hover {
+  border-color: var(--color-line-strong);
+  box-shadow: var(--shadow-lifted);
+}
+
+.prHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.65rem;
+}
+
+.prNumber {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--color-primary);
+}
+
+.prDate {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-variant);
+  margin-left: auto;
+}
+
+.prTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 1.05rem + 0.65vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.008em;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+.prSummary {
+  max-width: 62ch;
+  font-size: 0.9063rem;
+  line-height: 1.66;
+  color: var(--color-ink-variant);
+  text-wrap: pretty;
+}
+
+.prFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.prStats,
+.prIssue {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-variant);
+}
+
+.prIssue {
+  color: var(--color-ink);
+}
+
+.prLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+  padding: 0.2rem 0;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-decoration-color: rgba(159, 60, 22, 0.45);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition:
+    color var(--duration-fast) ease-out,
+    text-decoration-color var(--duration-fast) ease-out;
+}
+
+.prLink:hover {
+  color: var(--color-primary-strong);
+  text-decoration-color: currentColor;
+}
+
+.statusNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 0.15rem 0.15rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.6;
+  color: var(--color-ink-variant);
+}
+
+.statusIcon {
+  flex: none;
+  margin-top: 0.15rem;
+  color: var(--color-terracotta);
+}
+
+@media (min-width: 1080px) {
+  .intro {
+    position: sticky;
+    top: calc(var(--header-h) + 2.25rem);
+  }
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .prDate {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+
+  .prLink {
+    margin-left: 0;
+  }
+}

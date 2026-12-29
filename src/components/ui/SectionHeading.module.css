@@ -1,0 +1,53 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  margin-bottom: clamp(2rem, 1.3rem + 2.2vw, 3.25rem);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: var(--grid-gap);
+  row-gap: 1.25rem;
+  align-items: end;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  max-width: 50rem;
+}
+
+.title {
+  max-width: 22ch;
+}
+
+.wideTitle {
+  max-width: 28ch;
+}
+
+.aside {
+  color: var(--color-ink-variant);
+  padding-bottom: 0.25rem;
+}
+
+.inverseTitle {
+  color: var(--color-inverse-ink);
+}
+
+.inverseBody {
+  color: var(--color-inverse-muted);
+}
+
+@media (max-width: 900px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aside {
+    max-width: 60ch;
+  }
+}

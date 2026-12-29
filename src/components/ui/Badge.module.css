@@ -1,0 +1,65 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.22rem 0.52rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.primary {
+  background: var(--color-primary-container);
+  border-color: rgba(159, 60, 22, 0.18);
+  color: var(--color-on-primary-container);
+}
+
+.sage {
+  background: var(--color-sage-container);
+  border-color: var(--color-sage-line);
+  color: var(--color-on-sage-container);
+}
+
+.neutral {
+  background: var(--color-surface-low);
+  border-color: var(--color-line);
+  color: var(--color-ink-variant);
+}
+
+.outline {
+  background: transparent;
+  border-color: var(--color-line-strong);
+  color: var(--color-ink-variant);
+}
+
+.inverse {
+  background: rgba(247, 245, 239, 0.08);
+  border-color: var(--color-inverse-line);
+  color: var(--color-inverse-ink);
+}
+
+.dot {
+  inline-size: 0.42rem;
+  block-size: 0.42rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+  flex: none;
+}
+
+.dotSage {
+  background: var(--color-sage);
+}
+
+.dotSage.dotPulse {
+  animation: soft-pulse 2.6s ease-in-out infinite;
+}
+
+.dotInverse {
+  background: #8fc7a5;
+}

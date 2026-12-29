@@ -1,0 +1,212 @@
+.hero {
+  position: relative;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: start;
+  gap: clamp(2rem, 0.9rem + 3.6vw, 4rem);
+  padding-top: clamp(2.75rem, 1.9rem + 3.6vw, 5rem);
+  padding-bottom: var(--section-space);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.3rem;
+  min-width: 0;
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.85rem;
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-variant);
+}
+
+.flag {
+  inline-size: 1.4rem;
+  block-size: auto;
+  flex: none;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(32, 33, 31, 0.16);
+}
+
+.title {
+  margin-top: 0.15rem;
+}
+
+.titleLine {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.titleLineInner {
+  display: inline-block;
+  will-change: transform;
+  animation: title-rise 0.8s var(--ease-out) both;
+}
+
+/* CSS entrance choreography — see animations.css for the keyframes. */
+.animRise {
+  animation: rise-in 0.62s var(--ease-out) both;
+}
+
+.animFade {
+  animation: fade-in 0.6s var(--ease-out) both;
+}
+
+.visualIn {
+  animation: visual-in 0.85s var(--ease-out) both;
+}
+
+.explorerWrap {
+  width: 100%;
+}
+
+.intro {
+  max-width: 36em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.7rem;
+}
+
+.proof {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  width: 100%;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.proofCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  height: 100%;
+  padding: 0.78rem 0.85rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-low);
+  transition:
+    border-color var(--duration-fast) ease-out,
+    background-color var(--duration-fast) ease-out;
+}
+
+.proofCard:hover {
+  border-color: var(--color-outline);
+  background: var(--color-surface-container);
+}
+
+.proofKicker {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.proof > li:nth-child(3) .proofKicker {
+  color: var(--color-sage);
+}
+
+.proofText {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+
+.visual {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  min-width: 0;
+}
+
+.quote {
+  padding: 0.95rem 1.15rem 1rem;
+  border-left: 2px solid var(--color-terracotta);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--color-surface-low);
+}
+
+.quote p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.58;
+  color: var(--color-ink);
+  text-wrap: pretty;
+}
+
+@media (max-width: 1023px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .copy {
+    gap: 1.2rem;
+  }
+
+  .visual {
+    max-width: 40rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .proof {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .proofCard {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.7rem 0.8rem;
+  }
+
+  .proofText {
+    text-align: right;
+  }
+
+  .actions {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .actions > * {
+    flex: 1 1 auto;
+  }
+
+  .quote p {
+    font-size: 1rem;
+  }
+}

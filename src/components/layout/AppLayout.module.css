@@ -1,0 +1,27 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--color-surface);
+}
+
+.main {
+  flex: 1 0 auto;
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100dvh - var(--header-h));
+  outline: none;
+}
+
+.main:focus {
+  outline: none;
+}
+
+.pageEnter {
+  animation: page-enter 0.32s var(--ease-out) both;
+}
+
+.inverse {
+  background: var(--color-inverse);
+  color: var(--color-inverse-ink);
+}

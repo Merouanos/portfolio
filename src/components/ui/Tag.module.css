@@ -1,0 +1,36 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.26rem 0.55rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-xs);
+  background: var(--color-surface-lowest);
+  color: var(--color-ink-variant);
+  font-family: var(--font-mono);
+  font-size: 0.71875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+
+.sage {
+  border-color: var(--color-sage-line);
+  background: rgba(252, 251, 247, 0.55);
+  color: var(--color-on-sage-container);
+}
+
+.inverse {
+  border-color: var(--color-inverse-line);
+  background: rgba(247, 245, 239, 0.06);
+  color: var(--color-inverse-ink);
+}

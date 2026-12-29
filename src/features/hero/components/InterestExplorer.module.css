@@ -1,0 +1,85 @@
+.explorer {
+  width: 100%;
+  margin-top: 0.35rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+}
+
+.hint {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-variant);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tab {
+  padding: 0.42rem 0.72rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--color-surface-lowest);
+  color: var(--color-ink-variant);
+  font-family: var(--font-mono);
+  font-size: 0.71875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.015em;
+  transition:
+    background-color var(--duration-fast) ease-out,
+    border-color var(--duration-fast) ease-out,
+    color var(--duration-fast) ease-out;
+}
+
+.tab:hover {
+  border-color: var(--color-outline);
+  color: var(--color-ink);
+}
+
+.tabActive,
+.tabActive:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+.panel {
+  margin-top: 0.85rem;
+  min-height: 4.95rem;
+  border-radius: var(--radius-xs);
+}
+
+.note {
+  max-width: 62ch;
+  font-size: 0.9063rem;
+  line-height: 1.65;
+  color: var(--color-ink-variant);
+}
+
+@media (max-width: 560px) {
+  .hint {
+    display: none;
+  }
+
+  .panel {
+    min-height: 6.6rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .panel {
+    min-height: 8.4rem;
+  }
+}

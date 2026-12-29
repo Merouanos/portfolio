@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: 'Playfair Display';
+        src: url('file:///C:/Users/PC/Desktop/portfolio/public/fonts/playfair-display-latin-var.woff2') format('woff2');
+        font-weight: 400 900;
+      }
+      @font-face {
+        font-family: 'Playfair Display';
+        src: url('file:///C:/Users/PC/Desktop/portfolio/public/fonts/playfair-display-latin-italic-var.woff2') format('woff2');
+        font-weight: 400 900;
+        font-style: italic;
+      }
+      @font-face {
+        font-family: 'Poppins';
+        src: url('file:///C:/Users/PC/Desktop/portfolio/public/fonts/poppins-latin-400.woff2') format('woff2');
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: 'Poppins';
+        src: url('file:///C:/Users/PC/Desktop/portfolio/public/fonts/poppins-latin-500.woff2') format('woff2');
+        font-weight: 500;
+      }
+      @font-face {
+        font-family: 'Spline Sans Mono';
+        src: url('file:///C:/Users/PC/Desktop/portfolio/public/fonts/spline-sans-mono-latin-var.woff2') format('woff2');
+        font-weight: 400 700;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background-color: #f7f5ef;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+        color: #20211f;
+        font-family: 'Poppins', sans-serif;
+      }
+      .card {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 360px;
+        gap: 48px;
+        width: 1200px;
+        height: 630px;
+        padding: 54px 60px 46px;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-family: 'Spline Sans Mono', monospace;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 2.1px;
+        text-transform: uppercase;
+        color: #9f3c16;
+      }
+      .eyebrow::before { content: ''; width: 26px; height: 1px; background: #9f3c16; }
+      h1 {
+        margin-top: 26px;
+        font-family: 'Playfair Display', serif;
+        font-size: 74px;
+        font-weight: 500;
+        line-height: 1.03;
+        letter-spacing: -1.9px;
+        color: #20211f;
+      }
+      .intro {
+        margin-top: 24px;
+        max-width: 560px;
+        font-size: 19px;
+        line-height: 1.62;
+        color: #555651;
+      }
+      .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; }
+      .chip {
+        padding: 7px 12px;
+        border: 1px solid #d4d0c5;
+        border-radius: 3px;
+        background: #fcfbf7;
+        font-family: 'Spline Sans Mono', monospace;
+        font-size: 12.5px;
+        color: #20211f;
+      }
+      .chip strong { color: #9f3c16; font-weight: 600; }
+      .chips .sage { background: #e3ece7; border-color: #c3d5cb; color: #163324; }
+      .foot {
+        position: absolute;
+        left: 60px;
+        right: 60px;
+        bottom: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 16px;
+        border-top: 1px solid #d4d0c5;
+        font-family: 'Spline Sans Mono', monospace;
+        font-size: 12.5px;
+        letter-spacing: 0.4px;
+        color: #555651;
+      }
+      .place { display: inline-flex; align-items: center; gap: 9px; color: #20211f; }
+      .flag { width: 23px; height: 15.3px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(32,33,31,.18); }
+      .portrait {
+        position: relative;
+        align-self: stretch;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+        margin-top: 2px;
+        border: 1px solid #d4d0c5;
+        border-radius: 10px;
+        background: #fcfbf7;
+        box-shadow: 0 26px 50px -34px rgba(32, 33, 31, 0.45);
+      }
+      .portrait img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border: 1px solid #d4d0c5;
+        border-radius: 6px;
+      }
+      .badge {
+        position: absolute;
+        left: -28px;
+        bottom: 34px;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        padding: 12px 16px 13px;
+        border: 1px solid #d4d0c5;
+        border-left: 2px solid #c85a32;
+        border-radius: 0 6px 6px 0;
+        background: #f0ede4;
+        box-shadow: 0 14px 28px -20px rgba(32, 33, 31, 0.5);
+      }
+      .badge span:first-child {
+        font-family: 'Spline Sans Mono', monospace;
+        font-size: 10.5px;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        color: #9f3c16;
+      }
+      .badge span:last-child {
+        font-family: 'Playfair Display', serif;
+        font-size: 20px;
+        font-weight: 500;
+        color: #20211f;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div>
+        <p class="eyebrow">Merouane Belmokhtar · Full-Stack Product Engineer</p>
+        <h1>Curious by nature.<br />Driven to build<br />things that matter.</h1>
+        <p class="intro">
+          I take ideas from first principles to production — thoughtful products, hard problems and
+          the systems around them.
+        </p>
+        <div class="chips">
+          <span class="chip"><strong>Wenari</strong> · Founder · Google Play</span>
+          <span class="chip">Occibo · ~83% smaller exports</span>
+          <span class="chip sage">Yak · Rust &amp; SWC</span>
+        </div>
+      </div>
+
+      <div class="portrait">
+        <img
+          src="file:///C:/Users/PC/Desktop/portfolio/public/images/hero-artifact-896.webp"
+          alt=""
+        />
+        <div class="badge">
+          <span>Flagship product</span>
+          <span>Wenari · 0 → 1</span>
+        </div>
+      </div>
+
+      <div class="foot">
+        <span class="place">
+          <svg class="flag" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
+            <rect width="900" height="600" fill="#fff" />
+            <path fill="#006233" d="M0 0h450v600H0z" />
+            <path
+              fill="#d21034"
+              d="M579.904 225a150 150 0 1 0 0 150 120 120 0 1 1 0-150M585.676 300 450 255.916l83.853 115.413v-142.658L450 344.084z"
+            />
+          </svg>
+          Blida, Algeria · CET (UTC+1) · Open to remote roles
+        </span>
+        <span>merouanos.com</span>
+      </div>
+    </div>
+  </body>
+</html>

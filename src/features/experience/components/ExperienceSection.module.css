@@ -1,0 +1,261 @@
+.section {
+  padding-block: var(--section-space);
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-surface);
+}
+
+.ledger {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 4.2fr) minmax(0, 5.6fr);
+  gap: 0.75rem 1.75rem;
+  align-items: start;
+  padding: 1.5rem 0 1.65rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.period {
+  padding-top: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.71875rem;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  color: var(--color-ink-variant);
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.role {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.008em;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+.org {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-primary);
+}
+
+.orgNote {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-variant);
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.summary {
+  max-width: 60ch;
+  font-size: 0.9063rem;
+  line-height: 1.68;
+  color: var(--color-ink-variant);
+  text-wrap: pretty;
+}
+
+.quote {
+  max-width: 56ch;
+  padding: 0.6rem 0.85rem 0.65rem;
+  border-left: 2px solid var(--color-terracotta);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--color-surface-low);
+}
+
+.quote p {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+.quote footer {
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-variant);
+}
+
+.tags {
+  margin-top: 0.05rem;
+}
+
+.caseLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0;
+  border-radius: var(--radius-xs);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-decoration-color: rgba(159, 60, 22, 0.4);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition:
+    color var(--duration-fast) ease-out,
+    text-decoration-color var(--duration-fast) ease-out;
+}
+
+.caseLink:hover {
+  color: var(--color-primary-strong);
+  text-decoration-color: currentColor;
+}
+
+.footnote {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.65;
+  color: var(--color-ink-variant);
+}
+
+.footnoteIcon {
+  flex: none;
+  margin-top: 0.15rem;
+  color: var(--color-terracotta);
+}
+
+/* ── Education ───────────────────────────────────────────────── */
+.education {
+  display: grid;
+  grid-template-columns: minmax(0, 3.2fr) minmax(0, 8.8fr);
+  gap: 1rem 1.75rem;
+  margin-top: clamp(2.25rem, 1.8rem + 2vw, 3.25rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.educationLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.educationNote {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-variant);
+}
+
+.educationList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.educationItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.qualification {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--color-ink);
+}
+
+.institution {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+.educationMeta {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.6;
+  color: var(--color-ink-variant);
+}
+
+@media (max-width: 999px) {
+  .entry {
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    grid-template-areas:
+      'period identity'
+      'period detail';
+    gap: 0.6rem 1.5rem;
+  }
+
+  .period {
+    grid-area: period;
+    padding-top: 0.3rem;
+  }
+
+  .identity {
+    grid-area: identity;
+  }
+
+  .detail {
+    grid-area: detail;
+  }
+}
+
+@media (max-width: 720px) {
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'period'
+      'identity'
+      'detail';
+    gap: 0.55rem;
+    padding: 1.35rem 0 1.5rem;
+  }
+
+  .period {
+    padding-top: 0;
+  }
+
+  .detail {
+    margin-top: 0.25rem;
+  }
+
+  .education {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .educationList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

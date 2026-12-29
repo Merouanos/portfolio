@@ -1,0 +1,187 @@
+.section {
+  padding-block: var(--section-space);
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-surface-low);
+}
+
+.headGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(2rem, 1rem + 4.5vw, 4.5rem);
+  align-items: start;
+  margin-bottom: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
+}
+
+.headMain {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.95rem;
+}
+
+.headLede {
+  max-width: 36ch;
+}
+
+.quoteCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  overflow: hidden;
+  padding: clamp(1.4rem, 1rem + 1.8vw, 2.1rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-lowest);
+  box-shadow: var(--shadow-soft);
+}
+
+.quoteMark {
+  position: absolute;
+  top: -1.4rem;
+  right: 1rem;
+  font-family: var(--font-serif);
+  font-size: 9.5rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-primary-container);
+  pointer-events: none;
+  user-select: none;
+}
+
+.quoteBlock {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin: 0;
+}
+
+.quoteMain {
+  max-width: 34ch;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 1.06rem + 0.7vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.36;
+  letter-spacing: -0.008em;
+  color: var(--color-ink);
+  text-wrap: pretty;
+}
+
+.quoteEmphasis {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 0.95rem + 0.22vw, 1.1rem);
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--color-primary);
+}
+
+.quoteSupporting {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-line);
+  font-size: 0.875rem;
+  line-height: 1.68;
+  color: var(--color-ink-variant);
+}
+
+.supportLabel {
+  display: inline-block;
+  margin-right: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-ink-variant);
+}
+
+.quoteFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.author {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+
+.authorRole {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-ink-variant);
+}
+
+.authorDate {
+  margin-top: 0.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-variant);
+}
+
+.docsHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.docsTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-ink);
+}
+
+.docsNote {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-variant);
+}
+
+.docGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 0.6rem + 1.4vw, 1.5rem);
+  align-items: stretch;
+}
+
+.docItem {
+  display: flex;
+  min-width: 0;
+}
+
+.docItem > * {
+  width: 100%;
+}
+
+@media (max-width: 1040px) {
+  .headGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .headLede {
+    max-width: 52ch;
+  }
+}
+
+@media (max-width: 900px) {
+  .docGrid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 40rem;
+  }
+}

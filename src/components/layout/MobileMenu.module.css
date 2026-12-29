@@ -1,0 +1,200 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background-color: var(--color-surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--header-h);
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid var(--color-line);
+  flex: none;
+}
+
+.wordmark {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.closeButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-lowest);
+  color: var(--color-ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  transition:
+    background-color var(--duration-fast) ease-out,
+    border-color var(--duration-fast) ease-out;
+}
+
+.closeButton:hover {
+  background: var(--color-surface-low);
+  border-color: var(--color-outline);
+}
+
+.nav {
+  padding: 0.75rem var(--gutter) 1.25rem;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list > li {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.list > li:first-child {
+  border-top: 1px solid var(--color-line);
+}
+
+.navLink {
+  display: grid;
+  grid-template-columns: 2.35rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3.6rem;
+  padding: 0.6rem 0.15rem;
+  border-radius: var(--radius-xs);
+  color: var(--color-ink);
+  transition: color var(--duration-fast) ease-out;
+}
+
+.navIndex {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-variant);
+}
+
+.navLabel {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 5.4vw, 2rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.navArrow {
+  color: var(--color-terracotta);
+  opacity: 0.55;
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    opacity var(--duration-fast) ease-out;
+}
+
+.navLink:hover .navLabel,
+.navLink:focus-visible .navLabel {
+  color: var(--color-primary);
+}
+
+.navLink[data-active='true'] .navLabel,
+.navLink[data-active='true'] .navIndex {
+  color: var(--color-primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .navLink:hover .navArrow {
+    transform: translate(2px, -2px);
+    opacity: 1;
+  }
+}
+
+.footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding: 1.25rem var(--gutter) calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--color-line);
+  background: var(--color-surface-low);
+}
+
+.cvButton {
+  width: 100%;
+}
+
+.footerMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.emailLink {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-terracotta);
+  text-underline-offset: 4px;
+}
+
+.emailLink:hover {
+  color: var(--color-primary);
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.15rem;
+}
+
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.socialLink:hover {
+  color: var(--color-primary);
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-variant);
+}
+
+.flag {
+  inline-size: 1.4rem;
+  block-size: auto;
+  flex: none;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(32, 33, 31, 0.16);
+}
+
+@media (min-width: 640px) {
+  .navLabel {
+    font-size: 2rem;
+  }
+}

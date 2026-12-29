@@ -1,0 +1,41 @@
+.section {
+  padding-block: clamp(3rem, 2.1rem + 3.4vw, 5rem);
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-surface);
+}
+
+.recessed {
+  background: var(--color-surface-low);
+}
+
+.sage {
+  background: var(--color-sage-container);
+  border-color: var(--color-sage-line);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  max-width: 54rem;
+  margin-bottom: clamp(1.6rem, 1.1rem + 2vw, 2.5rem);
+}
+
+.intro {
+  max-width: 56ch;
+  font-size: 1.0313rem;
+  line-height: 1.7;
+  color: var(--color-ink-variant);
+  text-wrap: pretty;
+}
+
+.sage .intro {
+  color: var(--color-on-sage-container);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
