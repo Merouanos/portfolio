@@ -63,3 +63,14 @@ export const capabilityGroups: CapabilityGroup[] = [
 
 export const capabilitiesIntro =
   'Grouped by layer rather than arbitrary percentages — chosen for fit, reliability and the problem at hand.';
+
+/** Short stack line for recruiter-facing summaries; every item also exists in the groups above. */
+export const coreStack = [
+  'TypeScript',
+  'React',
+  'React Native',
+  'Node.js',
+  'PostgreSQL',
+  'Docker',
+  'CI/CD',
+] as const;

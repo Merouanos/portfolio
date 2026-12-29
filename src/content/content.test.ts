@@ -1,11 +1,12 @@
 import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { capabilityGroups } from '../content/capabilities';
+import { capabilityGroups, coreStack } from '../content/capabilities';
 import { documents } from '../content/documents';
 import { education, experience } from '../content/experience';
 import { sectionNav } from '../content/navigation';
 import { yakPullRequests, yakRepo } from '../content/openSource';
 import { alsoBuilt, portfolioProjects, wenariTraceSteps } from '../content/portfolio';
+import { highlights, socials } from '../content/profile';
 import { principles } from '../content/principles';
 import { portfolioTestimonials } from '../content/testimonials';
 import {
@@ -99,6 +100,7 @@ describe('Portfolio content integrity', () => {
     ]);
 
     for (const project of portfolioProjects) {
+      expect(project.meta.trim()).not.toBe('');
       expect(project.problem.trim()).not.toBe('');
       expect(project.work.trim()).not.toBe('');
       expect(project.result.trim()).not.toBe('');
@@ -106,6 +108,21 @@ describe('Portfolio content integrity', () => {
       expect(project.links.length).toBeGreaterThan(0);
       expect(existsSync(publicPath(project.image.src))).toBe(true);
       for (const link of project.links) expectInternalHrefResolves(link.href);
+    }
+
+    expect(highlights.map((item) => item.href)).toEqual([
+      '/work/wenari',
+      '/work/occibo',
+      '/work/climatecraft',
+      '/open-source/yak',
+    ]);
+    for (const item of highlights) expectInternalHrefResolves(item.href);
+    for (const social of socials) expect(social.href.startsWith('https://')).toBe(true);
+    for (const item of coreStack) {
+      expect(
+        capabilityGroups.some((group) => group.items.includes(item)),
+        `${item} exists in capability groups`,
+      ).toBe(true);
     }
 
     expect(wenariTraceSteps).toHaveLength(4);

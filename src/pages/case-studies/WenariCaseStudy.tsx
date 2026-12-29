@@ -1,9 +1,27 @@
-import { AppLink } from '../../components/ui/Link';
+import {
+  wenariArchitecture,
+  wenariDecisions,
+  wenariHero,
+  wenariLessons,
+  wenariProblem,
+  wenariScreens,
+  wenariStack,
+} from '../../content/wenari';
 import { getPortfolioProject } from '../../content/portfolio';
+import { ArchitectureExplorer } from '../../features/projects/components/ArchitectureExplorer';
 import { CaseStudyShell } from '../work/CaseStudyShell';
-import styles from './CaseStudyDetails.module.css';
+import {
+  DecisionGrid,
+  DetailList,
+  DetailSection,
+  ScreenshotGallery,
+  StackList,
+} from './CaseStudyParts';
 
 const project = getPortfolioProject('wenari');
+const selectedScreens = wenariScreens.filter((screen) =>
+  ['home', 'log', 'categories', 'currencies'].includes(screen.id),
+);
 
 export function WenariCaseStudy() {
   return (
@@ -14,42 +32,51 @@ export function WenariCaseStudy() {
       seoDescription="How Merouane Belmokhtar built Wenari, a money tracker for the web and Google Play, with React Native, Expo, Node.js, Express and PostgreSQL."
       projectRole="Founder and solo full-stack engineer"
       timeline="September 2026 — present"
+      lede={wenariHero.lede}
+      eyebrow={wenariHero.eyebrow}
+      metrics={wenariHero.metrics}
     >
-      <section className={styles.detailSection}>
-        <h2>A ledger for real accounts</h2>
-        <p>
-          Wenari tracks income, expenses and transfers across multiple accounts and more than 140
-          currencies. It also covers partial debt repayments, savings goals, recurring expenses and
-          forecasts.
-        </p>
-      </section>
+      <DetailSection eyebrow={wenariProblem.eyebrow} title={wenariProblem.title}>
+        {wenariProblem.paragraphs.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </DetailSection>
 
-      <section className={styles.detailSection}>
-        <h2>AI entries wait for review</h2>
-        <p>
-          Text, voice, receipt and bank-statement workflows create an editable suggestion. The
-          entry is validated and stays out of the ledger until the user confirms it.
-        </p>
-      </section>
+      <DetailSection
+        eyebrow={wenariArchitecture.eyebrow}
+        title={wenariArchitecture.title}
+        layout="stacked"
+      >
+        <p>{wenariArchitecture.intro}</p>
+        <ArchitectureExplorer
+          nodes={wenariArchitecture.nodes}
+          flowNote={wenariArchitecture.flowNote}
+        />
+      </DetailSection>
 
-      <section className={styles.detailSection}>
-        <h2>Stack and release</h2>
-        <ul>
-          <li>React Native, Expo Router and TypeScript for the client.</li>
-          <li>Node.js and Express for the API; PostgreSQL through Supabase for the ledger.</li>
-          <li>Seven languages, with the web app and Android release live and iOS in preparation.</li>
-        </ul>
-        <p>
-          Receipt and statement files are stored in Cloudflare R2, separately from the ledger.
-        </p>
-        <p>
-          <AppLink to="https://wenari-mobile.vercel.app/">Open the Wenari web app ↗</AppLink>
-          {' · '}
-          <AppLink to="https://play.google.com/store/apps/details?id=com.wenari.app">
-            Google Play listing ↗
-          </AppLink>
-        </p>
-      </section>
+      <DetailSection
+        eyebrow="03 · Decisions"
+        title="Key decisions and trade-offs"
+        layout="stacked"
+      >
+        <DecisionGrid decisions={wenariDecisions} />
+      </DetailSection>
+
+      <DetailSection eyebrow="04 · Product" title="Inside the app" layout="stacked">
+        <p>Four screens from the public product artwork.</p>
+        <ScreenshotGallery screens={selectedScreens} label="Wenari product screens" />
+      </DetailSection>
+
+      <DetailSection eyebrow="05 · Stack & lessons" title="Stack and lessons from shipping">
+        <StackList items={wenariStack} label="Wenari stack" />
+        <DetailList>
+          {wenariLessons.map((lesson) => (
+            <li key={lesson.title}>
+              <strong>{lesson.title}.</strong> {lesson.body}
+            </li>
+          ))}
+        </DetailList>
+      </DetailSection>
     </CaseStudyShell>
   );
 }

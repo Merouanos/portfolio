@@ -28,6 +28,7 @@ export function PortfolioProjectSection({
     >
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>
+          <p className={styles.meta}>{project.meta}</p>
           <h2 id={`${project.id}-title`} className={styles.title}>
             {project.title}
           </h2>

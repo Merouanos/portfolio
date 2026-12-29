@@ -20,6 +20,17 @@
   max-width: 38rem;
 }
 
+.meta {
+  margin-bottom: 0.75rem;
+  color: var(--color-ink-variant);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: 0.035em;
+  text-wrap: pretty;
+}
+
 .title {
   max-width: 17ch;
   color: var(--color-ink);

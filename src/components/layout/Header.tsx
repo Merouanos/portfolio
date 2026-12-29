@@ -1,7 +1,11 @@
 import { Link } from 'react-router-dom';
-import { profile } from '../../content/profile';
+import { profile, socials } from '../../content/profile';
 import { AppLink } from '../ui/Link';
 import styles from './Header.module.css';
+
+const headerSocials = socials.filter((social) =>
+  ['GitHub', 'LinkedIn'].includes(social.label),
+);
 
 export function Header() {
   return (
@@ -18,6 +22,15 @@ export function Header() {
           <AppLink className={styles.navLink} to={profile.cvHref}>
             CV
           </AppLink>
+          {headerSocials.map((social) => (
+            <AppLink
+              key={social.label}
+              className={`${styles.navLink} ${styles.optionalLink}`}
+              to={social.href}
+            >
+              {social.label}
+            </AppLink>
+          ))}
           <a className={styles.navLink} href={`mailto:${profile.email}`}>
             Email
           </a>

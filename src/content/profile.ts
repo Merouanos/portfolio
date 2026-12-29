@@ -60,6 +60,11 @@ export const highlights = [
     href: '/work/occibo',
   },
   {
+    kicker: 'ClimateCraft · Project 2042',
+    text: '400+ organic downloads',
+    href: '/work/climatecraft',
+  },
+  {
     kicker: 'Yak · Rust + SWC',
     text: '2 open pull requests',
     href: '/open-source/yak',

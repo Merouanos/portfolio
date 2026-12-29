@@ -1,11 +1,12 @@
 import { AppLink } from '../../components/ui/Link';
 import { CopyAddress } from '../../features/contact';
+import { ExperienceSnapshot } from '../../features/experience/components/ExperienceSnapshot';
 import { PortfolioProjectSection } from '../../features/projects/components/PortfolioProjectSection';
 import { OcciboSizeComparison } from '../../features/projects/components/OcciboSizeComparison';
 import { WenariTrace } from '../../features/projects/components/WenariTrace';
 import { WhatPeopleSay } from '../../features/recommendations/components/WhatPeopleSay';
 import { alsoBuilt, heroCopy, portfolioProjects } from '../../content/portfolio';
-import { profile } from '../../content/profile';
+import { highlights, profile, socials } from '../../content/profile';
 import { Seo } from '../../lib/seo/Seo';
 import styles from './HomePage.module.css';
 
@@ -14,6 +15,8 @@ const projectById = (id: (typeof portfolioProjects)[number]['id']) => {
   if (!project) throw new Error(`Missing portfolio project: ${id}`);
   return project;
 };
+
+const heroTitleParts = heroCopy.title.split('full-stack');
 
 export default function HomePage() {
   return (
@@ -30,7 +33,9 @@ export default function HomePage() {
           <div className={styles.heroCopy}>
             <p className={styles.role}>{profile.role}</p>
             <h1 id="hero-title" className={styles.heroTitle}>
-              {heroCopy.title}
+              {heroTitleParts[0]}
+              <span className={styles.nowrap}>full-stack</span>
+              {heroTitleParts[1] ?? ''}
             </h1>
             <p className={styles.heroIntro}>{heroCopy.support}</p>
             <p className={styles.heroStatus}>{heroCopy.status}</p>
@@ -51,6 +56,21 @@ export default function HomePage() {
             </a>
           </div>
 
+          <aside className={styles.heroAside} aria-labelledby="hero-outcomes-title">
+            <h2 id="hero-outcomes-title" className={styles.outcomesTitle}>
+              Selected outcomes
+            </h2>
+            <ul className={styles.outcomeList}>
+              {highlights.map((item) => (
+                <li key={item.href}>
+                  <AppLink to={item.href} className={styles.outcomeLink}>
+                    <span className={styles.outcomeKicker}>{item.kicker}</span>
+                    <span className={styles.outcomeText}>{item.text}</span>
+                  </AppLink>
+                </li>
+              ))}
+            </ul>
+          </aside>
         </div>
       </section>
 
@@ -87,6 +107,8 @@ export default function HomePage() {
         </section>
       </div>
 
+      <ExperienceSnapshot />
+
       <WhatPeopleSay />
 
       <section className={styles.contactSection} id="contact" aria-labelledby="contact-title">
@@ -101,6 +123,14 @@ export default function HomePage() {
             </a>
             <CopyAddress />
           </div>
+          <nav className={styles.contactProfiles} aria-label="Profiles">
+            {socials.map((social) => (
+              <AppLink key={social.label} to={social.href}>
+                {social.label}
+                <span aria-hidden="true"> ↗</span>
+              </AppLink>
+            ))}
+          </nav>
         </div>
       </section>
     </>

@@ -8,6 +8,8 @@ export interface PortfolioProofLink {
 export interface PortfolioProject {
   id: 'wenari' | 'occibo' | 'climatecraft' | 'yak';
   title: string;
+  /** Compact role, context and dates shown on the work index. */
+  meta: string;
   problem: string;
   work: string;
   result: string;
@@ -46,6 +48,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'wenari',
     title: 'Wenari, a money tracker I built on my own',
+    meta: 'Founder & solo full-stack engineer · Sep 2026 — present',
     problem: 'Keeping track of money across accounts and currencies can get complicated fast.',
     work:
       'I built Wenari end to end with React Native, Expo, a Node.js and Express API, and PostgreSQL.',
@@ -77,6 +80,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'occibo',
     title: 'Making book exports much smaller',
+    meta: 'Full-Stack Developer Intern · IndieKidz GmbH, Berlin · Sep — Dec 2026',
     problem: 'Image-heavy book exports created large ZIPs that were slow to download.',
     work:
       'I compressed the exported images. Separately, I made deletion jobs archive and verify files before removing originals.',
@@ -97,8 +101,13 @@ export const portfolioProjects: PortfolioProject[] = [
     links: [
       { label: 'Occibo case study', href: '/work/occibo' },
       {
-        label: 'Internship certificate',
+        label: 'Internship certificate (PDF)',
         href: '/documents/Merouane-Belmokhtar-IndieKidz-Internship-Certificate.pdf',
+        external: false,
+      },
+      {
+        label: 'Recommendation letter (PDF)',
+        href: '/documents/Merouane-Belmokhtar-IndieKidz-Recommendation-Letter.pdf',
         external: false,
       },
     ],
@@ -106,6 +115,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'climatecraft',
     title: 'A Minecraft mod about climate change',
+    meta: 'Sole developer → Software & Systems Engineer · Project 2042 · Mar 2026 — present',
     problem: 'ClimateCraft makes the consequences of climate change visible through play.',
     work:
       'I shipped the first playable version as the sole developer in two weeks. I’m now a Software and Systems Engineer at Project 2042.',
@@ -141,6 +151,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     id: 'yak',
     title: 'Fixes I’ve sent to Yak',
+    meta: 'Open-source contributor · Rust + SWC · Dec 2026',
     problem:
       'Yak could drop a component’s default className for a falsy CSS condition, or accept a dynamic selector.',
     work:
@@ -167,6 +178,11 @@ export const portfolioProjects: PortfolioProject[] = [
       {
         label: 'PR #872 · Open',
         href: 'https://github.com/galaxuslabs/yak/pull/872',
+        external: true,
+      },
+      {
+        label: 'Yak repository',
+        href: 'https://github.com/galaxuslabs/yak',
         external: true,
       },
     ],

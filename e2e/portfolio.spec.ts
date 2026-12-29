@@ -57,6 +57,47 @@ test.describe('Portfolio content and navigation', () => {
     await expect(page.getByText('Work you can open', { exact: true })).toHaveCount(0);
     await expect(page.getByRole('heading', { level: 2, name: 'About', exact: true })).toHaveCount(0);
 
+    const primaryNav = page.getByRole('navigation', { name: 'Primary' });
+    await expect(primaryNav.getByRole('link', { name: /GitHub/ })).toBeVisible();
+    await expect(primaryNav.getByRole('link', { name: /LinkedIn/ })).toBeVisible();
+
+    const outcomes = page.getByRole('complementary', { name: 'Selected outcomes' });
+    await expect(outcomes.getByRole('link')).toHaveCount(4);
+    await expect(
+      outcomes.getByRole('link', { name: /ClimateCraft.*400\+ organic downloads/ }),
+    ).toHaveAttribute('href', '/work/climatecraft');
+
+    await expect(page.getByRole('heading', { level: 2, name: 'Experience at a glance' })).toBeVisible();
+    const experience = page.locator('#experience');
+    await expect(experience).toContainText('Software and Systems Engineer');
+    await expect(experience).toContainText('Full-Stack Developer Intern');
+    await expect(experience).toContainText('Core stack:');
+    await expect(experience.getByRole('link', { name: /CV \(PDF\)/ })).toHaveAttribute(
+      'href',
+      '/documents/Merouane-Belmokhtar-CV.pdf',
+    );
+
+    await expect(page.locator('#wenari')).toContainText('Founder & solo full-stack engineer');
+    const contactProfiles = page
+      .locator('#contact')
+      .getByRole('navigation', { name: 'Profiles' });
+    await expect(contactProfiles.getByRole('link', { name: /GitHub/ })).toHaveAttribute(
+      'href',
+      'https://github.com/Merouanos',
+    );
+    await expect(contactProfiles.getByRole('link', { name: /LinkedIn/ })).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/in/merouane-belmokhtar-a083a2338/',
+    );
+    await expect(contactProfiles.getByRole('link', { name: /Upwork/ })).toHaveAttribute(
+      'href',
+      'https://www.upwork.com/freelancers/~0104a785fd2787fce5',
+    );
+    await expect(page.getByRole('link', { name: /View recommendation on LinkedIn/ })).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/in/merouane-belmokhtar-a083a2338/',
+    );
+
     await expect(page.locator('#wenari [data-trace-step]')).toHaveCount(4);
     await expect(page.locator('#wenari [data-trace-step="02"] h4')).toHaveText('API');
     expect(errors).toEqual([]);
@@ -87,6 +128,60 @@ test.describe('Portfolio content and navigation', () => {
         `https://merouanos.com${route}`,
       );
     }
+  });
+
+  test('case studies show metrics, clean proof links, next-case navigation and a contact CTA', async ({
+    page,
+  }) => {
+    const caseStudies = [
+      { path: '/work/wenari', next: '/work/occibo', proofLabel: 'Open the web app' },
+      {
+        path: '/work/occibo',
+        next: '/work/climatecraft',
+        proofLabel: 'Recommendation letter',
+      },
+      {
+        path: '/work/climatecraft',
+        next: '/open-source/yak',
+        proofLabel: 'ClimateCraft source',
+      },
+      { path: '/open-source/yak', next: '/work/wenari', proofLabel: 'Yak repository' },
+    ];
+
+    for (const item of caseStudies) {
+      await page.goto(item.path);
+      await expect(page.locator('main h1')).toBeVisible();
+
+      const metrics = page.locator('dl[aria-label$="at a glance"]');
+      await expect(metrics).toBeVisible();
+      expect(await metrics.locator('> div').count(), `${item.path} metrics`).toBeGreaterThan(0);
+
+      const proof = page.getByRole('navigation', { name: /proof links/i });
+      await expect(proof).toBeVisible();
+      const proofHrefs = await proof
+        .locator('a')
+        .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+      expect(proofHrefs.length, `${item.path} proof links`).toBeGreaterThan(0);
+      expect(proofHrefs, `${item.path} proof links`).not.toContain(item.path);
+      await expect(proof.getByRole('link', { name: new RegExp(item.proofLabel) })).toBeVisible();
+      expect(await page.locator(`a[href="${item.path}"]`).count(), `${item.path} self links`).toBe(0);
+
+      const next = page.getByRole('navigation', { name: 'Next case study' });
+      await expect(next.locator('a')).toHaveAttribute('href', item.next);
+      await expect(page.getByRole('link', { name: 'Email me', exact: true })).toHaveAttribute(
+        'href',
+        'mailto:jessemerouane@gmail.com',
+      );
+    }
+  });
+
+  test('next-case navigation moves through the work in order', async ({ page }) => {
+    await page.goto('/work/wenari');
+    await page.getByRole('navigation', { name: 'Next case study' }).getByRole('link').click();
+    await expect(page).toHaveURL(/\/work\/occibo$/);
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Making book exports much smaller' }),
+    ).toBeVisible();
   });
 
   test('work links scroll to the work section and back-to-top returns to the top', async ({
