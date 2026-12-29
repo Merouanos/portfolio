@@ -15,9 +15,6 @@ export function Header() {
           <AppLink className={styles.navLink} to="/#work">
             Work
           </AppLink>
-          <AppLink className={styles.navLink} to="/#about">
-            About
-          </AppLink>
           <AppLink className={styles.navLink} to={profile.cvHref}>
             CV
           </AppLink>

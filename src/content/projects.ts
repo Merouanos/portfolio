@@ -7,7 +7,7 @@ export const wenariProject: ProjectHighlight = {
   category: 'Flagship product',
   timeline: 'Sep 2026 — Present · Live on the web & Google Play',
   summary:
-    'A personal finance app I founded and built solo, from a blank repository to a live web app and public Google Play release. Designed around real accounts, 140+ currencies and AI-assisted entry that stays reviewable.',
+    'A personal finance app I founded and built solo, now live on the web and Google Play. Designed around real accounts, 140+ currencies and AI-assisted entry that stays reviewable.',
   metrics: [
     { value: '140+', label: 'currencies in a multi-account ledger' },
     { value: '7', label: 'languages, localised end to end' },
@@ -15,7 +15,7 @@ export const wenariProject: ProjectHighlight = {
   points: [
     'React Native and Expo client in TypeScript, backed by a Node.js and Express API with PostgreSQL.',
     'Text, voice, receipt and bank-statement workflows draft entries for review before saving.',
-    'Seven languages, 140+ currencies, a 14-day closed test with 12 testers, and operational alerts.',
+    'Seven languages, 140+ currencies, a 14-day closed test, and operational alerts.',
   ],
   stackLabel: 'React Native · Expo · TypeScript · Node.js · PostgreSQL · AI',
   statusLabel: 'Live on web & Google Play',

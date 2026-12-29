@@ -29,7 +29,7 @@ export const principles: Principle[] = [
     id: 'ownership',
     title: 'Take responsibility for what happens after deployment.',
     example:
-      'I set up Grafana from scratch at IndieKidz, wired Telegram operational alerts into Wenari, and ran its Google Play closed test with 12 testers over 14 days before the public launch.',
+      'I set up Grafana from scratch at IndieKidz, wired Telegram operational alerts into Wenari, and took the Android release through a 14-day Google Play closed test.',
   },
   {
     id: 'simplicity',

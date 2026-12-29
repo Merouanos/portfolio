@@ -59,18 +59,6 @@ export function CaseStudyShell({
         </header>
 
         <div className={`container ${styles.body}`}>
-          <section className={styles.fact}>
-            <h2>The problem</h2>
-            <p>{project.problem}</p>
-          </section>
-          <section className={styles.fact}>
-            <h2>What I did</h2>
-            <p>{project.work}</p>
-          </section>
-          <section className={styles.fact}>
-            <h2>Key result</h2>
-            <p>{project.result}</p>
-          </section>
           {children}
           <nav className={styles.proofLinks} aria-label={`${project.title} proof links`}>
             <h2>Proof</h2>

@@ -5,7 +5,6 @@ import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/typography.css';
 import './styles/global.css';
-import './styles/animations.css';
 
 const rootElement = document.getElementById('root');
 

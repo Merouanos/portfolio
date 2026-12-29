@@ -43,15 +43,6 @@
   text-wrap: pretty;
 }
 
-.label {
-  display: block;
-  margin-bottom: 0.3rem;
-  color: var(--color-ink-variant);
-  font-size: 0.875rem;
-  font-weight: 650;
-  line-height: 1.4;
-}
-
 .result {
   margin-top: 1.5rem;
   border-left: 2px solid var(--color-primary);

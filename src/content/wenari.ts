@@ -3,7 +3,7 @@ import type { ArchitectureNode, CaseLink, ProductDecision, ProductScreen } from 
 export const wenariHero = {
   eyebrow: 'Case study · Flagship product',
   title: 'Wenari',
-  lede: 'Your money, made clear. An AI-powered personal finance app built solo — from an empty repository to a live web app and a public Google Play release.',
+  lede: 'Your money, made clear. An AI-powered personal finance app built solo and released on the web and Google Play.',
   meta: [
     { label: 'Role', value: 'Founder & Solo Full-Stack Engineer' },
     { label: 'Timeline', value: 'September 2026 — Present' },
@@ -13,8 +13,7 @@ export const wenariHero = {
   metrics: [
     { value: '140+', label: 'currencies in one multi-account ledger' },
     { value: '7', label: 'languages, localised end to end' },
-    { value: '12', label: 'testers in a 14-day closed test' },
-    { value: '0 → 1', label: 'empty repository to public release' },
+    { value: 'Web + Android', label: 'live releases' },
   ],
   links: [
     {
@@ -78,8 +77,7 @@ export const wenariPillars = [
 export const wenariArchitecture = {
   eyebrow: '02 · Architecture',
   title: 'How the pieces fit together',
-  intro:
-    'A logical view derived from the documented production stack. Select a layer to see what it does and why it is there.',
+  intro: 'Follow an expense from the mobile app through the API to the ledger.',
   flowNote: 'AI drafts are validated and reviewed by the user before they write to the ledger.',
   nodes: [
     {
@@ -116,7 +114,7 @@ export const wenariArchitecture = {
       subtitle: 'Vercel · Web app · Telegram alerts · Google Play',
       stack: ['Vercel', 'Web app', 'Telegram operational alerts', '14-day closed test', 'Google Play'],
       rationale:
-        'Wenari is deployed on Vercel with a live web app at wenari-mobile.vercel.app, and Telegram alerts surface operational issues without waiting for a dashboard visit. The Android release went through Google Play’s 14-day closed test with 12 testers, whose feedback was evaluated before the public launch.',
+        'Wenari is deployed on Vercel with a live web app at wenari-mobile.vercel.app, and Telegram alerts surface operational issues without waiting for a dashboard visit. The Android release completed Google Play’s 14-day closed test before public launch.',
     },
   ] satisfies ArchitectureNode[],
 };
@@ -153,9 +151,9 @@ export const wenariDecisions: ProductDecision[] = [
     index: '04',
     title: 'Take it all the way to release.',
     problem:
-      'An app in a repository is not a product. Launching means passing store requirements, surviving real devices and watching what happens after install.',
+      'A working app still needs a release process, device testing and ongoing operations.',
     decision:
-      'Owned product, UX, architecture, release and operations: localisation for seven languages, a 14-day closed test with 12 testers, Telegram operational alerts, and an iOS build in preparation.',
+      'Owned product, UX, architecture, release and operations: localisation for seven languages, a 14-day closed test, Telegram operational alerts, and an iOS build in preparation.',
     outcome: 'Wenari is live on the web and publicly available on Google Play for Android, with iOS in preparation.',
   },
 ];

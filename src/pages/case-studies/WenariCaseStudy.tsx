@@ -37,12 +37,10 @@ export function WenariCaseStudy() {
         <ul>
           <li>React Native, Expo Router and TypeScript for the client.</li>
           <li>Node.js and Express for the API; PostgreSQL through Supabase for the ledger.</li>
-          <li>Seven languages: English, Arabic, French, Spanish, Portuguese, German and Afrikaans.</li>
-          <li>A 14-day Google Play closed test with 12 testers before public release.</li>
+          <li>Seven languages, with the web app and Android release live and iOS in preparation.</li>
         </ul>
         <p>
-          The web app is live, Android is on Google Play, and iOS is in preparation. The documented
-          architecture also uses Cloudflare R2 for receipt and statement files.
+          Receipt and statement files are stored in Cloudflare R2, separately from the ledger.
         </p>
         <p>
           <AppLink to="https://wenari-mobile.vercel.app/">Open the Wenari web app ↗</AppLink>
