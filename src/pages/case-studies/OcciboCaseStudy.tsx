@@ -1,9 +1,29 @@
-import { AppLink } from '../../components/ui/Link';
+import {
+  assetCompressionFlow,
+  occiboContext,
+  occiboHero,
+  occiboOutcome,
+  occiboWork,
+  safeDeletionFlow,
+} from '../../content/occibo';
 import { getPortfolioProject } from '../../content/portfolio';
+import { featuredRecommendation, featuredRecommendationSupporting } from '../../content/recommendations';
+import { OcciboSizeComparison } from '../../features/projects/components/OcciboSizeComparison';
 import { CaseStudyShell } from '../work/CaseStudyShell';
-import styles from './CaseStudyDetails.module.css';
+import {
+  DetailSection,
+  FlowSteps,
+  InfoGrid,
+  Note,
+  PullQuote,
+} from './CaseStudyParts';
 
 const project = getPortfolioProject('occibo');
+const exportWork = occiboWork.find((item) => item.index === '01');
+const deletionWork = occiboWork.find((item) => item.index === '03');
+const productionWork = occiboWork.filter((item) =>
+  ['02', '04', '05', '06'].includes(item.index),
+);
 
 export function OcciboCaseStudy() {
   return (
@@ -14,47 +34,56 @@ export function OcciboCaseStudy() {
       seoDescription="Full-stack work at IndieKidz: smaller asset export archives, verified deletion jobs, account recovery and Grafana monitoring."
       projectRole="Full-Stack Developer Intern · IndieKidz GmbH"
       timeline="11 September–10 December 2026 · part-time, up to 20 h/week"
+      lede={occiboHero.lede}
+      eyebrow={occiboHero.eyebrow}
+      metrics={occiboHero.metrics}
     >
-      <section className={styles.detailSection}>
-        <h2>Smaller asset exports</h2>
-        <p>
-          Image-heavy book exports reached about 860 MB. I compressed the images, bringing the ZIPs
-          down to about 150 MB.
-        </p>
-      </section>
+      <DetailSection eyebrow={occiboContext.eyebrow} title={occiboContext.title}>
+        {occiboContext.paragraphs.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+        <Note>{occiboContext.productStatusNote}</Note>
+      </DetailSection>
 
-      <section className={styles.detailSection}>
-        <h2>Safer deletion</h2>
-        <p>
-          Book deletion runs as a background job. It archives the files, verifies the archive, and
-          removes originals only after verification. Failed steps can retry instead of leaving a
-          book half-deleted.
-        </p>
-      </section>
+      <DetailSection
+        eyebrow="02 · Performance"
+        title="Asset exports: smaller archives"
+        layout="stacked"
+      >
+        <p>{exportWork?.body}</p>
+        <FlowSteps steps={assetCompressionFlow} label="Asset export compression flow" />
+        <OcciboSizeComparison />
+      </DetailSection>
 
-      <section className={styles.detailSection}>
-        <h2>Production monitoring and delivery</h2>
-        <p>
-          I built Grafana monitoring from scratch for production environments and maintained CI/CD
-          build and deployment pipelines.
-        </p>
-        <ul>
-          <li>Implemented Google OAuth, email confirmation and password recovery.</li>
-          <li>Worked with engineering, UI/UX and QA on product defects and releases.</li>
-        </ul>
-      </section>
+      <DetailSection eyebrow="03 · Reliability" title="Safer book deletion">
+        <p>{deletionWork?.body}</p>
+        <FlowSteps steps={safeDeletionFlow} label="Safe book deletion flow" />
+      </DetailSection>
 
-      <section className={styles.detailSection}>
-        <h2>Employment record</h2>
-        <p>
-          The internship certificate records my role and dates with IndieKidz GmbH.
-        </p>
-        <p>
-          <AppLink to="/documents/Merouane-Belmokhtar-IndieKidz-Internship-Certificate.pdf">
-            Open the internship certificate
-          </AppLink>
-        </p>
-      </section>
+      <DetailSection
+        eyebrow="04 · Production engineering"
+        title="Beyond the happy path"
+        layout="stacked"
+      >
+        <InfoGrid
+          columns={2}
+          items={productionWork.map((item) => ({
+            id: item.index,
+            title: item.title,
+            detail: item.body,
+            meta: item.tag,
+          }))}
+        />
+      </DetailSection>
+
+      <DetailSection eyebrow="05 · The record" title={occiboOutcome.title}>
+        <p>{occiboOutcome.body}</p>
+        <p>{featuredRecommendationSupporting}</p>
+        <PullQuote
+          quote={`${featuredRecommendation.quote} ${featuredRecommendation.emphasis}`}
+          source={`${featuredRecommendation.author}, ${featuredRecommendation.role}, ${featuredRecommendation.org} · ${featuredRecommendation.date}`}
+        />
+      </DetailSection>
     </CaseStudyShell>
   );
 }

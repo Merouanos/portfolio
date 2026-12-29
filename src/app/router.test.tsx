@@ -53,6 +53,57 @@ describe('Application routing', () => {
       'download',
       'Merouane-Belmokhtar-CV.pdf',
     );
+    expect(screen.getByRole('link', { name: /View recommendation on LinkedIn/ })).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/in/merouane-belmokhtar-a083a2338/',
+    );
+
+    const outcomes = screen.getByRole('complementary', { name: 'Selected outcomes' });
+    expect(
+      within(outcomes)
+        .getAllByRole('link')
+        .map((link) => link.getAttribute('href')),
+    ).toEqual(['/work/wenari', '/work/occibo', '/work/climatecraft', '/open-source/yak']);
+
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Experience at a glance' }),
+    ).toBeInTheDocument();
+    const experienceSection = document.querySelector<HTMLElement>('#experience');
+    expect(experienceSection).not.toBeNull();
+    expect(
+      within(experienceSection as HTMLElement).getByRole('heading', {
+        level: 3,
+        name: 'Founder & Solo Full-Stack Engineer',
+      }),
+    ).toBeInTheDocument();
+    expect(
+      within(experienceSection as HTMLElement).getByText(/Core stack:/),
+    ).toBeInTheDocument();
+    expect(
+      within(experienceSection as HTMLElement).getByRole('link', { name: /CV \(PDF\)/ }),
+    ).toHaveAttribute('href', '/documents/Merouane-Belmokhtar-CV.pdf');
+
+    expect(
+      screen.getByText('Founder & solo full-stack engineer · Sep 2026 — present'),
+    ).toBeInTheDocument();
+
+    const contact = document.querySelector<HTMLElement>('#contact');
+    expect(contact).not.toBeNull();
+    const profiles = within(contact as HTMLElement).getByRole('navigation', {
+      name: 'Profiles',
+    });
+    expect(within(profiles).getByRole('link', { name: /GitHub/ })).toHaveAttribute(
+      'href',
+      'https://github.com/Merouanos',
+    );
+    expect(within(profiles).getByRole('link', { name: /LinkedIn/ })).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/in/merouane-belmokhtar-a083a2338/',
+    );
+    expect(within(profiles).getByRole('link', { name: /Upwork/ })).toHaveAttribute(
+      'href',
+      'https://www.upwork.com/freelancers/~0104a785fd2787fce5',
+    );
   });
 
   it('navigates into a case study and returns with browser-style history', async () => {
@@ -124,6 +175,182 @@ describe('Application routing', () => {
       `https://merouanos.com${path}`,
     );
     expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toBeTruthy();
+  });
+
+  it.each([
+    [
+      '/work/wenari',
+      'Wenari, a money tracker I built on my own',
+      '/work/occibo',
+      'Making book exports much smaller',
+    ],
+    [
+      '/work/occibo',
+      'Making book exports much smaller',
+      '/work/climatecraft',
+      'A Minecraft mod about climate change',
+    ],
+    [
+      '/work/climatecraft',
+      'A Minecraft mod about climate change',
+      '/open-source/yak',
+      'Fixes I’ve sent to Yak',
+    ],
+    [
+      '/open-source/yak',
+      'Fixes I’ve sent to Yak',
+      '/work/wenari',
+      'Wenari, a money tracker I built on my own',
+    ],
+  ])(
+    'frames %s with metrics, clean proof links, next-case navigation and a contact CTA',
+    async (path, heading, nextPath, nextTitle) => {
+      renderApp([path]);
+
+      expect(await screen.findByRole('heading', { level: 1, name: heading })).toBeInTheDocument();
+
+      const metrics = document.querySelector('dl[aria-label$="at a glance"]');
+      expect(metrics).not.toBeNull();
+      expect(metrics?.children.length).toBeGreaterThan(0);
+
+      const proof = screen.getByRole('navigation', { name: /proof links/i });
+      const proofLinks = within(proof).getAllByRole('link');
+      expect(proofLinks.length).toBeGreaterThan(0);
+      expect(proofLinks.map((link) => link.getAttribute('href'))).not.toContain(path);
+      expect(document.querySelector(`a[href="${path}"]`)).toBeNull();
+
+      const next = within(screen.getByRole('navigation', { name: 'Next case study' })).getByRole(
+        'link',
+      );
+      expect(next).toHaveAttribute('href', nextPath);
+      expect(next).toHaveTextContent(nextTitle);
+
+      expect(
+        screen.getByRole('heading', { level: 2, name: 'Want to work together?' }),
+      ).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: 'Email me' })).toHaveAttribute(
+        'href',
+        'mailto:jessemerouane@gmail.com',
+      );
+    },
+  );
+
+  it('renders Wenari architecture, decisions, screens and lessons', async () => {
+    renderApp(['/work/wenari']);
+
+    await screen.findByRole('heading', {
+      level: 1,
+      name: 'Wenari, a money tracker I built on my own',
+    });
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'How the pieces fit together' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Key decisions and trade-offs' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Inside the app' })).toBeInTheDocument();
+    expect(
+      within(screen.getByRole('group', { name: 'Wenari product screens' })).getAllByRole('img'),
+    ).toHaveLength(4);
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Stack and lessons from shipping' }),
+    ).toBeInTheDocument();
+  });
+
+  it('renders Occibo flows, size comparison, signed quote and document proof', async () => {
+    renderApp(['/work/occibo']);
+
+    await screen.findByRole('heading', { level: 1, name: 'Making book exports much smaller' });
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Asset exports: smaller archives' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('list', { name: 'Asset export compression flow' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Safer book deletion' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('list', { name: 'Safe book deletion flow' })).toBeInTheDocument();
+    expect(document.querySelector('#occibo-comparison')).not.toBeNull();
+    expect(
+      screen.getByText(/I recommend him without hesitation for future employment opportunities\./),
+    ).toBeInTheDocument();
+
+    const proof = screen.getByRole('navigation', { name: /proof links/i });
+    expect(within(proof).getByRole('link', { name: /Recommendation letter \(PDF\)/ })).toHaveAttribute(
+      'href',
+      '/documents/Merouane-Belmokhtar-IndieKidz-Recommendation-Letter.pdf',
+    );
+    expect(within(proof).getByRole('link', { name: /Internship certificate \(PDF\)/ })).toHaveAttribute(
+      'href',
+      '/documents/Merouane-Belmokhtar-IndieKidz-Internship-Certificate.pdf',
+    );
+  });
+
+  it('renders ClimateCraft outcomes, CO₂ loop, world effects and stack', async () => {
+    renderApp(['/work/climatecraft']);
+
+    await screen.findByRole('heading', {
+      level: 1,
+      name: 'A Minecraft mod about climate change',
+    });
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'How CO₂ drives the game world' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('list', { name: 'ClimateCraft CO₂ loop' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'What changes in the world' }),
+    ).toBeInTheDocument();
+    for (const effect of ['Canopy mechanic', 'Sea-level rise', 'The Hunter']) {
+      expect(screen.getByRole('heading', { level: 3, name: effect })).toBeInTheDocument();
+    }
+    expect(
+      screen.getByRole('list', { name: 'ClimateCraft stack' }),
+    ).toBeInTheDocument();
+  });
+
+  it('renders Yak code samples, issue links and the repository proof link', async () => {
+    renderApp(['/open-source/yak']);
+
+    await screen.findByRole('heading', { level: 1, name: 'Fixes I’ve sent to Yak' });
+    expect(
+      screen.getByRole('heading', {
+        level: 2,
+        name: /Preserve default className for falsy CSS conditions/,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: /Detect dynamic CSS selectors/ }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Issue #834/ })).toHaveAttribute(
+      'href',
+      'https://github.com/galaxuslabs/yak/issues/834',
+    );
+    expect(screen.getByRole('link', { name: /Issue #849/ })).toHaveAttribute(
+      'href',
+      'https://github.com/galaxuslabs/yak/issues/849',
+    );
+    const proof = screen.getByRole('navigation', { name: /proof links/i });
+    expect(within(proof).getByRole('link', { name: /Yak repository/ })).toHaveAttribute(
+      'href',
+      'https://github.com/galaxuslabs/yak',
+    );
+  });
+
+  it('links each case study to the next project in the portfolio', async () => {
+    const user = userEvent.setup();
+    renderApp(['/work/wenari']);
+
+    await screen.findByRole('heading', {
+      level: 1,
+      name: 'Wenari, a money tracker I built on my own',
+    });
+    await user.click(
+      within(screen.getByRole('navigation', { name: 'Next case study' })).getByRole('link'),
+    );
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Making book exports much smaller' }),
+    ).toBeInTheDocument();
   });
 
   it('shows the 404 page with noindex metadata for unknown routes', async () => {

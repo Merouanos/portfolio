@@ -1,6 +1,30 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('Responsive layout', () => {
+  test('hides optional header profiles on mobile and keeps every case study within the viewport', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    const primary = page.getByRole('navigation', { name: 'Primary' });
+    await expect(primary.getByRole('link', { name: /GitHub/ })).toBeHidden();
+    await expect(primary.getByRole('link', { name: /LinkedIn/ })).toBeHidden();
+    await expect(primary.getByRole('link', { name: 'Work' })).toBeVisible();
+
+    for (const route of [
+      '/work/wenari',
+      '/work/occibo',
+      '/work/climatecraft',
+      '/open-source/yak',
+    ]) {
+      await page.goto(route);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      );
+      expect(overflow, `${route} at 390px`).toBeLessThanOrEqual(1);
+    }
+  });
+
   for (const width of [360, 390, 768, 1440]) {
     test(`has no horizontal overflow and keeps project content visible at ${width}px`, async ({
       page,

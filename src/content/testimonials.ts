@@ -31,7 +31,7 @@ export const portfolioTestimonials: PortfolioTestimonial[] = [
     role: 'Founder, ReduceCO2Now',
     links: [
       {
-        label: 'View LinkedIn profile',
+        label: 'View recommendation on LinkedIn',
         href: 'https://www.linkedin.com/in/merouane-belmokhtar-a083a2338/',
         external: true,
       },

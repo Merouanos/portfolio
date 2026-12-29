@@ -1,12 +1,28 @@
 import { Link } from 'react-router-dom';
-import { profile } from '../../content/profile';
+import { profile, socials } from '../../content/profile';
+import { AppLink } from '../ui/Link';
 import styles from './Footer.module.css';
 
 export function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.inner}`}>
-        <p>© 2026 {profile.name}</p>
+        <div className={styles.identity}>
+          <p className={styles.name}>{profile.name}</p>
+          <p className={styles.role}>© 2026 · {profile.role}</p>
+        </div>
+
+        <nav className={styles.profiles} aria-label="Profiles">
+          {socials.map((social) => (
+            <AppLink key={social.label} to={social.href} className={styles.link}>
+              {social.label}
+            </AppLink>
+          ))}
+          <a className={styles.link} href={`mailto:${profile.email}`}>
+            Email
+          </a>
+        </nav>
+
         <Link to="#top" className={styles.topLink}>
           Back to top
         </Link>
