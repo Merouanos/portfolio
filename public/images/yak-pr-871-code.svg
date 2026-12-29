@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="310" viewBox="0 0 980 310" role="img" aria-labelledby="title description">
+  <title id="title">Code excerpt from Yak pull request 871</title>
+  <desc id="description">Rust code constructs an undefined fallback for a falsy CSS condition so a component default className is preserved.</desc>
+  <rect width="980" height="310" fill="#ffffff"/>
+  <rect x="0" y="0" width="5" height="310" fill="#1d4ed8"/>
+  <text x="34" y="44" fill="#46536a" font-family="Schibsted Grotesk, Arial, sans-serif" font-size="19" font-weight="600">Yak · PR #871 · Rust / SWC</text>
+  <line x1="34" y1="62" x2="946" y2="62" stroke="#d7deea"/>
+  <g fill="#111827" font-family="JetBrains Mono, Consolas, monospace" font-size="20">
+    <text x="34" y="100" fill="#8995a9">1</text>
+    <text x="72" y="100">alt: Box::new(</text>
+    <text x="34" y="134" fill="#8995a9">2</text>
+    <text x="72" y="134">Expr::Ident(</text>
+    <text x="34" y="168" fill="#8995a9">3</text>
+    <text x="72" y="168">Ident::new(</text>
+    <text x="34" y="202" fill="#8995a9">4</text>
+    <text x="72" y="202" fill="#1d4ed8">"undefined"</text>
+    <text x="190" y="202">.into(), css_call_span, SyntaxContext::empty()</text>
+    <text x="34" y="236" fill="#8995a9">5</text>
+    <text x="72" y="236">)</text>
+    <text x="34" y="270" fill="#8995a9">6</text>
+    <text x="72" y="270">)</text>
+  </g>
+</svg>

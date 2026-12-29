@@ -1,11 +1,11 @@
 {
   "name": "Merouane Belmokhtar — Full-Stack Product Engineer",
   "short_name": "Merouane B.",
-  "description": "Portfolio of Merouane Belmokhtar, Full-Stack Product Engineer based in Blida, Algeria.",
+  "description": "Full-stack product engineering portfolio of Merouane Belmokhtar, based in Blida, Algeria.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F7F5EF",
-  "theme_color": "#20211F",
+  "background_color": "#F7F9FC",
+  "theme_color": "#1D4ED8",
   "icons": [
     {
       "src": "/icon-192.png",

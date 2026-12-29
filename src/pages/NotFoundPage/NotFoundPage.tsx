@@ -1,6 +1,5 @@
-import { ButtonLink } from '../../components/ui/Button';
+import { Link } from 'react-router-dom';
 import { Seo } from '../../lib/seo/Seo';
-import { cx } from '../../lib/utils/cx';
 import styles from './NotFoundPage.module.css';
 
 export default function NotFoundPage() {
@@ -13,28 +12,18 @@ export default function NotFoundPage() {
         noIndex
       />
       <section className={styles.section} aria-labelledby="notfound-title">
-        <div className={cx('container', styles.inner)}>
-          <p className="eyebrow">Error 404</p>
-          <p className={styles.code} aria-hidden="true">
-            404
-          </p>
-          <h1 id="notfound-title" className="display">
-            This page isn’t in the ledger.
+        <div className={`container ${styles.inner}`}>
+          <p className={styles.code}>404</p>
+          <h1 id="notfound-title">
+            This page is not here.
           </h1>
-          <p className={cx('lead', styles.lede)}>
-            The address may have changed, or the page was never here. Let’s get you back to
-            something useful.
+          <p className={styles.lede}>
+            The address may have changed. You can return to the work or get in touch.
           </p>
           <div className={styles.actions}>
-            <ButtonLink to="/" variant="primary">
-              Back to the homepage
-            </ButtonLink>
-            <ButtonLink to="/#work" variant="secondary">
-              Browse selected work
-            </ButtonLink>
-            <ButtonLink to="/#contact" variant="link">
-              Get in touch
-            </ButtonLink>
+            <Link to="/">Back to the homepage</Link>
+            <Link to="/#work">See my work</Link>
+            <Link to="/#contact">Email me</Link>
           </div>
         </div>
       </section>
