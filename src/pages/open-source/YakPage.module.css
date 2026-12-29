@@ -14,7 +14,7 @@
   padding: 0.35rem 0.45rem 0.35rem 0;
   border-radius: var(--radius-xs);
   font-family: var(--font-mono);
-  font-size: 0.71875rem;
+  font-size: 0.78rem;
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: 0.05em;
@@ -85,7 +85,7 @@
   justify-content: space-between;
   gap: 1rem;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: 0.08em;
@@ -114,7 +114,7 @@
 
 .factLabel {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   font-weight: 500;
   line-height: 1.55;
   letter-spacing: 0.08em;
@@ -124,7 +124,7 @@
 
 .factValue {
   margin: 0;
-  font-size: 0.8438rem;
+  font-size: 0.9rem;
   font-weight: 500;
   line-height: 1.55;
   color: var(--color-ink);
@@ -160,7 +160,7 @@
 
 .metricLabel {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   line-height: 1.55;
   color: var(--color-ink-variant);
 }
@@ -194,7 +194,7 @@
 
 .cNumber {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.05em;
   color: var(--color-primary);
@@ -203,7 +203,7 @@
 .cDate {
   margin-left: auto;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.02em;
   color: var(--color-ink-variant);
 }
@@ -220,7 +220,7 @@
 
 .cSummary {
   max-width: 68ch;
-  font-size: 0.9688rem;
+  font-size: 1.0313rem;
   line-height: 1.7;
   color: var(--color-ink-variant);
   text-wrap: pretty;
@@ -228,7 +228,7 @@
 
 .cChange {
   max-width: 68ch;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.68;
   color: var(--color-ink);
   text-wrap: pretty;
@@ -237,7 +237,7 @@
 .cChangeLabel {
   margin-right: 0.45rem;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -259,7 +259,7 @@
 
 .codeLabel {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -275,7 +275,7 @@
   background: var(--color-inverse);
   color: #f1eee6;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   line-height: 1.68;
   white-space: pre;
   tab-size: 2;
@@ -286,7 +286,7 @@
 }
 
 .codeNote {
-  font-size: 0.8438rem;
+  font-size: 0.9rem;
   line-height: 1.62;
   color: var(--color-ink-variant);
 }
@@ -301,7 +301,7 @@
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   background: #fdf4ef;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   line-height: 1.62;
   color: var(--color-on-primary-container);
 }
@@ -322,14 +322,14 @@
 
 .cStats {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   line-height: 1.5;
   color: var(--color-ink-variant);
 }
 
 .cIssue {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   line-height: 1.5;
   color: var(--color-ink);
   text-decoration: underline;
@@ -366,7 +366,7 @@
 
 .approachIndex {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   color: var(--color-primary);
@@ -381,7 +381,7 @@
 }
 
 .approachDetail {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.65;
   color: var(--color-ink-variant);
   text-wrap: pretty;
@@ -414,7 +414,7 @@
 }
 
 .takeawayBody {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.7;
   color: var(--color-ink-variant);
   text-wrap: pretty;
@@ -428,7 +428,7 @@
   border-left: 2px solid var(--color-terracotta);
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
   background: var(--color-surface-low);
-  font-size: 0.9688rem;
+  font-size: 1.0313rem;
   line-height: 1.72;
   color: var(--color-ink);
   text-wrap: pretty;
@@ -468,7 +468,7 @@
 .nextEyebrow {
   grid-area: eyebrow;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: 0.11em;
@@ -488,7 +488,7 @@
 
 .nextMeta {
   grid-area: meta;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.55;
   color: var(--color-ink-variant);
 }

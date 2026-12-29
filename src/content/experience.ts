@@ -22,7 +22,7 @@ export const experience: ExperienceEntry[] = [
     org: 'Wenari',
     orgNote: 'Independent product',
     summary:
-      'Owned product, UX and architecture from first idea to public Google Play release: mobile app, API, data model, infrastructure and Telegram operational alerts. Android is live; iOS is in preparation.',
+      'Owned product, UX and architecture from first idea to a live web app and public Google Play release: mobile app, API, data model, infrastructure and Telegram operational alerts. Live on the web and Android; iOS is in preparation.',
     tags: ['React Native', 'Expo Router', 'Node.js', 'PostgreSQL', 'AI workflows'],
     caseStudy: { label: 'Wenari case study', href: '/work/wenari' },
   },
@@ -44,11 +44,11 @@ export const experience: ExperienceEntry[] = [
     org: 'Project 2042',
     orgNote: 'Germany · Remote',
     summary:
-      'As sole developer of ClimateCraft, delivered the first playable version of the climate game mod within two weeks of joining. It went on to attract 400+ organic downloads without paid marketing.',
+      'As sole developer of ClimateCraft, delivered the first playable version of the climate game mod within two weeks of joining, then refined the specification and shipped the release version. It went on to attract 400+ organic downloads without paid marketing.',
     quote: {
-      text: 'He combines creativity with execution and consistently delivers results.',
+      text: 'I would confidently recommend Merouane to any organization looking for a talented and dedicated game developer, software developer, or technical project contributor. He combines creativity with execution and consistently delivers results.',
       author: 'Dr.-Ing. Thomas M. Buro',
-      role: 'Founder, Project 2042 · quoted in CV',
+      role: 'Founder, ReduceCO2Now · LinkedIn recommendation, Aug 2026',
     },
     tags: ['ClimateCraft', 'Game systems', 'Rapid prototyping'],
     caseStudy: { label: 'ClimateCraft case study', href: '/work/climatecraft' },

@@ -40,7 +40,7 @@
 .num {
   padding-top: 0.34rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   color: var(--color-primary);
@@ -65,7 +65,7 @@
 
 .example {
   max-width: 64ch;
-  font-size: 0.9063rem;
+  font-size: 0.9688rem;
   line-height: 1.68;
   color: var(--color-ink-variant);
   text-wrap: pretty;
@@ -75,7 +75,7 @@
   display: inline-block;
   margin-right: 0.5rem;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;

@@ -2,15 +2,17 @@ import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { documents } from '../../../content/documents';
+import { linkedInRecommendations } from '../../../content/recommendations';
 import { renderWithProviders } from '../../../test/render';
 import { RecognitionSection } from './RecognitionSection';
 
 describe('RecognitionSection', () => {
-  it('shows the attributed recommendation, document cards and real file links', () => {
+  it('shows the attributed recommendations, document cards and real file links', async () => {
+    const user = userEvent.setup();
     renderWithProviders(<RecognitionSection />);
 
     expect(
-      screen.getByRole('heading', { level: 2, name: /Endorsement & credentials/i }),
+      screen.getByRole('heading', { level: 2, name: /Kind words & credentials/i }),
     ).toBeInTheDocument();
     expect(
       screen.getByText(/His willingness to learn, reliability, and commitment/),
@@ -18,7 +20,25 @@ describe('RecognitionSection', () => {
     expect(
       screen.getByText(/I recommend him without hesitation for future employment opportunities/),
     ).toBeInTheDocument();
-    expect(screen.getByText('Rohit Turambekar')).toBeInTheDocument();
+    expect(screen.getAllByText('Rohit Turambekar').length).toBeGreaterThan(0);
+
+    // LinkedIn recommendations are shown verbatim with expandable full text.
+    expect(screen.getByText('Dr.-Ing. Thomas M. Buro')).toBeInTheDocument();
+    expect(screen.getByText('Kostiantyn Popov')).toBeInTheDocument();
+    expect(
+      screen.getByText(/he developed the first playable version of the ClimateCraft Minecraft mod/),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Every one of our meetings was full of kindness/)).toBeInTheDocument();
+
+    const disclosures = screen.getAllByRole('button', { name: 'Read the full recommendation' });
+    expect(disclosures).toHaveLength(linkedInRecommendations.length);
+    await user.click(disclosures[0]!);
+    expect(
+      screen.getByText(/I have had the pleasure of working with Merouane Belmokhtar/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/I look forward to continuing our collaboration on future projects/),
+    ).toBeInTheDocument();
 
     const openLinks = screen.getAllByRole('link', { name: /Open PDF/ });
     const downloadLinks = screen.getAllByRole('link', { name: 'Download' });

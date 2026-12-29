@@ -31,14 +31,26 @@ describe('Application routing', () => {
     expect(flag).toBeTruthy();
     expect(screen.getAllByText(/Blida, Algeria/).length).toBeGreaterThan(0);
 
-    // Key homepage sections exist as landmarks/headings.
+    // Key homepage sections exist as landmarks/headings (below-the-fold chapters load lazily).
     expect(screen.getByRole('heading', { level: 3, name: 'Wenari' })).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { level: 2, name: /Endorsement & credentials/i }),
+      await screen.findByRole(
+        'heading',
+        { level: 2, name: /Kind words & credentials/i },
+        { timeout: 5000 },
+      ),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { level: 2, name: /Have a meaningful problem to solve/i }),
+      await screen.findByRole(
+        'heading',
+        { level: 2, name: /Have a meaningful problem to solve/i },
+        { timeout: 5000 },
+      ),
     ).toBeInTheDocument();
+    // Phone number and email are easy to find in the contact panel and footer.
+    const phoneLinks = screen.getAllByRole('link', { name: '+213 562 745 735' });
+    expect(phoneLinks.length).toBeGreaterThanOrEqual(2);
+    expect(phoneLinks[0]).toHaveAttribute('href', 'tel:+213562745735');
   });
 
   it('navigates from the homepage to a case study and back with browser-style history', async () => {

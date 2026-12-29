@@ -19,8 +19,8 @@ export function HeroArtifact() {
           <img
             className={styles.image}
             src="/images/hero-artifact-896.webp"
-            srcSet="/images/hero-artifact-560.webp 560w, /images/hero-artifact-896.webp 896w"
-            sizes="(max-width: 1023px) 92vw, 40vw"
+            srcSet="/images/hero-artifact-560.webp 560w, /images/hero-artifact-760.webp 760w, /images/hero-artifact-896.webp 896w"
+            sizes="(max-width: 480px) 74vw, (max-width: 1023px) 92vw, 40vw"
             width={896}
             height={1200}
             alt="Axonometric architectural drawing on warm paper, annotated with terracotta arcs, tracing a path from first principles to production."

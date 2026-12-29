@@ -12,7 +12,6 @@ import styles from './SelectedWork.module.css';
 
 export function WenariFeatureCard() {
   const project = wenariProject;
-  const playLink = project.externalLinks[0];
 
   return (
     <m.article
@@ -89,12 +88,12 @@ export function WenariFeatureCard() {
           >
             {project.caseStudy.label}
           </ButtonLink>
-          {playLink && (
-            <AppLink to={playLink.href} className={cx(styles.textLink, styles.textLinkMuted)}>
-              {playLink.label}
+          {project.externalLinks.map((link) => (
+            <AppLink key={link.href} to={link.href} className={cx(styles.textLink, styles.textLinkMuted)}>
+              {link.label}
               <Icon name="external" size={15} />
             </AppLink>
-          )}
+          ))}
         </div>
       </div>
     </m.article>

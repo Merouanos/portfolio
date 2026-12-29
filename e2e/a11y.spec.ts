@@ -17,9 +17,12 @@ test.describe('Automated accessibility audits (axe-core, WCAG 2.2 AA)', () => {
       await page.waitForLoadState('networkidle');
       await page.evaluate(async () => {
         await document.fonts.ready;
-        // Let entrance animations settle before auditing colours and visibility.
-        await new Promise((resolve) => setTimeout(resolve, 900));
+        // Let entrance animations and the below-the-fold chunk settle before auditing.
+        await new Promise((resolve) => setTimeout(resolve, 1200));
       });
+      if (target.path === '/') {
+        await page.locator('#recognition').waitFor({ state: 'attached' });
+      }
 
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])

@@ -5,7 +5,11 @@ export const profile = {
   firstName: 'Merouane',
   role: 'Full-Stack Product Engineer',
   email: 'jessemerouane@gmail.com',
+  phone: '+213 562 745 735',
+  phoneHref: 'tel:+213562745735',
   siteUrl: 'https://merouanos.com',
+  wenariWeb: 'https://wenari-mobile.vercel.app/',
+  wenariPlay: 'https://play.google.com/store/apps/details?id=com.wenari.app',
   location: {
     city: 'Blida',
     country: 'Algeria',
@@ -51,7 +55,7 @@ export const socials: SocialLink[] = [
 
 export const highlights = [
   {
-    kicker: 'Wenari · Live on Google Play',
+    kicker: 'Wenari · Web & Android',
     text: '0 → 1 solo product release',
     href: '/work/wenari',
   },

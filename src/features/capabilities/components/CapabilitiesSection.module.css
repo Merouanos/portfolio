@@ -19,7 +19,7 @@
 
 .label {
   font-family: var(--font-mono);
-  font-size: 0.71875rem;
+  font-size: 0.78rem;
   font-weight: 500;
   line-height: 1.6;
   letter-spacing: 0.06em;
@@ -29,7 +29,7 @@
 
 .items {
   margin: 0;
-  font-size: 0.9688rem;
+  font-size: 1.0313rem;
   line-height: 1.68;
   color: var(--color-ink);
   text-wrap: pretty;

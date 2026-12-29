@@ -3,12 +3,12 @@ import type { ArchitectureNode, CaseLink, ProductDecision, ProductScreen } from 
 export const wenariHero = {
   eyebrow: 'Case study · Flagship product',
   title: 'Wenari',
-  lede: 'Your money, made clear. An AI-powered personal finance app built solo — from an empty repository to a public Google Play release.',
+  lede: 'Your money, made clear. An AI-powered personal finance app built solo — from an empty repository to a live web app and a public Google Play release.',
   meta: [
     { label: 'Role', value: 'Founder & Solo Full-Stack Engineer' },
     { label: 'Timeline', value: 'September 2026 — Present' },
     { label: 'Scope', value: 'Product · UX · Mobile · API · Data · Infrastructure' },
-    { label: 'Status', value: 'Android live on Google Play · iOS in preparation' },
+    { label: 'Status', value: 'Live on the web & Google Play · iOS in preparation' },
   ],
   metrics: [
     { value: '140+', label: 'currencies in one multi-account ledger' },
@@ -17,6 +17,11 @@ export const wenariHero = {
     { value: '0 → 1', label: 'empty repository to public release' },
   ],
   links: [
+    {
+      label: 'Open the web app',
+      href: 'https://wenari-mobile.vercel.app/',
+      external: true,
+    },
     {
       label: 'View on Google Play',
       href: 'https://play.google.com/store/apps/details?id=com.wenari.app',
@@ -84,7 +89,7 @@ export const wenariArchitecture = {
       subtitle: 'React Native · Expo Router',
       stack: ['React Native', 'Expo Router', 'TypeScript', 'TanStack Query', 'Zustand', 'i18next'],
       rationale:
-        'One TypeScript codebase for Android and iOS. TanStack Query keeps server state and caching predictable, Zustand holds local UI state, and every string is localised for seven languages. Android shipped first; iOS is in preparation.',
+        'One TypeScript codebase for Android and iOS, plus the deployed web app at wenari-mobile.vercel.app. TanStack Query keeps server state and caching predictable, Zustand holds local UI state, and every string is localised for seven languages. Android and the web app are live; iOS is in preparation.',
     },
     {
       id: 'api',
@@ -108,10 +113,10 @@ export const wenariArchitecture = {
       id: 'ops',
       index: '04',
       title: 'Operations & release',
-      subtitle: 'Vercel · Telegram alerts · Google Play',
-      stack: ['Vercel', 'Telegram operational alerts', '14-day closed test', 'Public release'],
+      subtitle: 'Vercel · Web app · Telegram alerts · Google Play',
+      stack: ['Vercel', 'Web app', 'Telegram operational alerts', '14-day closed test', 'Google Play'],
       rationale:
-        'Wenari is deployed on Vercel, with Telegram alerts surfacing operational issues without waiting for a dashboard visit. The Android release went through Google Play’s 14-day closed test with 12 testers, whose feedback was evaluated before the public launch.',
+        'Wenari is deployed on Vercel with a live web app at wenari-mobile.vercel.app, and Telegram alerts surface operational issues without waiting for a dashboard visit. The Android release went through Google Play’s 14-day closed test with 12 testers, whose feedback was evaluated before the public launch.',
     },
   ] satisfies ArchitectureNode[],
 };
@@ -151,7 +156,7 @@ export const wenariDecisions: ProductDecision[] = [
       'An app in a repository is not a product. Launching means passing store requirements, surviving real devices and watching what happens after install.',
     decision:
       'Owned product, UX, architecture, release and operations: localisation for seven languages, a 14-day closed test with 12 testers, Telegram operational alerts, and an iOS build in preparation.',
-    outcome: 'Wenari is publicly available on Google Play for Android, with iOS in preparation.',
+    outcome: 'Wenari is live on the web and publicly available on Google Play for Android, with iOS in preparation.',
   },
 ];
 
@@ -234,6 +239,6 @@ export const wenariLessons = [
   },
   {
     title: 'Launch is a sequence, not a moment',
-    body: 'Closed testing, localisation, operational alerts and store feedback are all part of building the product. Shipping Android publicly — and preparing iOS — has been the clearest lesson in ownership I have had.',
+    body: 'Closed testing, localisation, operational alerts and store feedback are all part of building the product. Shipping Wenari on the web and Google Play — and preparing iOS — has been the clearest lesson in ownership I have had.',
   },
 ];

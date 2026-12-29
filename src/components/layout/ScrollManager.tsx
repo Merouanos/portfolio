@@ -3,7 +3,7 @@ import { useLocation, useNavigationType } from 'react-router-dom';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 const MAIN_ID = 'main-content';
-const MAX_FRAMES = 45;
+const MAX_FRAMES = 300;
 
 /**
  * Client-side navigation scroll + focus manager.

@@ -41,6 +41,15 @@ export function BeyondCodeSection() {
               <h3 className={styles.title}>{card.title}</h3>
               <p className={styles.body}>{card.body}</p>
 
+              {card.testimonial && (
+                <blockquote className={styles.testimonial}>
+                  <p className={styles.testimonialQuote}>“{card.testimonial.quote}”</p>
+                  <footer className={styles.testimonialSource}>
+                    {card.testimonial.author} · {card.testimonial.role}
+                  </footer>
+                </blockquote>
+              )}
+
               {card.id === 'engin' && (
                 <ul className={styles.stats} aria-label="ENGin volunteering at a glance">
                   {volunteeringStats.map((stat) => (

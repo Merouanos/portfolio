@@ -58,6 +58,10 @@ canvas {
   max-width: 100%;
 }
 
+svg {
+  flex: none;
+}
+
 img {
   height: auto;
 }

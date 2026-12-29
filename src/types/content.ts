@@ -81,6 +81,11 @@ export interface BeyondCodeCard {
   body: string;
   tone: 'paper' | 'sage';
   meta?: string[];
+  testimonial?: {
+    quote: string;
+    author: string;
+    role: string;
+  };
 }
 
 export interface Interest {
@@ -127,6 +132,19 @@ export interface Recommendation {
   org: string;
   date: string;
   sourceLabel: string;
+}
+
+export interface LinkedInRecommendation {
+  id: string;
+  name: string;
+  role: string;
+  org: string;
+  relationship: string;
+  date: string;
+  source: string;
+  excerpt: string;
+  highlight: string;
+  paragraphs: string[];
 }
 
 /* ── Homepage work entries ─────────────────────────────────────── */

@@ -18,7 +18,7 @@
   padding: 0.35rem 0.45rem 0.35rem 0;
   border-radius: var(--radius-xs);
   font-family: var(--font-mono);
-  font-size: 0.71875rem;
+  font-size: 0.78rem;
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: 0.05em;
@@ -111,7 +111,7 @@
 
 .metaLabel {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   font-weight: 500;
   line-height: 1.55;
   letter-spacing: 0.09em;
@@ -121,7 +121,7 @@
 
 .metaValue {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   line-height: 1.55;
   color: var(--color-ink);
@@ -171,7 +171,7 @@
   gap: 0.25rem 1rem;
   padding-inline: 0.1rem;
   font-family: var(--font-mono);
-  font-size: 0.67rem;
+  font-size: 0.72rem;
   line-height: 1.55;
   letter-spacing: 0.02em;
   color: var(--color-ink-variant);
@@ -208,7 +208,7 @@
 
 .metricLabel {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   line-height: 1.55;
   letter-spacing: 0.015em;
   color: var(--color-ink-variant);
@@ -249,7 +249,7 @@
 .nextEyebrow {
   grid-area: eyebrow;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: 0.11em;
@@ -269,7 +269,7 @@
 
 .nextMeta {
   grid-area: meta;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.55;
   color: var(--color-ink-variant);
 }

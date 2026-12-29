@@ -6,7 +6,7 @@
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   font-family: var(--font-sans);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: 0;
@@ -31,12 +31,12 @@
 
 .sm {
   padding: 0.56rem 0.95rem;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .lg {
   padding: 0.95rem 1.35rem;
-  font-size: 1rem;
+  font-size: 1.0625rem;
 }
 
 .primary {

@@ -1,10 +1,10 @@
-import type { ProfessionalDocument, Recommendation } from '../types';
+import type { ProfessionalDocument } from '../types';
 
 export const documentsSection = {
-  eyebrow: 'Professional recognition',
-  title: 'Endorsement & credentials',
+  eyebrow: '07 · Professional recognition',
+  title: 'Kind words & credentials',
   intro:
-    'Recommendations and official records from the teams I have worked with — kept as the original signed PDFs, ready to open or download.',
+    'Recommendations from the people I have built with — and the original signed records, ready to open or download.',
 };
 
 export const documents: ProfessionalDocument[] = [
@@ -94,16 +94,3 @@ export const documents: ProfessionalDocument[] = [
   },
 ];
 
-export const recommendation: Recommendation = {
-  quote:
-    'His willingness to learn, reliability, and commitment to delivering quality work made him a valuable member of our engineering team.',
-  emphasis: 'I recommend him without hesitation for future employment opportunities.',
-  author: 'Rohit Turambekar',
-  role: 'Founder & Managing Director',
-  org: 'IndieKidz GmbH · Berlin',
-  date: '19 December 2026',
-  sourceLabel: 'Letter of Recommendation',
-};
-
-export const recommendationSupporting =
-  'He demonstrated sound technical judgment, took initiative in resolving technical issues, and showed a genuine interest in understanding the product beyond his assigned tasks.';

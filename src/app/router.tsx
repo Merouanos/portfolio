@@ -2,9 +2,16 @@ import { createBrowserRouter, type RouteObject } from 'react-router-dom';
 import { AppLayout } from '../components/layout/AppLayout';
 import HomePage from '../pages/HomePage/HomePage';
 import NotFoundPage from '../pages/NotFoundPage/NotFoundPage';
-import { ClimateCraftPage, OcciboPage, WenariPage, YakPage } from './lazyPages';
+import YakPage from '../pages/open-source/YakPage';
+import ClimateCraftPage from '../pages/work/ClimateCraftPage';
+import OcciboPage from '../pages/work/OcciboPage';
+import WenariPage from '../pages/work/WenariPage';
 
-/** The homepage stays in the initial bundle; case studies hydrate from their own chunks. */
+/**
+ * Case-study routes ship in the main bundle so cold deep links render without a
+ * lazy-chunk waterfall. The homepage's below-the-fold chapters are split instead
+ * (see HomePage), keeping the landing experience lean while inner pages stay fast.
+ */
 export const routes: RouteObject[] = [
   {
     path: '/',

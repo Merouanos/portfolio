@@ -21,7 +21,7 @@
 }
 
 .problemBody {
-  font-size: 1rem;
+  font-size: 1.0625rem;
   line-height: 1.75;
   color: var(--color-ink-variant);
   text-wrap: pretty;
@@ -39,7 +39,7 @@
 
 .problemNoteLabel {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -47,7 +47,7 @@
 }
 
 .problemNoteText {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.7;
   color: var(--color-ink);
 }
@@ -80,7 +80,7 @@
 
 .pillarIndex {
   font-family: var(--font-serif);
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   font-style: italic;
   color: var(--color-primary);
 }
@@ -95,7 +95,7 @@
 }
 
 .pillarBody {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.7;
   color: var(--color-ink-variant);
   text-wrap: pretty;
@@ -127,7 +127,7 @@
 
 .decisionIndex {
   font-family: var(--font-mono);
-  font-size: 0.71875rem;
+  font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   color: var(--color-primary);
@@ -159,7 +159,7 @@
 
 .decisionRow dt {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -168,7 +168,7 @@
 
 .decisionRow dd {
   margin: 0;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.68;
   color: var(--color-ink-variant);
   text-wrap: pretty;
@@ -219,7 +219,7 @@
 
 .screenTitle {
   font-family: var(--font-sans);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.45;
   color: var(--color-ink);
@@ -227,7 +227,7 @@
 
 .screenCaption {
   margin-top: -0.4rem;
-  font-size: 0.8438rem;
+  font-size: 0.9rem;
   line-height: 1.6;
   color: var(--color-ink-variant);
   text-wrap: pretty;
@@ -266,7 +266,7 @@
 }
 
 .lessonBody {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.7;
   color: var(--color-ink-variant);
   text-wrap: pretty;
@@ -284,7 +284,7 @@
 
 .stackLabel {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.6;
   letter-spacing: 0.08em;
@@ -294,7 +294,7 @@
 
 .stackNote {
   margin-top: 0.35rem;
-  font-size: 0.8438rem;
+  font-size: 0.9rem;
   line-height: 1.6;
   color: var(--color-ink-variant);
 }
@@ -328,11 +328,11 @@
 
 @media (max-width: 460px) {
   .screenTitle {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
   .screenCaption {
-    font-size: 0.78125rem;
+    font-size: 0.84rem;
   }
 
   .decisionRow {

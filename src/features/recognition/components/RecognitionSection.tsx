@@ -1,13 +1,14 @@
 import { m } from 'motion/react';
 import { useCallback, useState } from 'react';
 import { Badge } from '../../../components/ui/Badge';
+import { Disclosure } from '../../../components/ui/Disclosure';
 import { Reveal } from '../../../components/ui/Reveal';
+import { documents, documentsSection } from '../../../content/documents';
 import {
-  documents,
-  documentsSection,
-  recommendation,
-  recommendationSupporting,
-} from '../../../content/documents';
+  featuredRecommendation,
+  featuredRecommendationSupporting,
+  linkedInRecommendations,
+} from '../../../content/recommendations';
 import { VIEWPORT, fadeUpItem, staggerContainer } from '../../../lib/motion/variants';
 import { cx } from '../../../lib/utils/cx';
 import { DocumentCard } from './DocumentCard';
@@ -36,21 +37,21 @@ export function RecognitionSection() {
               “
             </span>
             <blockquote className={styles.quoteBlock}>
-              <p className={styles.quoteMain}>“{recommendation.quote}”</p>
-              <p className={styles.quoteEmphasis}>“{recommendation.emphasis}”</p>
+              <p className={styles.quoteMain}>“{featuredRecommendation.quote}”</p>
+              <p className={styles.quoteEmphasis}>“{featuredRecommendation.emphasis}”</p>
               <p className={styles.quoteSupporting}>
                 <span className={styles.supportLabel}>Also noted</span>“
-                {recommendationSupporting}”
+                {featuredRecommendationSupporting}”
               </p>
             </blockquote>
             <footer className={styles.quoteFooter}>
               <div>
-                <p className={styles.author}>{recommendation.author}</p>
+                <p className={styles.author}>{featuredRecommendation.author}</p>
                 <p className={styles.authorRole}>
-                  {recommendation.role}, {recommendation.org}
+                  {featuredRecommendation.role}, {featuredRecommendation.org}
                 </p>
                 <p className={cx(styles.authorDate, 'num')}>
-                  {recommendation.sourceLabel} · {recommendation.date}
+                  {featuredRecommendation.sourceLabel} · {featuredRecommendation.date}
                 </p>
               </div>
               <Badge tone="sage" dot>
@@ -58,6 +59,48 @@ export function RecognitionSection() {
               </Badge>
             </footer>
           </Reveal>
+        </div>
+
+        <div className={styles.docsHeader}>
+          <h3 className={styles.docsTitle}>More recommendations</h3>
+          <p className={styles.docsNote}>Shared on LinkedIn · quoted verbatim</p>
+        </div>
+
+        <div className={styles.recGrid}>
+          {linkedInRecommendations.map((rec, index) => (
+            <Reveal key={rec.id} className={styles.recCard} delay={index * 0.07}>
+              <article aria-labelledby={`rec-${rec.id}-name`}>
+                <span className={styles.recMark} aria-hidden="true">
+                  “
+                </span>
+                <blockquote className={styles.recQuote}>
+                  <p className={styles.recExcerpt}>“{rec.excerpt}”</p>
+                  <p className={styles.recHighlight}>{rec.highlight}</p>
+                </blockquote>
+                <footer className={styles.recFooter}>
+                  <div>
+                    <p id={`rec-${rec.id}-name`} className={styles.author}>
+                      {rec.name}
+                    </p>
+                    <p className={styles.authorRole}>
+                      {rec.role}, {rec.org}
+                    </p>
+                    <p className={cx(styles.authorDate, 'num')}>
+                      {rec.source} · {rec.date} · {rec.relationship}
+                    </p>
+                  </div>
+                  <Badge tone="neutral">LinkedIn</Badge>
+                </footer>
+                <Disclosure label="Read the full recommendation" className={styles.recDisclosure}>
+                  <div className={styles.fullText}>
+                    {rec.paragraphs.map((paragraph) => (
+                      <p key={paragraph.slice(0, 36)}>{paragraph}</p>
+                    ))}
+                  </div>
+                </Disclosure>
+              </article>
+            </Reveal>
+          ))}
         </div>
 
         <div className={styles.docsHeader}>

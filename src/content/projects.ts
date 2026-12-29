@@ -5,7 +5,7 @@ export const wenariProject: ProjectHighlight = {
   name: 'Wenari',
   role: 'Founder & Solo Full-Stack Engineer',
   category: 'Flagship product',
-  timeline: 'Sep 2026 — Present · Public on Google Play',
+  timeline: 'Sep 2026 — Present · Live on the web & Google Play',
   summary:
     'An AI-powered personal finance app taken from an empty repository to a public Google Play release — designed, engineered and shipped end-to-end to help people understand their money without spreadsheet friction.',
   metrics: [
@@ -18,7 +18,7 @@ export const wenariProject: ProjectHighlight = {
     'AI output stays an editable suggestion — validated before saving, with usage quotas to keep costs under control.',
   ],
   stackLabel: 'React Native · Expo · TypeScript · Node.js · PostgreSQL · AI',
-  statusLabel: 'Google Play released',
+  statusLabel: 'Live on web & Google Play',
   image: {
     src: '/images/work-wenari-1200.webp',
     srcSet: '/images/work-wenari-640.webp 640w, /images/work-wenari-1200.webp 1200w',
@@ -29,7 +29,12 @@ export const wenariProject: ProjectHighlight = {
   caseStudy: { label: 'Read the Wenari case study', href: '/work/wenari' },
   externalLinks: [
     {
-      label: 'View on Google Play',
+      label: 'Open the web app',
+      href: 'https://wenari-mobile.vercel.app/',
+      handle: 'wenari-mobile.vercel.app',
+    },
+    {
+      label: 'Google Play',
       href: 'https://play.google.com/store/apps/details?id=com.wenari.app',
       handle: 'Android release',
     },

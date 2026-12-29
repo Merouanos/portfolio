@@ -102,7 +102,7 @@
 
 .metaText {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: 0.06em;
@@ -121,7 +121,7 @@
 
 .role {
   font-family: var(--font-sans);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 500;
   line-height: 1.5;
   color: var(--color-primary);
@@ -137,7 +137,7 @@
 
 .summary {
   max-width: 58ch;
-  font-size: 0.9688rem;
+  font-size: 1.0313rem;
   line-height: 1.68;
   color: var(--color-ink-variant);
   text-wrap: pretty;
@@ -182,7 +182,7 @@
   gap: 0.3rem 0.75rem;
   padding-inline: 0.15rem;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.55;
   letter-spacing: 0.05em;
@@ -198,7 +198,7 @@
   margin: 0;
   padding-inline: 0.15rem;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   line-height: 1.55;
   letter-spacing: 0.02em;
   color: var(--color-ink-variant);
@@ -216,7 +216,7 @@
 
 .cardKicker {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: 0.08em;
@@ -245,7 +245,7 @@
 
 .metricLabel {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   line-height: 1.5;
   letter-spacing: 0.01em;
   color: var(--color-ink-variant);
@@ -263,7 +263,7 @@
 .points li {
   position: relative;
   padding-left: 1.05rem;
-  font-size: 0.9063rem;
+  font-size: 0.9688rem;
   line-height: 1.62;
   color: var(--color-ink-variant);
   text-wrap: pretty;
@@ -292,7 +292,7 @@
 .pointsTwo li {
   position: relative;
   padding-left: 1.05rem;
-  font-size: 0.8906rem;
+  font-size: 0.95rem;
   line-height: 1.6;
   color: var(--color-ink-variant);
   text-wrap: pretty;
@@ -326,7 +326,7 @@
   padding: 0.25rem 0;
   border-radius: var(--radius-xs);
   font-family: var(--font-sans);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 500;
   line-height: 1.4;
   color: var(--color-primary);
@@ -372,7 +372,7 @@
 
 .disclosureTitle {
   font-family: var(--font-sans);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.45;
   color: var(--color-ink);
@@ -402,7 +402,7 @@
   border-radius: var(--radius-xs);
   background: var(--color-surface-lowest);
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.45;
   color: var(--color-ink);
@@ -418,7 +418,7 @@
 }
 
 .disclosureText {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.65;
   color: var(--color-ink-variant);
   text-wrap: pretty;
@@ -447,7 +447,7 @@
   display: block;
   margin-bottom: 0.1rem;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -484,7 +484,7 @@
   justify-content: space-between;
   gap: 0.2rem 0.75rem;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.01em;
   color: var(--color-ink-variant);
 }
@@ -576,7 +576,7 @@
 
 .otherDesc {
   max-width: 56ch;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.68;
   color: var(--color-ink-variant);
   text-wrap: pretty;
@@ -626,7 +626,7 @@
 
 .scoreLabel {
   font-family: var(--font-mono);
-  font-size: 0.625rem;
+  font-size: 0.7rem;
   line-height: 1.4;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -635,7 +635,7 @@
 
 .scoreNote {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   line-height: 1.55;
   color: var(--color-ink-variant);
 }

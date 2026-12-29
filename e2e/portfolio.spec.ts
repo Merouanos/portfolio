@@ -71,7 +71,7 @@ test.describe('Homepage and project navigation', () => {
       .click();
     await expect(page).toHaveURL(/\/#recognition$/);
     await expect(
-      page.getByRole('heading', { level: 2, name: /Endorsement & credentials/i }),
+      page.getByRole('heading', { level: 2, name: /Kind words & credentials/i }),
     ).toBeVisible();
   });
 
@@ -172,6 +172,36 @@ test.describe('Contact and documents', () => {
       expect(response.status()).toBe(200);
       expect(response.headers()['content-type']).toContain('pdf');
     }
+
+    // Both LinkedIn recommendations are present, with expandable full text.
+    const recognition = page.locator('#recognition');
+    await recognition.scrollIntoViewIfNeeded();
+    await expect(recognition.getByText('Dr.-Ing. Thomas M. Buro')).toBeVisible();
+    await expect(recognition.getByText('Kostiantyn Popov')).toBeVisible();
+    const fullRecButtons = recognition.getByRole('button', { name: 'Read the full recommendation' });
+    await expect(fullRecButtons).toHaveCount(2);
+    await fullRecButtons.first().click();
+    await expect(
+      recognition.getByText(/I have had the pleasure of working with Merouane Belmokhtar/),
+    ).toBeVisible();
+
+    // Wenari links: live web app + Play Store, and a phone number in contact.
+    await page.goto('/');
+    await expect(page.getByRole('link', { name: /Open the web app/i }).first()).toHaveAttribute(
+      'href',
+      'https://wenari-mobile.vercel.app/',
+    );
+    await expect(page.getByRole('link', { name: /Google Play/i }).first()).toHaveAttribute(
+      'href',
+      'https://play.google.com/store/apps/details?id=com.wenari.app',
+    );
+    await page.locator('#contact').scrollIntoViewIfNeeded();
+    await expect(page.getByRole('link', { name: '+213 562 745 735' }).first()).toHaveAttribute(
+      'href',
+      'tel:+213562745735',
+    );
+    await page.locator('#recognition').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(500);
 
     // Preview dialog: open, switch page, close via Escape, focus returns to trigger.
     const trigger = page.getByRole('button', { name: /Preview Internship Certificate/i });

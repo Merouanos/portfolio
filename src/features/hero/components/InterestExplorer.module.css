@@ -15,7 +15,7 @@
 
 .hint {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.02em;
   color: var(--color-ink-variant);
 }
@@ -33,7 +33,7 @@
   background: var(--color-surface-lowest);
   color: var(--color-ink-variant);
   font-family: var(--font-mono);
-  font-size: 0.71875rem;
+  font-size: 0.78rem;
   font-weight: 500;
   line-height: 1.45;
   letter-spacing: 0.015em;
@@ -63,7 +63,7 @@
 
 .note {
   max-width: 62ch;
-  font-size: 0.9063rem;
+  font-size: 0.9688rem;
   line-height: 1.65;
   color: var(--color-ink-variant);
 }

@@ -4,31 +4,27 @@
     <meta charset="utf-8" />
     <style>
       @font-face {
-        font-family: 'Playfair Display';
-        src: url('file:///C:/Users/PC/Desktop/portfolio/public/fonts/playfair-display-latin-var.woff2') format('woff2');
-        font-weight: 400 900;
+        font-family: 'Fraunces';
+        src: url('file:///C:/Users/PC/Desktop/portfolio/public/fonts/fraunces-latin-var.woff2') format('woff2');
+        font-weight: 100 900;
       }
       @font-face {
-        font-family: 'Playfair Display';
-        src: url('file:///C:/Users/PC/Desktop/portfolio/public/fonts/playfair-display-latin-italic-var.woff2') format('woff2');
-        font-weight: 400 900;
+        font-family: 'Fraunces';
+        src: url('file:///C:/Users/PC/Desktop/portfolio/public/fonts/fraunces-latin-italic-var.woff2') format('woff2');
+        font-weight: 100 900;
         font-style: italic;
       }
       @font-face {
-        font-family: 'Poppins';
-        src: url('file:///C:/Users/PC/Desktop/portfolio/public/fonts/poppins-latin-400.woff2') format('woff2');
-        font-weight: 400;
+        font-family: 'DM Sans';
+        src: url('file:///C:/Users/PC/Desktop/portfolio/public/fonts/dm-sans-latin-var.woff2') format('woff2');
+        font-weight: 100 1000;
       }
       @font-face {
-        font-family: 'Poppins';
-        src: url('file:///C:/Users/PC/Desktop/portfolio/public/fonts/poppins-latin-500.woff2') format('woff2');
-        font-weight: 500;
+        font-family: 'JetBrains Mono';
+        src: url('file:///C:/Users/PC/Desktop/portfolio/public/fonts/jetbrains-mono-latin-var.woff2') format('woff2');
+        font-weight: 100 800;
       }
-      @font-face {
-        font-family: 'Spline Sans Mono';
-        src: url('file:///C:/Users/PC/Desktop/portfolio/public/fonts/spline-sans-mono-latin-var.woff2') format('woff2');
-        font-weight: 400 700;
-      }
+
       * { box-sizing: border-box; margin: 0; padding: 0; }
       body {
         width: 1200px;
@@ -37,7 +33,7 @@
         background-color: #f7f5ef;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
         color: #20211f;
-        font-family: 'Poppins', sans-serif;
+        font-family: 'DM Sans', sans-serif;
       }
       .card {
         position: relative;
@@ -52,7 +48,7 @@
         display: inline-flex;
         align-items: center;
         gap: 12px;
-        font-family: 'Spline Sans Mono', monospace;
+        font-family: 'JetBrains Mono', monospace;
         font-size: 13px;
         font-weight: 500;
         letter-spacing: 2.1px;
@@ -62,8 +58,8 @@
       .eyebrow::before { content: ''; width: 26px; height: 1px; background: #9f3c16; }
       h1 {
         margin-top: 26px;
-        font-family: 'Playfair Display', serif;
-        font-size: 74px;
+        font-family: 'Fraunces', serif;
+        font-size: 72px;
         font-weight: 500;
         line-height: 1.03;
         letter-spacing: -1.9px;
@@ -82,7 +78,7 @@
         border: 1px solid #d4d0c5;
         border-radius: 3px;
         background: #fcfbf7;
-        font-family: 'Spline Sans Mono', monospace;
+        font-family: 'JetBrains Mono', monospace;
         font-size: 12.5px;
         color: #20211f;
       }
@@ -98,7 +94,7 @@
         justify-content: space-between;
         padding-top: 16px;
         border-top: 1px solid #d4d0c5;
-        font-family: 'Spline Sans Mono', monospace;
+        font-family: 'JetBrains Mono', monospace;
         font-size: 12.5px;
         letter-spacing: 0.4px;
         color: #555651;
@@ -140,14 +136,14 @@
         box-shadow: 0 14px 28px -20px rgba(32, 33, 31, 0.5);
       }
       .badge span:first-child {
-        font-family: 'Spline Sans Mono', monospace;
+        font-family: 'JetBrains Mono', monospace;
         font-size: 10.5px;
         letter-spacing: 1.2px;
         text-transform: uppercase;
         color: #9f3c16;
       }
       .badge span:last-child {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Fraunces', serif;
         font-size: 20px;
         font-weight: 500;
         color: #20211f;
@@ -164,7 +160,7 @@
           the systems around them.
         </p>
         <div class="chips">
-          <span class="chip"><strong>Wenari</strong> · Founder · Google Play</span>
+          <span class="chip"><strong>Wenari</strong> · Live web &amp; Google Play</span>
           <span class="chip">Occibo · ~83% smaller exports</span>
           <span class="chip sage">Yak · Rust &amp; SWC</span>
         </div>

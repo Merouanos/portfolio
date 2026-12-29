@@ -79,7 +79,7 @@
 .quoteSupporting {
   padding-top: 0.85rem;
   border-top: 1px solid var(--color-line);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.68;
   color: var(--color-ink-variant);
 }
@@ -88,7 +88,7 @@
   display: inline-block;
   margin-right: 0.35rem;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -106,14 +106,14 @@
 }
 
 .author {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.45;
   color: var(--color-ink);
 }
 
 .authorRole {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.5;
   color: var(--color-ink-variant);
 }
@@ -121,7 +121,7 @@
 .authorDate {
   margin-top: 0.1rem;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   line-height: 1.5;
   letter-spacing: 0.02em;
   color: var(--color-ink-variant);
@@ -146,11 +146,113 @@
 
 .docsNote {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   line-height: 1.5;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-ink-variant);
+}
+
+.recGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 0.6rem + 1.4vw, 1.5rem);
+  align-items: stretch;
+  margin-bottom: clamp(2.35rem, 1.8rem + 2.2vw, 3.5rem);
+}
+
+.recCard {
+  display: flex;
+  min-width: 0;
+}
+
+.recCard > article {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  width: 100%;
+  overflow: hidden;
+  padding: clamp(1.3rem, 0.95rem + 1.5vw, 1.9rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-lowest);
+  box-shadow: var(--shadow-soft);
+}
+
+.recMark {
+  position: absolute;
+  top: -1.5rem;
+  right: 0.6rem;
+  font-family: var(--font-serif);
+  font-size: 7.5rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-primary-container);
+  opacity: 0.75;
+  pointer-events: none;
+  user-select: none;
+}
+
+.recQuote {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin: 0;
+}
+
+.recExcerpt {
+  max-width: 34ch;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.008em;
+  color: var(--color-ink);
+  text-wrap: pretty;
+}
+
+.recHighlight {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.62;
+  color: var(--color-primary);
+  text-wrap: pretty;
+}
+
+.recFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.recDisclosure {
+  margin-top: 0.1rem;
+}
+
+.fullText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.15rem 0.1rem 0.1rem;
+}
+
+.fullText p {
+  font-size: 0.9688rem;
+  line-height: 1.7;
+  color: var(--color-ink-variant);
+  text-wrap: pretty;
+}
+
+.fullText p:first-child {
+  color: var(--color-ink);
+  font-weight: 500;
 }
 
 .docGrid {
@@ -180,6 +282,11 @@
 }
 
 @media (max-width: 900px) {
+  .recGrid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 44rem;
+  }
+
   .docGrid {
     grid-template-columns: minmax(0, 1fr);
     max-width: 40rem;

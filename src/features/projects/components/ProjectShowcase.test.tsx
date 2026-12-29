@@ -18,7 +18,12 @@ describe('WenariFeatureCard', () => {
     const caseStudyLink = screen.getByRole('link', { name: /Read the Wenari case study/i });
     expect(caseStudyLink).toHaveAttribute('href', '/work/wenari');
 
-    const playLink = screen.getByRole('link', { name: /View on Google Play/i });
+    const webAppLink = screen.getByRole('link', { name: /Open the web app/i });
+    expect(webAppLink).toHaveAttribute('href', 'https://wenari-mobile.vercel.app/');
+    expect(webAppLink).toHaveAttribute('target', '_blank');
+    expect(webAppLink).toHaveAttribute('rel', 'noopener noreferrer');
+
+    const playLink = screen.getByRole('link', { name: /Google Play/i });
     expect(playLink).toHaveAttribute(
       'href',
       'https://play.google.com/store/apps/details?id=com.wenari.app',

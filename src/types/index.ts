@@ -12,6 +12,7 @@ export type {
   Hotspot,
   Interest,
   LanguageSkill,
+  LinkedInRecommendation,
   Metric,
   NavItem,
   Principle,

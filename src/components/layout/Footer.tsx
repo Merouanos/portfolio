@@ -2,6 +2,7 @@ import { sectionNav } from '../../content/navigation';
 import { documents } from '../../content/documents';
 import { profile, socials } from '../../content/profile';
 import { useLocalTime } from '../../hooks/useLocalTime';
+import { cx } from '../../lib/utils/cx';
 import { AlgerianFlag } from '../ui/AlgerianFlag';
 import { Icon } from '../ui/Icon';
 import { AppLink } from '../ui/Link';
@@ -52,6 +53,11 @@ export function Footer() {
                 <li>
                   <AppLink to={`mailto:${profile.email}`} className={styles.colLink}>
                     Email
+                  </AppLink>
+                </li>
+                <li>
+                  <AppLink to={profile.phoneHref} className={cx(styles.colLink, 'num')}>
+                    {profile.phone}
                   </AppLink>
                 </li>
               </ul>

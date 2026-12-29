@@ -55,6 +55,10 @@ export function ContactSection() {
           </ul>
 
           <div className={styles.secondaryRow}>
+            <AppLink to={profile.phoneHref} className={styles.secondaryLink}>
+              <Icon name="phone" size={16} />
+              {profile.phone}
+            </AppLink>
             <AppLink to={profile.cvHref} className={styles.secondaryLink}>
               <Icon name="document" size={16} />
               View CV (PDF)

@@ -21,7 +21,7 @@
 }
 
 .briefBody {
-  font-size: 1rem;
+  font-size: 1.0625rem;
   line-height: 1.75;
   color: var(--color-ink-variant);
   text-wrap: pretty;
@@ -39,7 +39,7 @@
 
 .roleLabel {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   font-weight: 600;
   line-height: 1.5;
   letter-spacing: 0.09em;
@@ -87,20 +87,20 @@
 
 .rolePeriod {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   line-height: 1.55;
   color: var(--color-ink-variant);
 }
 
 .roleTitle {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.45;
   color: var(--color-ink);
 }
 
 .roleOrg {
-  font-size: 0.8438rem;
+  font-size: 0.9rem;
   line-height: 1.5;
   color: var(--color-ink-variant);
 }
@@ -108,7 +108,7 @@
 .roleMission {
   padding-top: 0.85rem;
   border-top: 1px solid var(--color-line);
-  font-size: 0.8438rem;
+  font-size: 0.9rem;
   line-height: 1.62;
   color: var(--color-ink-variant);
 }
@@ -122,7 +122,7 @@
 
 .miniLabel {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.5;
   letter-spacing: 0.09em;
@@ -152,7 +152,7 @@
 
 .loopIndex {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   color: var(--color-primary);
@@ -167,7 +167,7 @@
 }
 
 .loopDetail {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.62;
   color: var(--color-ink-variant);
   text-wrap: pretty;
@@ -191,7 +191,7 @@
   border: 1px dashed var(--color-line-strong);
   border-radius: var(--radius-sm);
   background: var(--color-surface-low);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.62;
   color: var(--color-ink-variant);
 }
@@ -235,7 +235,7 @@
 }
 
 .effectDetail {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.62;
   color: var(--color-ink-variant);
   text-wrap: pretty;
@@ -270,7 +270,7 @@
 
 .whySource {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   line-height: 1.55;
   letter-spacing: 0.02em;
   color: var(--color-sage);
@@ -278,7 +278,7 @@
 
 .whyBody {
   max-width: 54ch;
-  font-size: 1rem;
+  font-size: 1.0625rem;
   line-height: 1.75;
   color: var(--color-on-sage-container);
   text-wrap: pretty;
@@ -293,7 +293,7 @@
 }
 
 .systemsBody {
-  font-size: 1rem;
+  font-size: 1.0625rem;
   line-height: 1.75;
   color: var(--color-ink-variant);
   text-wrap: pretty;
@@ -311,7 +311,7 @@
 .systemsItem {
   position: relative;
   padding-left: 1.1rem;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.68;
   color: var(--color-ink-variant);
   text-wrap: pretty;
@@ -340,7 +340,7 @@
 
 .systemsStackLabel {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: 0.08em;

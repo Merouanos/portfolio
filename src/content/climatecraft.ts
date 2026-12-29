@@ -44,7 +44,7 @@ export const climateCraftBrief = {
   title: 'A climate system you have to live with.',
   paragraphs: [
     'ClimateCraft — CO₂ Reduce: Bedrock Edition — is a survival and environmental simulation mod built for ReduceCO2Now. Instead of presenting climate data as text to read, it makes the atmosphere respond to what players do: mining, building and burning resources add up, and over time the world reacts.',
-    'I joined as the sole developer and delivered the first playable version within two weeks. It went on to attract 400+ organic downloads with no paid marketing — the clearest signal that the idea resonated with players on its own.',
+    'I joined as the sole developer and delivered the first playable version within two weeks. Working closely with founder Dr.-Ing. Thomas M. Buro, I helped refine the detailed game specification and translated it into mechanics — including contributing the design and implementation of The Hunter, a persistent entity that grows more aggressive as CO₂ rises. The mod went on to attract 400+ organic downloads with no paid marketing — the clearest signal that the idea resonated with players on its own.',
   ],
   quote: {
     text: 'If players can feel the impact of their actions in-game, they’re more likely to think about similar patterns outside the game. That’s the core of the project.',
@@ -99,7 +99,7 @@ export const co2Effects: Co2Effect[] = [
   {
     id: 'hunter',
     title: 'The Hunter',
-    detail: 'A persistent entity that stays distant at low CO₂ and grows more aggressive as levels rise. Defeating it rewards journal entries hinting at a world that did not fix things in time.',
+    detail: 'A persistent entity I helped design and implement with founder Dr.-Ing. Thomas M. Buro: it stays distant at low CO₂ and grows more aggressive as levels rise. Defeating it rewards journal entries hinting at a world that did not fix things in time.',
   },
   {
     id: 'endings',

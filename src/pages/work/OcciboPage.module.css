@@ -21,7 +21,7 @@
 }
 
 .contextBody {
-  font-size: 1rem;
+  font-size: 1.0625rem;
   line-height: 1.75;
   color: var(--color-ink-variant);
   text-wrap: pretty;
@@ -40,7 +40,7 @@
 
 .letterLabel {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -57,7 +57,7 @@
 
 .letterSource {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   line-height: 1.55;
   color: var(--color-ink-variant);
 }
@@ -92,7 +92,7 @@
 
 .workIndex {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   color: var(--color-primary);
@@ -100,7 +100,7 @@
 
 .workTag {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   line-height: 1.5;
   color: var(--color-ink-variant);
 }
@@ -115,7 +115,7 @@
 }
 
 .workBody {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.68;
   color: var(--color-ink-variant);
   text-wrap: pretty;
@@ -141,7 +141,7 @@
 
 .flowKicker {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -188,7 +188,7 @@
   justify-content: space-between;
   gap: 0.2rem 0.75rem;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   line-height: 1.5;
   color: var(--color-ink-variant);
 }
@@ -238,7 +238,7 @@
   border-radius: 50%;
   background: var(--color-surface-low);
   font-family: var(--font-mono);
-  font-size: 0.625rem;
+  font-size: 0.7rem;
   font-weight: 500;
   color: var(--color-primary);
   position: relative;
@@ -248,7 +248,7 @@
 .flowStepLabel {
   padding-top: 0.18rem;
   font-family: var(--font-sans);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.45;
   color: var(--color-ink);
@@ -256,7 +256,7 @@
 
 .flowDetail {
   grid-column: 2;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.62;
   color: var(--color-ink-variant);
   text-wrap: pretty;
@@ -282,7 +282,7 @@
 }
 
 .recordBody {
-  font-size: 0.9688rem;
+  font-size: 1.0313rem;
   line-height: 1.7;
   color: var(--color-ink-variant);
   text-wrap: pretty;
@@ -334,7 +334,7 @@
 }
 
 .docLabel {
-  font-size: 0.9063rem;
+  font-size: 0.9688rem;
   font-weight: 600;
   line-height: 1.4;
   color: var(--color-ink);
@@ -342,7 +342,7 @@
 
 .docMeta {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   line-height: 1.5;
   color: var(--color-ink-variant);
 }

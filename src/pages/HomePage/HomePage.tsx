@@ -1,22 +1,18 @@
-import { BeyondCodeSection } from '../../features/beyond-code';
-import { CapabilitiesSection } from '../../features/capabilities';
-import { ContactSection } from '../../features/contact';
-import { ExperienceSection } from '../../features/experience';
+import { Suspense, lazy } from 'react';
 import { HeroSection } from '../../features/hero';
-import { OpenSourceSection } from '../../features/open-source';
-import { PhilosophySection } from '../../features/philosophy';
 import { SelectedWorkSection } from '../../features/projects';
-import { RecognitionSection } from '../../features/recognition';
 import { Seo } from '../../lib/seo/Seo';
 
 const title = 'Merouane Belmokhtar — Full-Stack Product Engineer';
 const description =
-  'Full-Stack Product Engineer in Blida, Algeria. Founder of Wenari on Google Play, production SaaS engineering at IndieKidz Berlin, and open-source compiler work.';
+  'Full-Stack Product Engineer in Blida, Algeria. Founder of Wenari (live on the web and Google Play), production SaaS engineering at IndieKidz Berlin, and open-source compiler work.';
+
+/** Below-the-fold chapters load in their own chunk immediately after first paint. */
+const BelowFold = lazy(() => import('./BelowFold'));
 
 /**
- * The homepage carries the complete professional overview.
- * `#about` wraps philosophy, experience and capabilities so the scroll-spy keeps
- * the About nav item active through that whole chapter.
+ * The homepage carries the complete professional overview. Hero + selected work ship
+ * in the main bundle; everything below streams in as a small secondary chunk.
  */
 export default function HomePage() {
   return (
@@ -24,15 +20,9 @@ export default function HomePage() {
       <Seo title={title} description={description} path="/" type="profile" />
       <HeroSection />
       <SelectedWorkSection />
-      <OpenSourceSection />
-      <div id="about">
-        <PhilosophySection />
-        <ExperienceSection />
-        <CapabilitiesSection />
-      </div>
-      <BeyondCodeSection />
-      <RecognitionSection />
-      <ContactSection />
+      <Suspense fallback={null}>
+        <BelowFold />
+      </Suspense>
     </>
   );
 }

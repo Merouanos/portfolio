@@ -32,7 +32,7 @@
   align-items: center;
   gap: 0.45rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.5;
   letter-spacing: 0.02em;
   color: var(--color-ink-variant);
@@ -122,7 +122,7 @@
 
 .proofKicker {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   font-weight: 500;
   line-height: 1.45;
   letter-spacing: 0.075em;
@@ -135,7 +135,7 @@
 }
 
 .proofText {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.45;
   color: var(--color-ink);
@@ -158,7 +158,7 @@
 .quote p {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   font-weight: 400;
   line-height: 1.58;
   color: var(--color-ink);
@@ -207,6 +207,6 @@
   }
 
   .quote p {
-    font-size: 1rem;
+    font-size: 1.0625rem;
   }
 }

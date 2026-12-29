@@ -1,4 +1,5 @@
 import type { BeyondCodeCard, LanguageSkill } from '../types';
+import { enginTestimonial } from './recommendations';
 
 export const beyondCodeIntro =
   'The work is technical, but the motivation is human: understanding people, explaining complex systems, and building tools that leave something better behind.';
@@ -11,6 +12,7 @@ export const beyondCodeCards: BeyondCodeCard[] = [
     tone: 'sage',
     body: 'Since May 2026 I have spent 40+ hours and more than 20 one-to-one sessions mentoring three Ukrainian students in English conversation — building confidence, fluency and connection across borders, one weekly conversation at a time.',
     meta: ['40+ hours', '3 Ukrainian students', 'May 2026 — Present'],
+    testimonial: enginTestimonial,
   },
   {
     id: 'meaningful-tech',

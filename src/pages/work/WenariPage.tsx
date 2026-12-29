@@ -26,14 +26,18 @@ const seoJsonLd = {
   applicationCategory: 'FinanceApplication',
   operatingSystem: 'Android',
   description:
-    'AI-powered personal finance app with multi-account tracking in 140+ currencies, AI text, voice, receipt and bank-statement entry, and 7-language localisation.',
-  url: 'https://merouanos.com/work/wenari',
+    'AI-powered personal finance app live on the web and Google Play, with multi-account tracking in 140+ currencies, AI text, voice, receipt and bank-statement entry, and 7-language localisation.',
+  url: 'https://wenari-mobile.vercel.app/',
   author: {
     '@type': 'Person',
     name: 'Merouane Belmokhtar',
     url: 'https://merouanos.com/',
   },
-  downloadUrl: 'https://play.google.com/store/apps/details?id=com.wenari.app',
+  installUrl: 'https://play.google.com/store/apps/details?id=com.wenari.app',
+  sameAs: [
+    'https://wenari-mobile.vercel.app/',
+    'https://play.google.com/store/apps/details?id=com.wenari.app',
+  ],
 };
 
 export default function WenariPage() {
@@ -41,7 +45,7 @@ export default function WenariPage() {
     <>
       <Seo
         title="Wenari case study — AI personal finance app"
-        description="How Merouane Belmokhtar built Wenari solo: an AI-powered money tracker with 140+ currencies, from empty repository to public Google Play release."
+        description="How Merouane Belmokhtar built Wenari solo: an AI-powered money tracker with 140+ currencies, from empty repository to a live web app and Google Play release."
         path="/work/wenari"
         type="article"
         jsonLd={seoJsonLd}
