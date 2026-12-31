@@ -3,6 +3,14 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { renderApp } from '../test/render';
 
+function jsonLdTypes(): string[] {
+  const script = document.getElementById('page-json-ld');
+  const data = JSON.parse(script?.textContent ?? '{}') as {
+    '@graph'?: Array<Record<string, unknown>>;
+  };
+  return (data['@graph'] ?? []).map((node) => String(node['@type'] ?? ''));
+}
+
 describe('Application routing', () => {
   it('renders the recruiter-focused homepage, project evidence and metadata', async () => {
     renderApp(['/']);
@@ -49,6 +57,29 @@ describe('Application routing', () => {
     expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toMatch(
       /builds full-stack products and keeps them running/i,
     );
+    expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toMatch(
+      /^index, follow, max-image-preview:large/,
+    );
+    expect(document.querySelector('meta[property="og:type"]')?.getAttribute('content')).toBe(
+      'profile',
+    );
+    expect(document.querySelector('meta[property="og:url"]')?.getAttribute('content')).toBe(
+      'https://merouanos.com/',
+    );
+    expect(document.querySelector('meta[property="og:image"]')?.getAttribute('content')).toBe(
+      'https://merouanos.com/og-image.png',
+    );
+    expect(document.querySelector('meta[property="og:image:width"]')?.getAttribute('content')).toBe(
+      '1200',
+    );
+    expect(document.querySelector('meta[property="og:image:height"]')?.getAttribute('content')).toBe(
+      '630',
+    );
+    expect(document.querySelector('meta[name="twitter:image"]')?.getAttribute('content')).toBe(
+      'https://merouanos.com/og-image.png',
+    );
+    expect(document.querySelector('meta[name="twitter:image:alt"]')?.getAttribute('content')).toBeTruthy();
+    expect(jsonLdTypes()).toEqual(expect.arrayContaining(['Person', 'WebSite', 'ProfilePage']));
     expect(screen.getByRole('link', { name: 'Download CV' })).toHaveAttribute(
       'download',
       'Merouane-Belmokhtar-CV.pdf',
@@ -104,6 +135,34 @@ describe('Application routing', () => {
       'href',
       'https://www.upwork.com/freelancers/~0104a785fd2787fce5',
     );
+    expect(within(contact as HTMLElement).getByRole('link', { name: 'Email me' })).toHaveAttribute(
+      'href',
+      'mailto:jessemerouane@gmail.com',
+    );
+    expect(
+      within(contact as HTMLElement).getByRole('button', { name: 'Copy email address' }),
+    ).toBeInTheDocument();
+    expect(
+      within(contact as HTMLElement).getByRole('link', { name: 'Call +213 562 745 735' }),
+    ).toHaveAttribute('href', 'tel:+213562745735');
+    expect(
+      within(contact as HTMLElement).getByRole('link', { name: 'Download CV (PDF)' }),
+    ).toHaveAttribute('href', '/documents/Merouane-Belmokhtar-CV.pdf');
+    const siteFooter = screen.getByRole('contentinfo');
+    expect(
+      within(siteFooter).getByRole('link', { name: 'Call +213 562 745 735' }),
+    ).toHaveAttribute('href', 'tel:+213562745735');
+
+    for (const stepNumber of ['01', '02', '03', '04']) {
+      const image = document.querySelector(`[data-trace-step="${stepNumber}"] img`);
+      expect(image, `trace step ${stepNumber} image`).not.toBeNull();
+      expect(image?.getAttribute('src')).toMatch(/^\/images\/wenari-screen-\d+\.webp$/);
+      expect(image?.getAttribute('alt')?.length).toBeGreaterThan(10);
+    }
+    const traceSources = Array.from(document.querySelectorAll('[data-trace-step] img')).map(
+      (image) => image.getAttribute('src'),
+    );
+    expect(new Set(traceSources).size).toBe(4);
   });
 
   it('navigates into a case study and returns with browser-style history', async () => {
@@ -130,6 +189,13 @@ describe('Application routing', () => {
       'href',
       'https://merouanos.com/work/wenari',
     );
+    expect(document.querySelector('meta[property="og:type"]')?.getAttribute('content')).toBe(
+      'article',
+    );
+    expect(document.querySelector('meta[property="og:image"]')?.getAttribute('content')).toBe(
+      'https://merouanos.com/og/wenari.png',
+    );
+    expect(jsonLdTypes()).toContain('SoftwareApplication');
 
     await act(async () => {
       await router.navigate(-1);
@@ -142,6 +208,10 @@ describe('Application routing', () => {
       }),
     ).toBeInTheDocument();
     expect(document.title).toBe('Merouane Belmokhtar — Full-Stack Product Engineer');
+    expect(document.querySelector('meta[property="og:type"]')?.getAttribute('content')).toBe(
+      'profile',
+    );
+    expect(jsonLdTypes()).toContain('ProfilePage');
   });
 
   it.each([
@@ -149,33 +219,64 @@ describe('Application routing', () => {
       '/work/wenari',
       'Wenari, a money tracker I built on my own',
       'Wenari — a money tracker built solo — Merouane Belmokhtar',
+      '/og/wenari.png',
+      'SoftwareApplication',
     ],
     [
       '/work/occibo',
       'Making book exports much smaller',
       'Occibo — smaller book export archives — Merouane Belmokhtar',
+      '/og/occibo.png',
+      'Article',
     ],
     [
       '/work/climatecraft',
       'A Minecraft mod about climate change',
       'ClimateCraft — a Minecraft climate mod — Merouane Belmokhtar',
+      '/og/climatecraft.png',
+      'SoftwareApplication',
     ],
     [
       '/open-source/yak',
       'Fixes I’ve sent to Yak',
       'Yak pull requests — Rust and SWC — Merouane Belmokhtar',
+      '/og/yak.png',
+      'TechArticle',
     ],
-  ])('renders %s directly with route-specific content and metadata', async (path, heading, title) => {
-    renderApp([path]);
+  ])(
+    'renders %s directly with route-specific content, metadata and structured data',
+    async (path, heading, title, ogImage, schemaType) => {
+      renderApp([path]);
 
-    expect(await screen.findByRole('heading', { level: 1, name: heading })).toBeInTheDocument();
-    await waitFor(() => expect(document.title).toBe(title));
-    expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
-      'href',
-      `https://merouanos.com${path}`,
-    );
-    expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toBeTruthy();
-  });
+      expect(await screen.findByRole('heading', { level: 1, name: heading })).toBeInTheDocument();
+      await waitFor(() => expect(document.title).toBe(title));
+      expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
+        'href',
+        `https://merouanos.com${path}`,
+      );
+      expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toBeTruthy();
+      expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toMatch(
+        /^index, follow/,
+      );
+      expect(document.querySelector('meta[property="og:type"]')?.getAttribute('content')).toBe(
+        'article',
+      );
+      expect(document.querySelector('meta[property="og:image"]')?.getAttribute('content')).toBe(
+        `https://merouanos.com${ogImage}`,
+      );
+      expect(document.querySelector('meta[property="og:image:width"]')?.getAttribute('content')).toBe(
+        '1200',
+      );
+      expect(document.querySelector('meta[name="twitter:image"]')?.getAttribute('content')).toBe(
+        `https://merouanos.com${ogImage}`,
+      );
+      await waitFor(() => {
+        expect(jsonLdTypes()).toEqual(
+          expect.arrayContaining(['Person', 'WebSite', 'BreadcrumbList', schemaType]),
+        );
+      });
+    },
+  );
 
   it.each([
     [
@@ -231,6 +332,23 @@ describe('Application routing', () => {
       expect(screen.getByRole('link', { name: 'Email me' })).toHaveAttribute(
         'href',
         'mailto:jessemerouane@gmail.com',
+      );
+
+      const main = document.querySelector('main');
+      expect(main).not.toBeNull();
+      expect(
+        within(main as HTMLElement).getByRole('button', { name: 'Copy email address' }),
+      ).toBeInTheDocument();
+      expect(
+        within(main as HTMLElement).getByRole('link', { name: 'Call +213 562 745 735' }),
+      ).toHaveAttribute('href', 'tel:+213562745735');
+      expect(
+        within(main as HTMLElement).getByRole('link', { name: 'Download CV (PDF)' }),
+      ).toHaveAttribute('href', '/documents/Merouane-Belmokhtar-CV.pdf');
+      const profiles = within(main as HTMLElement).getByRole('navigation', { name: 'Profiles' });
+      expect(within(profiles).getByRole('link', { name: /GitHub/ })).toHaveAttribute(
+        'href',
+        'https://github.com/Merouanos',
       );
     },
   );
@@ -363,6 +481,7 @@ describe('Application routing', () => {
     expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe(
       'noindex, follow',
     );
+    expect(document.getElementById('page-json-ld')).toBeNull();
     expect(screen.getByRole('link', { name: 'Back to the homepage' })).toHaveAttribute(
       'href',
       '/',

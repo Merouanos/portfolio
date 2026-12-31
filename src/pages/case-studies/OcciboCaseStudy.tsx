@@ -30,8 +30,6 @@ export function OcciboCaseStudy() {
     <CaseStudyShell
       project={project}
       path="/work/occibo"
-      seoTitle="Occibo — smaller book export archives"
-      seoDescription="Full-stack work at IndieKidz: smaller asset export archives, verified deletion jobs, account recovery and Grafana monitoring."
       projectRole="Full-Stack Developer Intern · IndieKidz GmbH"
       timeline="11 September–10 December 2026 · part-time, up to 20 h/week"
       lede={occiboHero.lede}

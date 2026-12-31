@@ -304,6 +304,28 @@
   margin-top: 1.25rem;
 }
 
+.contactMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1.5rem;
+  margin-top: 0.65rem;
+}
+
+.contactMetaLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--color-ink-variant);
+  font-size: 0.9375rem;
+  font-weight: 560;
+  text-underline-offset: 0.2em;
+}
+
+.contactMetaLink:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
 .contactProfiles {
   display: flex;
   flex-wrap: wrap;

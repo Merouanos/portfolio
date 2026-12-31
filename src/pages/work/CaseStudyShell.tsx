@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AppLink } from '../../components/ui/Link';
 import { portfolioProjects, type PortfolioProject } from '../../content/portfolio';
 import { profile, socials } from '../../content/profile';
+import { CopyAddress } from '../../features/contact';
 import { Seo } from '../../lib/seo/Seo';
 import type { Metric } from '../../types';
 import styles from './CaseStudyShell.module.css';
@@ -10,8 +11,6 @@ import styles from './CaseStudyShell.module.css';
 interface CaseStudyShellProps {
   project: PortfolioProject;
   path: string;
-  seoTitle: string;
-  seoDescription: string;
   projectRole: string;
   timeline: string;
   lede?: string;
@@ -37,8 +36,6 @@ const nextMeta: Record<PortfolioProject['id'], string> = {
 export function CaseStudyShell({
   project,
   path,
-  seoTitle,
-  seoDescription,
   projectRole,
   timeline,
   lede,
@@ -52,7 +49,7 @@ export function CaseStudyShell({
 
   return (
     <>
-      <Seo title={seoTitle} description={seoDescription} path={path} type="article" />
+      <Seo path={path} />
       <article className={styles.page}>
         <header className={`container ${styles.header}`}>
           <Link className={styles.backLink} to="/#work">
@@ -133,15 +130,28 @@ export function CaseStudyShell({
                 <a className={styles.primaryAction} href={`mailto:${profile.email}`}>
                   Email me
                 </a>
-                <nav className={styles.socialNav} aria-label="Profiles">
-                  {socials.map((social) => (
-                    <AppLink key={social.label} to={social.href}>
-                      {social.label}
-                      <span aria-hidden="true"> ↗</span>
-                    </AppLink>
-                  ))}
-                </nav>
+                <CopyAddress />
               </div>
+              <div className={styles.closingDetails}>
+                <AppLink className={styles.detailLink} to={profile.phoneHref}>
+                  Call {profile.phone}
+                </AppLink>
+                <AppLink
+                  className={styles.detailLink}
+                  to={profile.cvHref}
+                  download="Merouane-Belmokhtar-CV.pdf"
+                >
+                  Download CV (PDF)
+                </AppLink>
+              </div>
+              <nav className={styles.socialNav} aria-label="Profiles">
+                {socials.map((social) => (
+                  <AppLink key={social.label} to={social.href}>
+                    {social.label}
+                    <span aria-hidden="true"> ↗</span>
+                  </AppLink>
+                ))}
+              </nav>
             </div>
 
             <nav className={styles.nextNav} aria-label="Next case study">

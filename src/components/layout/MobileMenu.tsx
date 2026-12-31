@@ -144,6 +144,9 @@ export function MobileMenu({ open, onClose, activeSection }: MobileMenuProps) {
               <AppLink to={`mailto:${profile.email}`} className={styles.emailLink} onClick={onClose}>
                 {profile.email}
               </AppLink>
+              <AppLink to={profile.phoneHref} className={styles.emailLink} onClick={onClose}>
+                Call {profile.phone}
+              </AppLink>
               <div className={styles.socials}>
                 {socials.map((social) => (
                   <AppLink

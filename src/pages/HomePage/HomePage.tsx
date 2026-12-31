@@ -21,12 +21,7 @@ const heroTitleParts = heroCopy.title.split('full-stack');
 export default function HomePage() {
   return (
     <>
-      <Seo
-        title="Merouane Belmokhtar — Full-Stack Product Engineer"
-        description="Merouane Belmokhtar builds full-stack products and keeps them running. See Wenari, production work at IndieKidz, ClimateCraft and open pull requests to Yak."
-        path="/"
-        type="profile"
-      />
+      <Seo path="/" />
 
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={`container ${styles.heroGrid}`}>
@@ -40,7 +35,10 @@ export default function HomePage() {
             <p className={styles.heroIntro}>{heroCopy.support}</p>
             <p className={styles.heroStatus}>{heroCopy.status}</p>
             <div className={styles.heroActions}>
-              <AppLink className={styles.primaryAction} to="/#work">
+              <a className={styles.primaryAction} href={`mailto:${profile.email}`}>
+                Email me
+              </a>
+              <AppLink className={styles.secondaryAction} to="/#work">
                 See my work
               </AppLink>
               <AppLink
@@ -122,6 +120,18 @@ export default function HomePage() {
               Email me
             </a>
             <CopyAddress />
+          </div>
+          <div className={styles.contactMeta}>
+            <AppLink className={styles.contactMetaLink} to={profile.phoneHref}>
+              Call {profile.phone}
+            </AppLink>
+            <AppLink
+              className={styles.contactMetaLink}
+              to={profile.cvHref}
+              download="Merouane-Belmokhtar-CV.pdf"
+            >
+              Download CV (PDF)
+            </AppLink>
           </div>
           <nav className={styles.contactProfiles} aria-label="Profiles">
             {socials.map((social) => (

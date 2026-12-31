@@ -100,7 +100,152 @@ test.describe('Portfolio content and navigation', () => {
 
     await expect(page.locator('#wenari [data-trace-step]')).toHaveCount(4);
     await expect(page.locator('#wenari [data-trace-step="02"] h4')).toHaveText('API');
+    for (const step of ['01', '02', '03', '04']) {
+      const image = page.locator(`#wenari [data-trace-step="${step}"] img`);
+      await expect(image, `trace step ${step} image`).toBeVisible();
+      await expect(image).toHaveAttribute('src', /^\/images\/wenari-screen-\d+\.webp$/);
+      expect((await image.getAttribute('alt'))?.length, `trace step ${step} alt`).toBeGreaterThan(
+        20,
+      );
+    }
+    const traceSources = await page
+      .locator('#wenari [data-trace-step] img')
+      .evaluateAll((images) => images.map((image) => image.getAttribute('src')));
+    expect(new Set(traceSources).size).toBe(4);
+
+    const contact = page.locator('#contact');
+    await expect(contact.getByRole('link', { name: 'Email me' })).toHaveAttribute(
+      'href',
+      'mailto:jessemerouane@gmail.com',
+    );
+    await expect(contact.getByRole('button', { name: 'Copy email address' })).toBeVisible();
+    await expect(contact.getByRole('link', { name: 'Call +213 562 745 735' })).toHaveAttribute(
+      'href',
+      'tel:+213562745735',
+    );
+    await expect(contact.getByRole('link', { name: 'Download CV (PDF)' })).toHaveAttribute(
+      'href',
+      '/documents/Merouane-Belmokhtar-CV.pdf',
+    );
+    await expect(
+      page.locator('footer').getByRole('link', { name: 'Call +213 562 745 735' }),
+    ).toHaveAttribute('href', 'tel:+213562745735');
     expect(errors).toEqual([]);
+  });
+
+  test('prerendered head metadata and structured data match client navigation on every route', async ({
+    browser,
+    page,
+  }) => {
+    const routes = [
+      {
+        path: '/',
+        title: 'Merouane Belmokhtar — Full-Stack Product Engineer',
+        type: 'profile',
+        image: 'https://merouanos.com/og-image.png',
+        schema: ['Person', 'WebSite', 'ProfilePage'],
+      },
+      {
+        path: '/work/wenari',
+        title: 'Wenari — a money tracker built solo — Merouane Belmokhtar',
+        type: 'article',
+        image: 'https://merouanos.com/og/wenari.png',
+        schema: ['Person', 'WebSite', 'SoftwareApplication', 'Article', 'BreadcrumbList'],
+      },
+      {
+        path: '/work/occibo',
+        title: 'Occibo — smaller book export archives — Merouane Belmokhtar',
+        type: 'article',
+        image: 'https://merouanos.com/og/occibo.png',
+        schema: ['Person', 'WebSite', 'Article', 'BreadcrumbList'],
+      },
+      {
+        path: '/work/climatecraft',
+        title: 'ClimateCraft — a Minecraft climate mod — Merouane Belmokhtar',
+        type: 'article',
+        image: 'https://merouanos.com/og/climatecraft.png',
+        schema: ['Person', 'WebSite', 'SoftwareApplication', 'Article', 'BreadcrumbList'],
+      },
+      {
+        path: '/open-source/yak',
+        title: 'Yak pull requests — Rust and SWC — Merouane Belmokhtar',
+        type: 'article',
+        image: 'https://merouanos.com/og/yak.png',
+        schema: ['Person', 'WebSite', 'SoftwareSourceCode', 'TechArticle', 'BreadcrumbList'],
+      },
+    ];
+
+    const readHead = () => {
+      const meta = (attribute: 'name' | 'property', key: string) =>
+        document.head.querySelector(`meta[${attribute}="${key}"]`)?.getAttribute('content') ?? null;
+      const rawJsonLd = document.getElementById('page-json-ld')?.textContent ?? null;
+      return {
+        title: document.title,
+        description: meta('name', 'description'),
+        robots: meta('name', 'robots'),
+        author: meta('name', 'author'),
+        canonical: document
+          .querySelector('link[rel="canonical"]')
+          ?.getAttribute('href') ?? null,
+        ogType: meta('property', 'og:type'),
+        ogSiteName: meta('property', 'og:site_name'),
+        ogLocale: meta('property', 'og:locale'),
+        ogUrl: meta('property', 'og:url'),
+        ogTitle: meta('property', 'og:title'),
+        ogDescription: meta('property', 'og:description'),
+        ogImage: meta('property', 'og:image'),
+        ogImageWidth: meta('property', 'og:image:width'),
+        ogImageHeight: meta('property', 'og:image:height'),
+        ogImageAlt: meta('property', 'og:image:alt'),
+        twitterCard: meta('name', 'twitter:card'),
+        twitterTitle: meta('name', 'twitter:title'),
+        twitterDescription: meta('name', 'twitter:description'),
+        twitterImage: meta('name', 'twitter:image'),
+        twitterImageAlt: meta('name', 'twitter:image:alt'),
+        jsonLd: rawJsonLd ? JSON.parse(rawJsonLd) : null,
+      };
+    };
+
+    const staticContext = await browser.newContext({ javaScriptEnabled: false });
+    const staticPage = await staticContext.newPage();
+
+    try {
+      for (const route of routes) {
+        await staticPage.goto(route.path);
+        const staticHead = await staticPage.evaluate(readHead);
+        await page.goto(route.path);
+        await page.waitForLoadState('networkidle');
+        const clientHead = await page.evaluate(readHead);
+
+        expect(clientHead, `${route.path} prerendered vs client head`).toEqual(staticHead);
+        expect(staticHead.title).toBe(route.title);
+        expect(staticHead.canonical).toBe(`https://merouanos.com${route.path}`);
+        expect(staticHead.robots).toContain('index, follow');
+        expect(staticHead.ogType).toBe(route.type);
+        expect(staticHead.ogImage).toBe(route.image);
+        expect(staticHead.ogImageWidth).toBe('1200');
+        expect(staticHead.ogImageHeight).toBe('630');
+        expect(staticHead.ogImageAlt?.length).toBeGreaterThan(20);
+        expect(staticHead.twitterImage).toBe(route.image);
+        expect(staticHead.twitterImageAlt).toBe(staticHead.ogImageAlt);
+        expect(staticHead.description?.length).toBeGreaterThan(50);
+
+        const graph = (staticHead.jsonLd as { '@graph': Array<{ '@type': string }> })['@graph'];
+        expect(graph.map((node) => node['@type'])).toEqual(route.schema);
+      }
+
+      await staticPage.goto('/404.html');
+      const staticNotFoundHead = await staticPage.evaluate(readHead);
+      await page.goto('/404.html');
+      await page.waitForLoadState('networkidle');
+      const clientNotFoundHead = await page.evaluate(readHead);
+      expect(clientNotFoundHead).toEqual(staticNotFoundHead);
+      expect(staticNotFoundHead.title).toBe('Page not found — Merouane Belmokhtar');
+      expect(staticNotFoundHead.robots).toBe('noindex, follow');
+      expect(staticNotFoundHead.jsonLd).toBeNull();
+    } finally {
+      await staticContext.close();
+    }
   });
 
   test('navigates to project routes and keeps route metadata in sync', async ({ page }) => {
@@ -168,9 +313,24 @@ test.describe('Portfolio content and navigation', () => {
 
       const next = page.getByRole('navigation', { name: 'Next case study' });
       await expect(next.locator('a')).toHaveAttribute('href', item.next);
-      await expect(page.getByRole('link', { name: 'Email me', exact: true })).toHaveAttribute(
+      const main = page.locator('main');
+      await expect(main.getByRole('link', { name: 'Email me', exact: true })).toHaveAttribute(
         'href',
         'mailto:jessemerouane@gmail.com',
+      );
+      await expect(main.getByRole('button', { name: 'Copy email address' })).toBeVisible();
+      await expect(main.getByRole('link', { name: 'Call +213 562 745 735' })).toHaveAttribute(
+        'href',
+        'tel:+213562745735',
+      );
+      await expect(main.getByRole('link', { name: 'Download CV (PDF)' })).toHaveAttribute(
+        'href',
+        '/documents/Merouane-Belmokhtar-CV.pdf',
+      );
+      const profiles = main.getByRole('navigation', { name: 'Profiles' });
+      await expect(profiles.getByRole('link', { name: /GitHub/ })).toHaveAttribute(
+        'href',
+        'https://github.com/Merouanos',
       );
     }
   });

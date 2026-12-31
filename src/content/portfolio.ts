@@ -198,13 +198,19 @@ export const wenariTraceSteps: WenariTraceStep[] = [
       src: '/images/wenari-screen-03.webp',
       width: 640,
       height: 1138,
-      alt: 'Wenari product artwork showing the log-a-spend screen and text, scan and tap entry options.',
+      alt: 'Wenari entry artwork showing three ways to log a spend: type, scan or tap.',
     },
   },
   {
     number: '02',
     title: 'API',
     summary: 'The API prepares an editable draft from the expense details.',
+    image: {
+      src: '/images/wenari-screen-08.webp',
+      width: 640,
+      height: 1138,
+      alt: 'Wenari exchange-rates artwork showing a USD to DZD conversion and a list of supported currencies.',
+    },
   },
   {
     number: '03',
@@ -214,13 +220,19 @@ export const wenariTraceSteps: WenariTraceStep[] = [
       src: '/images/wenari-screen-01.webp',
       width: 640,
       height: 1138,
-      alt: 'Wenari home screen artwork with a reminder to review unfinished transactions.',
+      alt: 'Wenari home artwork showing total balance, safe-to-spend and the AI entry field.',
     },
   },
   {
     number: '04',
     title: 'Save',
     summary: 'The confirmed expense joins your multi-account ledger.',
+    image: {
+      src: '/images/wenari-screen-02.webp',
+      width: 640,
+      height: 1138,
+      alt: 'Wenari spending-by-category artwork showing this month’s recorded expenses split across rent, dining, groceries and coffee.',
+    },
   },
 ];
 

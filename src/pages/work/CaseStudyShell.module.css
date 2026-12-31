@@ -251,6 +251,27 @@
   background: var(--color-primary-strong);
 }
 
+.closingDetails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1.25rem;
+  margin-top: 0.35rem;
+}
+
+.detailLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--color-primary);
+  font-size: 0.9375rem;
+  font-weight: 640;
+}
+
+.detailLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .socialNav {
   display: flex;
   flex-wrap: wrap;
