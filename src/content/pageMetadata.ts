@@ -1,4 +1,7 @@
 import { DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_ALT, SITE_NAME, SITE_URL } from '../lib/constants';
+import { MARKDOWN_MIRROR_PATHS } from './agentPaths';
+import { coreStack } from './capabilities';
+import { aboutBio, recruiterFaq } from './faq';
 import { getPortfolioProject, type PortfolioProject } from './portfolio';
 import { profile, socials } from './profile';
 
@@ -18,6 +21,8 @@ export interface PageMetadata {
   path: string;
   type: SeoType;
   image: PageImage;
+  /** Root-relative Markdown mirror of this route, when one is published. */
+  markdownPath?: string;
   noIndex?: boolean;
   jsonLd?: Record<string, unknown>;
 }
@@ -67,6 +72,23 @@ const personNode: Record<string, unknown> = {
     addressLocality: profile.location.city,
     addressCountry: 'DZ',
   },
+  worksFor: {
+    '@type': 'Organization',
+    name: 'Project 2042',
+  },
+  hasOccupation: {
+    '@type': 'Occupation',
+    name: profile.role,
+    occupationLocation: {
+      '@type': 'City',
+      name: profile.location.label,
+    },
+    skills: [...coreStack],
+  },
+  seeks: {
+    '@type': 'Demand',
+    name: profile.availability,
+  },
   knowsLanguage: [
     { '@type': 'Language', name: 'Arabic', alternateName: 'ar' },
     { '@type': 'Language', name: 'English', alternateName: 'en' },
@@ -84,11 +106,15 @@ const personNode: Record<string, unknown> = {
     'React Native',
     'Expo',
     'Node.js',
+    'Express',
     'PostgreSQL',
+    'Supabase',
+    'Cloudflare',
     'Product engineering',
     'Rust',
     'SWC',
   ],
+  disambiguatingDescription: aboutBio,
 };
 
 const websiteNode: Record<string, unknown> = {
@@ -116,8 +142,8 @@ interface ArticleOptions {
 }
 
 /** First commit day of the case-study pages and the latest content review. */
-const ARTICLE_PUBLISHED = '2026-12-29';
-const ARTICLE_MODIFIED = '2026-12-31';
+export const ARTICLE_PUBLISHED = '2026-12-29';
+export const ARTICLE_MODIFIED = '2026-12-31';
 
 function articleNode({
   path,
@@ -166,12 +192,26 @@ function breadcrumbNode(path: string, name: string): Record<string, unknown> {
 const homeDescription =
   'Merouane Belmokhtar builds full-stack products and keeps them running. See Wenari, production work at IndieKidz, ClimateCraft and open pull requests to Yak.';
 
+const faqNode: Record<string, unknown> = {
+  '@type': 'FAQPage',
+  '@id': `${SITE_URL}/#faq`,
+  mainEntity: recruiterFaq.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
+
 const homeMetadata: PageMetadata = {
   title: 'Merouane Belmokhtar — Full-Stack Product Engineer',
   description: homeDescription,
   path: '/',
   type: 'profile',
   image: defaultImage,
+  markdownPath: MARKDOWN_MIRROR_PATHS['/'],
   jsonLd: schemaGraph(
     personNode,
     websiteNode,
@@ -186,6 +226,7 @@ const homeMetadata: PageMetadata = {
       about: { '@id': PERSON_ID },
       mainEntity: { '@id': PERSON_ID },
     },
+    faqNode,
   ),
 };
 
@@ -219,6 +260,7 @@ const wenariMetadata: PageMetadata = {
   description: wenariDescription,
   path: '/work/wenari',
   type: 'article',
+  markdownPath: MARKDOWN_MIRROR_PATHS['/work/wenari'],
   image: routeOgImage(
     '/og/wenari.png',
     'Wenari case study by Merouane Belmokhtar — a money tracker built solo for web and Google Play.',
@@ -255,6 +297,7 @@ const occiboMetadata: PageMetadata = {
   description: occiboDescription,
   path: '/work/occibo',
   type: 'article',
+  markdownPath: MARKDOWN_MIRROR_PATHS['/work/occibo'],
   image: routeOgImage(
     '/og/occibo.png',
     'Occibo case study by Merouane Belmokhtar — smaller book export archives and production engineering at IndieKidz.',
@@ -293,6 +336,7 @@ const climateCraftMetadata: PageMetadata = {
   description: climateCraftDescription,
   path: '/work/climatecraft',
   type: 'article',
+  markdownPath: MARKDOWN_MIRROR_PATHS['/work/climatecraft'],
   image: routeOgImage(
     '/og/climatecraft.png',
     'ClimateCraft case study by Merouane Belmokhtar — a Minecraft climate mod with 400+ organic downloads.',
@@ -330,6 +374,7 @@ const yakMetadata: PageMetadata = {
   description: yakDescription,
   path: '/open-source/yak',
   type: 'article',
+  markdownPath: MARKDOWN_MIRROR_PATHS['/open-source/yak'],
   image: routeOgImage(
     '/og/yak.png',
     'Yak pull requests by Merouane Belmokhtar — Rust and SWC contributions to an open-source CSS-in-JS compiler.',

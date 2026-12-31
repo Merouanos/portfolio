@@ -25,6 +25,8 @@ npm run test:e2e
 npm run verify
 npm run screenshots
 npm run og
+npm run agents    # regenerate agent files in dist/ (normally part of build)
+npm run indexnow  # submit built URLs to IndexNow after deployment
 ```
 
 Playwright and the screenshot/OG scripts use the locally installed Microsoft Edge
@@ -52,8 +54,15 @@ is available. The visible content and links remain in the HTML when it is not.
 - Typed portfolio content in `src/content/portfolio.ts`, with detailed Wenari and Yak facts in
   `src/content/` and route metadata in `src/content/pageMetadata.ts`.
 - `scripts/prerender.mjs` renders the homepage, four case studies and a static 404 document.
+- `src/content/agentFiles.ts` and `scripts/generate-agent-files.mjs` generate `/llms.txt`,
+  `/llms-full.txt`, `/profile.json`, `/feed.xml` and Markdown mirrors at build time.
 - `scripts/og-template.html` and `scripts/generate-og.mjs` create the 1200×630 social card.
 - `e2e/` covers links, keyboard interaction, responsive layouts, no-JavaScript output and axe-core.
+
+## AI discovery
+
+Generated agent files, structured data, crawler policy and the post-deployment IndexNow/search
+console/profile checklist are documented in [`docs/ai-discoverability.md`](docs/ai-discoverability.md).
 
 ## Evidence and content notes
 

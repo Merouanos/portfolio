@@ -1,4 +1,20 @@
 User-agent: *
 Allow: /
 
+# Search, AI assistants and agents are welcome to read the public portfolio.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+User-agent: Amazonbot
+Allow: /
+
 Sitemap: https://merouanos.com/sitemap.xml

@@ -5,7 +5,13 @@ import {
   type SeoType,
 } from '../../content/pageMetadata';
 import { SITE_NAME, SITE_URL } from '../constants';
-import { INDEXABLE_ROBOTS, NOINDEX_ROBOTS, serializeJsonLd } from './renderSeoHead';
+import {
+  FEED_TITLE,
+  FEED_URL,
+  INDEXABLE_ROBOTS,
+  NOINDEX_ROBOTS,
+  serializeJsonLd,
+} from './renderSeoHead';
 
 export interface SeoProps {
   /** Route path used to look up canonical metadata from `pageMetadata`. */
@@ -40,6 +46,28 @@ function upsertCanonical(href: string): void {
     element = document.createElement('link');
     element.setAttribute('rel', 'canonical');
     document.head.appendChild(element);
+  }
+  element.setAttribute('href', href);
+}
+
+function upsertAlternateLink(type: string, title: string | null, href: string | null): void {
+  const existing = document.head.querySelector<HTMLLinkElement>(
+    `link[rel="alternate"][type="${type}"]`,
+  );
+  if (!href) {
+    existing?.remove();
+    return;
+  }
+  const element = existing ?? document.createElement('link');
+  if (!existing) {
+    element.setAttribute('rel', 'alternate');
+    element.setAttribute('type', type);
+    document.head.appendChild(element);
+  }
+  if (title) {
+    element.setAttribute('title', title);
+  } else {
+    element.removeAttribute('title');
   }
   element.setAttribute('href', href);
 }
@@ -88,6 +116,10 @@ export function Seo({
   };
   const resolvedJsonLd = jsonLd ?? page.jsonLd;
   const canonical = `${SITE_URL}${page.path}`;
+  const showAlternates = !resolvedNoIndex;
+  const markdownUrl =
+    showAlternates && page.markdownPath ? `${SITE_URL}${page.markdownPath}` : null;
+  const atomUrl = showAlternates ? FEED_URL : null;
   const jsonLdString = resolvedJsonLd ? serializeJsonLd(resolvedJsonLd) : null;
 
   useEffect(() => {
@@ -115,6 +147,8 @@ export function Seo({
     upsertMeta('name', 'twitter:image:alt', resolvedImage.alt);
 
     upsertCanonical(canonical);
+    upsertAlternateLink('text/markdown', null, markdownUrl);
+    upsertAlternateLink('application/atom+xml', FEED_TITLE, atomUrl);
     upsertJsonLd(jsonLdString);
   }, [
     resolvedTitle,
@@ -126,6 +160,8 @@ export function Seo({
     resolvedImage.height,
     resolvedImage.alt,
     canonical,
+    markdownUrl,
+    atomUrl,
     jsonLdString,
   ]);
 

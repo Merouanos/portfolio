@@ -1,14 +1,19 @@
 import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
+import { aboutBio, recruiterFaq } from '../content/faq';
 import { renderApp } from '../test/render';
 
-function jsonLdTypes(): string[] {
+function jsonLdNodes(): Array<Record<string, unknown>> {
   const script = document.getElementById('page-json-ld');
   const data = JSON.parse(script?.textContent ?? '{}') as {
     '@graph'?: Array<Record<string, unknown>>;
   };
-  return (data['@graph'] ?? []).map((node) => String(node['@type'] ?? ''));
+  return data['@graph'] ?? [];
+}
+
+function jsonLdTypes(): string[] {
+  return jsonLdNodes().map((node) => String(node['@type'] ?? ''));
 }
 
 describe('Application routing', () => {
@@ -80,6 +85,48 @@ describe('Application routing', () => {
     );
     expect(document.querySelector('meta[name="twitter:image:alt"]')?.getAttribute('content')).toBeTruthy();
     expect(jsonLdTypes()).toEqual(expect.arrayContaining(['Person', 'WebSite', 'ProfilePage']));
+    expect(jsonLdTypes()).toContain('FAQPage');
+
+    const markdownAlternate = document.querySelector<HTMLLinkElement>(
+      'link[rel="alternate"][type="text/markdown"]',
+    );
+    expect(markdownAlternate?.getAttribute('href')).toBe('https://merouanos.com/index.md');
+    const atomAlternate = document.querySelector<HTMLLinkElement>(
+      'link[rel="alternate"][type="application/atom+xml"]',
+    );
+    expect(atomAlternate?.getAttribute('href')).toBe('https://merouanos.com/feed.xml');
+    expect(atomAlternate?.getAttribute('title')).toBe('Merouane Belmokhtar — Case studies');
+
+    const person = jsonLdNodes().find((node) => node['@type'] === 'Person');
+    expect(person?.['disambiguatingDescription']).toBe(aboutBio);
+    expect(person?.['worksFor']).toEqual({ '@type': 'Organization', name: 'Project 2042' });
+    expect(person?.['hasOccupation']).toEqual(
+      expect.objectContaining({
+        '@type': 'Occupation',
+        name: 'Full-Stack Product Engineer',
+        skills: expect.arrayContaining(['TypeScript', 'React Native', 'PostgreSQL']),
+      }),
+    );
+    expect(person?.['seeks']).toEqual({
+      '@type': 'Demand',
+      name: 'Open to remote roles & B2B contracts',
+    });
+
+    expect(screen.getByRole('heading', { level: 2, name: 'About Merouane' })).toBeInTheDocument();
+    expect(screen.getAllByText(aboutBio)).toHaveLength(2);
+    expect(screen.getByRole('heading', { level: 3, name: 'Recruiter FAQ' })).toBeInTheDocument();
+    const faq = document.querySelector<HTMLElement>('#faq');
+    expect(faq).not.toBeNull();
+    expect(within(faq as HTMLElement).getByText('Who is Merouane Belmokhtar?')).toBeInTheDocument();
+    for (const item of recruiterFaq) {
+      expect(within(faq as HTMLElement).getByText(item.question)).toBeInTheDocument();
+      expect(within(faq as HTMLElement).getByText(item.answer)).toBeInTheDocument();
+    }
+    const faqNode = jsonLdNodes().find((node) => node['@type'] === 'FAQPage');
+    expect(
+      (faqNode?.['mainEntity'] as Array<{ name: string }>).map((item) => item.name),
+    ).toEqual(recruiterFaq.map((item) => item.question));
+
     expect(screen.getByRole('link', { name: 'Download CV' })).toHaveAttribute(
       'download',
       'Merouane-Belmokhtar-CV.pdf',
@@ -196,6 +243,18 @@ describe('Application routing', () => {
       'https://merouanos.com/og/wenari.png',
     );
     expect(jsonLdTypes()).toContain('SoftwareApplication');
+    await waitFor(() =>
+      expect(
+        document
+          .querySelector('link[rel="alternate"][type="text/markdown"]')
+          ?.getAttribute('href'),
+      ).toBe('https://merouanos.com/work/wenari.md'),
+    );
+    expect(
+      document
+        .querySelector('link[rel="alternate"][type="application/atom+xml"]')
+        ?.getAttribute('href'),
+    ).toBe('https://merouanos.com/feed.xml');
 
     await act(async () => {
       await router.navigate(-1);
@@ -212,6 +271,13 @@ describe('Application routing', () => {
       'profile',
     );
     expect(jsonLdTypes()).toContain('ProfilePage');
+    await waitFor(() =>
+      expect(
+        document
+          .querySelector('link[rel="alternate"][type="text/markdown"]')
+          ?.getAttribute('href'),
+      ).toBe('https://merouanos.com/index.md'),
+    );
   });
 
   it.each([
@@ -270,6 +336,16 @@ describe('Application routing', () => {
       expect(document.querySelector('meta[name="twitter:image"]')?.getAttribute('content')).toBe(
         `https://merouanos.com${ogImage}`,
       );
+      expect(
+        document
+          .querySelector('link[rel="alternate"][type="text/markdown"]')
+          ?.getAttribute('href'),
+      ).toBe(`https://merouanos.com${path}.md`);
+      expect(
+        document
+          .querySelector('link[rel="alternate"][type="application/atom+xml"]')
+          ?.getAttribute('href'),
+      ).toBe('https://merouanos.com/feed.xml');
       await waitFor(() => {
         expect(jsonLdTypes()).toEqual(
           expect.arrayContaining(['Person', 'WebSite', 'BreadcrumbList', schemaType]),
@@ -482,6 +558,12 @@ describe('Application routing', () => {
       'noindex, follow',
     );
     expect(document.getElementById('page-json-ld')).toBeNull();
+    expect(
+      document.querySelector('link[rel="alternate"][type="text/markdown"]'),
+    ).toBeNull();
+    expect(
+      document.querySelector('link[rel="alternate"][type="application/atom+xml"]'),
+    ).toBeNull();
     expect(screen.getByRole('link', { name: 'Back to the homepage' })).toHaveAttribute(
       'href',
       '/',

@@ -6,7 +6,7 @@
   "description": "Portfolio of Merouane Belmokhtar — Full-Stack Product Engineer.",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/prerender.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/prerender.mjs && node scripts/generate-agent-files.mjs",
     "preview": "node scripts/preview.mjs",
     "typecheck": "tsc --noEmit --pretty false",
     "lint": "eslint .",
@@ -16,6 +16,8 @@
     "verify": "npm run typecheck && npm run lint && npm run test && npm run build",
     "screenshots": "node scripts/capture.mjs",
     "prerender": "node scripts/prerender.mjs",
+    "agents": "node scripts/generate-agent-files.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "og": "node scripts/generate-og.mjs"
   },
   "dependencies": {
