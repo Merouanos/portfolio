@@ -1,10 +1,12 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { SITE_URL } from '../lib/constants';
 import { capabilityGroups, coreStack } from '../content/capabilities';
 import { documents } from '../content/documents';
 import { education, experience } from '../content/experience';
 import { sectionNav } from '../content/navigation';
 import { yakPullRequests, yakRepo } from '../content/openSource';
+import { getPageMetadata, PRERENDER_ROUTES } from '../content/pageMetadata';
 import { alsoBuilt, portfolioProjects, wenariTraceSteps } from '../content/portfolio';
 import { highlights, socials } from '../content/profile';
 import { principles } from '../content/principles';
@@ -128,8 +130,14 @@ describe('Portfolio content integrity', () => {
     expect(wenariTraceSteps).toHaveLength(4);
     expect(wenariTraceSteps.map((step) => step.title)).toEqual(['Enter', 'API', 'Review', 'Save']);
     for (const step of wenariTraceSteps) {
-      if (step.image) expect(existsSync(publicPath(step.image.src))).toBe(true);
+      expect(step.image, `${step.title} trace image`).toBeDefined();
+      if (!step.image) continue;
+      expect(existsSync(publicPath(step.image.src))).toBe(true);
+      expect(step.image.width).toBeGreaterThan(0);
+      expect(step.image.height).toBeGreaterThan(0);
+      expect(step.image.alt.trim().length).toBeGreaterThan(10);
     }
+    expect(new Set(wenariTraceSteps.map((step) => step.image?.src)).size).toBe(4);
 
     expect(alsoBuilt.map((item) => item.title)).toEqual(['AetherWatch', 'US client landing page']);
     expect(alsoBuilt.every((item) => item.links.length > 0)).toBe(true);
@@ -169,5 +177,79 @@ describe('Portfolio content integrity', () => {
     for (const href of external) {
       expect(href.startsWith('https://')).toBe(true);
     }
+  });
+});
+
+describe('SEO metadata and discovery', () => {
+  it('keeps complete, route-specific metadata and structured data for every indexable route', () => {
+    for (const route of PRERENDER_ROUTES) {
+      const metadata = getPageMetadata(route);
+      expect(metadata.path).toBe(route);
+      expect(metadata.title.length).toBeGreaterThan(15);
+      expect(metadata.description.length).toBeGreaterThan(50);
+      expect(metadata.noIndex).toBeUndefined();
+      expect(['website', 'article', 'profile']).toContain(metadata.type);
+      expect(metadata.image.src.startsWith(SITE_URL)).toBe(true);
+      expect(existsSync(publicPath(metadata.image.src.slice(SITE_URL.length)))).toBe(true);
+      expect(metadata.image.width).toBe(1200);
+      expect(metadata.image.height).toBe(630);
+      expect(metadata.image.alt.trim().length).toBeGreaterThan(20);
+
+      expect(metadata.jsonLd).toBeDefined();
+      const graph = (metadata.jsonLd as { '@graph': Array<{ '@type': string }> })['@graph'];
+      const types = graph.map((node) => node['@type']);
+      expect(types).toContain('Person');
+      expect(types).toContain('WebSite');
+      if (route === '/') {
+        expect(types).toContain('ProfilePage');
+        expect(types).not.toContain('Article');
+      } else {
+        expect(types).toContain('BreadcrumbList');
+        expect(types.some((type) => type === 'Article' || type === 'TechArticle')).toBe(true);
+      }
+    }
+
+    const wenariTypes = (
+      getPageMetadata('/work/wenari').jsonLd as { '@graph': Array<{ '@type': string }> }
+    )['@graph'].map((node) => node['@type']);
+    expect(wenariTypes).toContain('SoftwareApplication');
+    expect(wenariTypes).toContain('Article');
+
+    const occiboTypes = (
+      getPageMetadata('/work/occibo').jsonLd as { '@graph': Array<{ '@type': string }> }
+    )['@graph'].map((node) => node['@type']);
+    expect(occiboTypes).toContain('Article');
+
+    const climateTypes = (
+      getPageMetadata('/work/climatecraft').jsonLd as { '@graph': Array<{ '@type': string }> }
+    )['@graph'].map((node) => node['@type']);
+    expect(climateTypes).toContain('Article');
+    expect(climateTypes).toContain('SoftwareApplication');
+
+    const yakTypes = (
+      getPageMetadata('/open-source/yak').jsonLd as { '@graph': Array<{ '@type': string }> }
+    )['@graph'].map((node) => node['@type']);
+    expect(yakTypes).toContain('TechArticle');
+    expect(yakTypes).toContain('SoftwareSourceCode');
+    expect(yakTypes).not.toContain('Article');
+
+    const notFound = getPageMetadata('/missing-page');
+    expect(notFound.path).toBe('/404');
+    expect(notFound.noIndex).toBe(true);
+    expect(notFound.jsonLd).toBeUndefined();
+    expect(getPageMetadata('/404').noIndex).toBe(true);
+    expect(getPageMetadata('/work/wenari/').path).toBe('/work/wenari');
+  });
+
+  it('publishes robots.txt and a sitemap covering every indexable route', () => {
+    const robots = readFileSync('public/robots.txt', 'utf8');
+    expect(robots).toContain('User-agent: *');
+    expect(robots).toContain('Allow: /');
+    expect(robots).toContain('Sitemap: https://merouanos.com/sitemap.xml');
+
+    const sitemap = readFileSync('public/sitemap.xml', 'utf8');
+    const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
+    expect(locations).toEqual(PRERENDER_ROUTES.map((route) => `${SITE_URL}${route}`));
+    expect(sitemap).not.toContain('/404');
   });
 });

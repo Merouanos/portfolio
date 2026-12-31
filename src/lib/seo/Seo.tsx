@@ -1,17 +1,25 @@
 import { useEffect } from 'react';
-import { DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_ALT, SITE_NAME, SITE_URL } from '../constants';
+import {
+  getPageMetadata,
+  type PageImage,
+  type SeoType,
+} from '../../content/pageMetadata';
+import { SITE_NAME, SITE_URL } from '../constants';
+import { INDEXABLE_ROBOTS, NOINDEX_ROBOTS, serializeJsonLd } from './renderSeoHead';
 
 export interface SeoProps {
-  /** Page title without the site suffix — the suffix is appended automatically. */
-  title: string;
-  description: string;
-  /** Route path, e.g. `/work/wenari` or `/`. */
+  /** Route path used to look up canonical metadata from `pageMetadata`. */
   path: string;
+  /** Full document and share title override. */
+  title?: string;
+  description?: string;
   image?: string;
   imageAlt?: string;
-  type?: 'website' | 'article' | 'profile';
+  imageWidth?: number;
+  imageHeight?: number;
+  type?: SeoType;
   noIndex?: boolean;
-  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  jsonLd?: Record<string, unknown>;
 }
 
 const PAGE_JSON_LD_ID = 'page-json-ld';
@@ -36,18 +44,19 @@ function upsertCanonical(href: string): void {
   element.setAttribute('href', href);
 }
 
-function upsertRobots(content: string | null): void {
-  let element = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
-  if (content === null) {
-    element?.remove();
+function upsertJsonLd(value: string | null): void {
+  if (!value) {
+    document.getElementById(PAGE_JSON_LD_ID)?.remove();
     return;
   }
-  if (!element) {
-    element = document.createElement('meta');
-    element.setAttribute('name', 'robots');
-    document.head.appendChild(element);
+  let script = document.getElementById(PAGE_JSON_LD_ID) as HTMLScriptElement | null;
+  if (!script) {
+    script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.id = PAGE_JSON_LD_ID;
+    document.head.appendChild(script);
   }
-  element.setAttribute('content', content);
+  script.textContent = value;
 }
 
 /**
@@ -55,49 +64,70 @@ function upsertRobots(content: string | null): void {
  * into each route's static HTML during the production prerender step.
  */
 export function Seo({
+  path,
   title,
   description,
-  path,
-  image = DEFAULT_OG_IMAGE,
-  imageAlt = DEFAULT_OG_IMAGE_ALT,
-  type = 'website',
-  noIndex = false,
+  image,
+  imageAlt,
+  imageWidth,
+  imageHeight,
+  type,
+  noIndex,
   jsonLd,
 }: SeoProps) {
-  const fullTitle = path === '/' ? title : `${title} — ${SITE_NAME}`;
-  const canonical = `${SITE_URL}${path}`;
-  const jsonLdString = jsonLd ? JSON.stringify(jsonLd) : null;
+  const page = getPageMetadata(path);
+  const resolvedTitle = title ?? page.title;
+  const resolvedDescription = description ?? page.description;
+  const resolvedType = type ?? page.type;
+  const resolvedNoIndex = noIndex ?? page.noIndex ?? false;
+  const resolvedImage: PageImage = {
+    src: image ?? page.image.src,
+    width: imageWidth ?? page.image.width,
+    height: imageHeight ?? page.image.height,
+    alt: imageAlt ?? page.image.alt,
+  };
+  const resolvedJsonLd = jsonLd ?? page.jsonLd;
+  const canonical = `${SITE_URL}${page.path}`;
+  const jsonLdString = resolvedJsonLd ? serializeJsonLd(resolvedJsonLd) : null;
 
   useEffect(() => {
-    document.title = fullTitle;
+    document.title = resolvedTitle;
 
-    upsertMeta('name', 'description', description);
-    upsertMeta('property', 'og:title', fullTitle);
-    upsertMeta('property', 'og:description', description);
+    upsertMeta('name', 'description', resolvedDescription);
+    upsertMeta('name', 'robots', resolvedNoIndex ? NOINDEX_ROBOTS : INDEXABLE_ROBOTS);
+    upsertMeta('name', 'author', SITE_NAME);
+
+    upsertMeta('property', 'og:type', resolvedType);
+    upsertMeta('property', 'og:site_name', SITE_NAME);
+    upsertMeta('property', 'og:locale', 'en_GB');
     upsertMeta('property', 'og:url', canonical);
-    upsertMeta('property', 'og:type', type);
-    upsertMeta('property', 'og:image', image);
-    upsertMeta('property', 'og:image:alt', imageAlt);
-    upsertMeta('name', 'twitter:title', fullTitle);
-    upsertMeta('name', 'twitter:description', description);
-    upsertMeta('name', 'twitter:image', image);
-    upsertMeta('name', 'twitter:image:alt', imageAlt);
-    upsertCanonical(canonical);
-    upsertRobots(noIndex ? 'noindex, follow' : null);
+    upsertMeta('property', 'og:title', resolvedTitle);
+    upsertMeta('property', 'og:description', resolvedDescription);
+    upsertMeta('property', 'og:image', resolvedImage.src);
+    upsertMeta('property', 'og:image:width', String(resolvedImage.width));
+    upsertMeta('property', 'og:image:height', String(resolvedImage.height));
+    upsertMeta('property', 'og:image:alt', resolvedImage.alt);
 
-    if (jsonLdString) {
-      let script = document.getElementById(PAGE_JSON_LD_ID) as HTMLScriptElement | null;
-      if (!script) {
-        script = document.createElement('script');
-        script.type = 'application/ld+json';
-        script.id = PAGE_JSON_LD_ID;
-        document.head.appendChild(script);
-      }
-      script.textContent = jsonLdString;
-    } else {
-      document.getElementById(PAGE_JSON_LD_ID)?.remove();
-    }
-  }, [fullTitle, description, canonical, image, imageAlt, type, noIndex, jsonLdString]);
+    upsertMeta('name', 'twitter:card', 'summary_large_image');
+    upsertMeta('name', 'twitter:title', resolvedTitle);
+    upsertMeta('name', 'twitter:description', resolvedDescription);
+    upsertMeta('name', 'twitter:image', resolvedImage.src);
+    upsertMeta('name', 'twitter:image:alt', resolvedImage.alt);
+
+    upsertCanonical(canonical);
+    upsertJsonLd(jsonLdString);
+  }, [
+    resolvedTitle,
+    resolvedDescription,
+    resolvedType,
+    resolvedNoIndex,
+    resolvedImage.src,
+    resolvedImage.width,
+    resolvedImage.height,
+    resolvedImage.alt,
+    canonical,
+    jsonLdString,
+  ]);
 
   return null;
 }

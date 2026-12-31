@@ -32,8 +32,6 @@ export function YakCaseStudy() {
     <CaseStudyShell
       project={project}
       path="/open-source/yak"
-      seoTitle="Yak pull requests — Rust and SWC"
-      seoDescription="Two open Yak pull requests for default className handling and dynamic CSS selector diagnostics."
       projectRole="Open-source contributor"
       timeline="PRs opened 28–29 December 2026"
       eyebrow="Open source · Rust + SWC"

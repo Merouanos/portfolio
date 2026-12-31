@@ -5,12 +5,7 @@ import styles from './NotFoundPage.module.css';
 export default function NotFoundPage() {
   return (
     <>
-      <Seo
-        title="Page not found"
-        description="The page you were looking for isn’t in Merouane Belmokhtar’s portfolio."
-        path="/404"
-        noIndex
-      />
+      <Seo path="/404" />
       <section className={styles.section} aria-labelledby="notfound-title">
         <div className={`container ${styles.inner}`}>
           <p className={styles.code}>404</p>

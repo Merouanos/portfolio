@@ -28,8 +28,6 @@ export function WenariCaseStudy() {
     <CaseStudyShell
       project={project}
       path="/work/wenari"
-      seoTitle="Wenari — a money tracker built solo"
-      seoDescription="How Merouane Belmokhtar built Wenari, a money tracker for the web and Google Play, with React Native, Expo, Node.js, Express and PostgreSQL."
       projectRole="Founder and solo full-stack engineer"
       timeline="September 2026 — present"
       lede={wenariHero.lede}

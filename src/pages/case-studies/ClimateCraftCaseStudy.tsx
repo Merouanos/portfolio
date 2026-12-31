@@ -24,8 +24,6 @@ export function ClimateCraftCaseStudy() {
     <CaseStudyShell
       project={project}
       path="/work/climatecraft"
-      seoTitle="ClimateCraft — a Minecraft climate mod"
-      seoDescription="A Minecraft mod built solo for Project 2042, with a playable version in two weeks and 400+ organic downloads."
       projectRole="Sole developer · Project 2042"
       timeline="Product Engineer Intern, March–August 2026; Software and Systems Engineer since November 2026"
       lede={climateCraftHero.lede}
