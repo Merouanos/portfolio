@@ -4,6 +4,7 @@ import {
   prStatusVerifiedOn,
   yakApproach,
   yakCodeExamples,
+  yakMetrics,
   yakPullRequests,
   yakTakeaways,
 } from '../../content/openSource';
@@ -20,12 +21,6 @@ const getPullRequest = (number: number) => {
 };
 const defaultClassPr = getPullRequest(871);
 const dynamicSelectorPr = getPullRequest(872);
-const yakMetrics = [
-  { value: '2', label: 'open pull requests' },
-  { value: '4', label: 'fixture output modes in PR #871' },
-  { value: '47', label: 'parser tests added in PR #872' },
-  { value: '16', label: 'selector fixtures added in PR #872' },
-];
 
 export function YakCaseStudy() {
   return (

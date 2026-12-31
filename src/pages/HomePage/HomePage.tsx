@@ -8,6 +8,7 @@ import { WhatPeopleSay } from '../../features/recommendations/components/WhatPeo
 import { alsoBuilt, heroCopy, portfolioProjects } from '../../content/portfolio';
 import { highlights, profile, socials } from '../../content/profile';
 import { Seo } from '../../lib/seo/Seo';
+import { AboutFaq } from './AboutFaq';
 import styles from './HomePage.module.css';
 
 const projectById = (id: (typeof portfolioProjects)[number]['id']) => {
@@ -108,6 +109,8 @@ export default function HomePage() {
       <ExperienceSnapshot />
 
       <WhatPeopleSay />
+
+      <AboutFaq />
 
       <section className={styles.contactSection} id="contact" aria-labelledby="contact-title">
         <div className={`container ${styles.contact}`}>

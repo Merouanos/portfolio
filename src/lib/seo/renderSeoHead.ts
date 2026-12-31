@@ -1,9 +1,12 @@
+import { AGENT_FILE_PATHS } from '../../content/agentPaths';
 import type { PageMetadata } from '../../content/pageMetadata';
 import { SITE_NAME, SITE_URL } from '../constants';
 
 export const INDEXABLE_ROBOTS =
   'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 export const NOINDEX_ROBOTS = 'noindex, follow';
+export const FEED_TITLE = 'Merouane Belmokhtar — Case studies';
+export const FEED_URL = `${SITE_URL}${AGENT_FILE_PATHS.feed}`;
 
 export function escapeHtml(value: string): string {
   return value
@@ -33,6 +36,11 @@ export function renderSeoHead(metadata: PageMetadata): string {
   const image = escapeHtml(metadata.image.src);
   const imageAlt = escapeHtml(metadata.image.alt);
   const robots = metadata.noIndex ? NOINDEX_ROBOTS : INDEXABLE_ROBOTS;
+  const showAlternates = !metadata.noIndex;
+  const markdownUrl =
+    showAlternates && metadata.markdownPath
+      ? `${SITE_URL}${metadata.markdownPath}`
+      : null;
 
   const lines = [
     `<title>${title}</title>`,
@@ -40,6 +48,14 @@ export function renderSeoHead(metadata: PageMetadata): string {
     `<meta name="robots" content="${robots}" />`,
     `<meta name="author" content="${escapeHtml(SITE_NAME)}" />`,
     `<link rel="canonical" href="${escapeHtml(canonical)}" />`,
+    ...(markdownUrl
+      ? [`<link rel="alternate" type="text/markdown" href="${escapeHtml(markdownUrl)}" />`]
+      : []),
+    ...(showAlternates
+      ? [
+          `<link rel="alternate" type="application/atom+xml" title="${escapeHtml(FEED_TITLE)}" href="${escapeHtml(FEED_URL)}" />`,
+        ]
+      : []),
     '',
     `<meta property="og:type" content="${metadata.type}" />`,
     `<meta property="og:site_name" content="${escapeHtml(SITE_NAME)}" />`,

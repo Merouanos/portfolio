@@ -57,6 +57,15 @@ test.describe('Portfolio content and navigation', () => {
     await expect(page.getByText('Work you can open', { exact: true })).toHaveCount(0);
     await expect(page.getByRole('heading', { level: 2, name: 'About', exact: true })).toHaveCount(0);
 
+    await expect(page.getByRole('heading', { level: 2, name: 'About Merouane' })).toBeVisible();
+    const about = page.locator('#about');
+    await expect(about).toContainText('Merouane Belmokhtar is a Full-Stack Product Engineer');
+    await expect(about).toContainText('open to remote roles and B2B contracts');
+    const faq = page.locator('#faq');
+    await expect(faq.getByRole('heading', { level: 3, name: 'Recruiter FAQ' })).toBeVisible();
+    await expect(faq).toContainText('Who is Merouane Belmokhtar?');
+    await expect(faq).toContainText('Is Merouane Belmokhtar available for remote work?');
+
     const primaryNav = page.getByRole('navigation', { name: 'Primary' });
     await expect(primaryNav.getByRole('link', { name: /GitHub/ })).toBeVisible();
     await expect(primaryNav.getByRole('link', { name: /LinkedIn/ })).toBeVisible();
@@ -140,13 +149,15 @@ test.describe('Portfolio content and navigation', () => {
     const routes = [
       {
         path: '/',
+        markdownPath: '/index.md',
         title: 'Merouane Belmokhtar — Full-Stack Product Engineer',
         type: 'profile',
         image: 'https://merouanos.com/og-image.png',
-        schema: ['Person', 'WebSite', 'ProfilePage'],
+        schema: ['Person', 'WebSite', 'ProfilePage', 'FAQPage'],
       },
       {
         path: '/work/wenari',
+        markdownPath: '/work/wenari.md',
         title: 'Wenari — a money tracker built solo — Merouane Belmokhtar',
         type: 'article',
         image: 'https://merouanos.com/og/wenari.png',
@@ -154,6 +165,7 @@ test.describe('Portfolio content and navigation', () => {
       },
       {
         path: '/work/occibo',
+        markdownPath: '/work/occibo.md',
         title: 'Occibo — smaller book export archives — Merouane Belmokhtar',
         type: 'article',
         image: 'https://merouanos.com/og/occibo.png',
@@ -161,6 +173,7 @@ test.describe('Portfolio content and navigation', () => {
       },
       {
         path: '/work/climatecraft',
+        markdownPath: '/work/climatecraft.md',
         title: 'ClimateCraft — a Minecraft climate mod — Merouane Belmokhtar',
         type: 'article',
         image: 'https://merouanos.com/og/climatecraft.png',
@@ -168,6 +181,7 @@ test.describe('Portfolio content and navigation', () => {
       },
       {
         path: '/open-source/yak',
+        markdownPath: '/open-source/yak.md',
         title: 'Yak pull requests — Rust and SWC — Merouane Belmokhtar',
         type: 'article',
         image: 'https://merouanos.com/og/yak.png',
@@ -178,6 +192,15 @@ test.describe('Portfolio content and navigation', () => {
     const readHead = () => {
       const meta = (attribute: 'name' | 'property', key: string) =>
         document.head.querySelector(`meta[${attribute}="${key}"]`)?.getAttribute('content') ?? null;
+      const alternate = (type: string) => {
+        const link = document.head.querySelector(`link[rel="alternate"][type="${type}"]`);
+        return link
+          ? {
+              href: link.getAttribute('href'),
+              title: link.getAttribute('title'),
+            }
+          : null;
+      };
       const rawJsonLd = document.getElementById('page-json-ld')?.textContent ?? null;
       return {
         title: document.title,
@@ -187,6 +210,8 @@ test.describe('Portfolio content and navigation', () => {
         canonical: document
           .querySelector('link[rel="canonical"]')
           ?.getAttribute('href') ?? null,
+        markdownAlternate: alternate('text/markdown'),
+        atomAlternate: alternate('application/atom+xml'),
         ogType: meta('property', 'og:type'),
         ogSiteName: meta('property', 'og:site_name'),
         ogLocale: meta('property', 'og:locale'),
@@ -220,6 +245,14 @@ test.describe('Portfolio content and navigation', () => {
         expect(clientHead, `${route.path} prerendered vs client head`).toEqual(staticHead);
         expect(staticHead.title).toBe(route.title);
         expect(staticHead.canonical).toBe(`https://merouanos.com${route.path}`);
+        expect(staticHead.markdownAlternate).toEqual({
+          href: `https://merouanos.com${route.markdownPath}`,
+          title: null,
+        });
+        expect(staticHead.atomAlternate).toEqual({
+          href: 'https://merouanos.com/feed.xml',
+          title: 'Merouane Belmokhtar — Case studies',
+        });
         expect(staticHead.robots).toContain('index, follow');
         expect(staticHead.ogType).toBe(route.type);
         expect(staticHead.ogImage).toBe(route.image);
@@ -242,10 +275,94 @@ test.describe('Portfolio content and navigation', () => {
       expect(clientNotFoundHead).toEqual(staticNotFoundHead);
       expect(staticNotFoundHead.title).toBe('Page not found — Merouane Belmokhtar');
       expect(staticNotFoundHead.robots).toBe('noindex, follow');
+      expect(staticNotFoundHead.markdownAlternate).toBeNull();
+      expect(staticNotFoundHead.atomAlternate).toBeNull();
       expect(staticNotFoundHead.jsonLd).toBeNull();
     } finally {
       await staticContext.close();
     }
+  });
+
+  test('publishes agent-readable files, crawler policy and an IndexNow key', async ({
+    request,
+  }) => {
+    const llmsResponse = await request.get('/llms.txt');
+    expect(llmsResponse.status()).toBe(200);
+    expect(llmsResponse.headers()['content-type']).toContain('text/plain');
+    const llms = await llmsResponse.text();
+    expect(llms).toContain('# Merouane Belmokhtar — Full-Stack Product Engineer');
+    expect(llms).toContain('## About Merouane');
+    expect(llms).toContain('https://merouanos.com/llms-full.txt');
+    expect(llms).toContain('https://merouanos.com/profile.json');
+    expect(llms).toContain('https://merouanos.com/feed.xml');
+    expect(llms).toContain('https://merouanos.com/work/wenari.md');
+
+    const llmsFullResponse = await request.get('/llms-full.txt');
+    expect(llmsFullResponse.status()).toBe(200);
+    const llmsFull = await llmsFullResponse.text();
+    expect(llmsFull).toContain('# Merouane Belmokhtar — Full portfolio text');
+    expect(llmsFull).toContain('## Inside the app');
+    expect(llmsFull).toContain('## Asset exports: smaller archives');
+
+    const profileResponse = await request.get('/profile.json');
+    expect(profileResponse.status()).toBe(200);
+    expect(profileResponse.headers()['content-type']).toContain('application/json');
+    const profileData = (await profileResponse.json()) as {
+      name: string;
+      contact: { email: string; phone: string };
+      projects: Array<{ id: string }>;
+      faq: Array<{ question: string }>;
+    };
+    expect(profileData.name).toBe('Merouane Belmokhtar');
+    expect(profileData.contact.email).toBe('jessemerouane@gmail.com');
+    expect(profileData.contact.phone).toBe('+213 562 745 735');
+    expect(profileData.projects.map((project) => project.id)).toEqual([
+      'wenari',
+      'occibo',
+      'climatecraft',
+      'yak',
+    ]);
+    expect(profileData.faq.length).toBeGreaterThan(0);
+
+    const feedResponse = await request.get('/feed.xml');
+    expect(feedResponse.status()).toBe(200);
+    expect(feedResponse.headers()['content-type']).toContain('xml');
+    const feed = await feedResponse.text();
+    expect(feed).toContain('<feed xmlns="http://www.w3.org/2005/Atom">');
+    expect(feed).toContain('<id>https://merouanos.com/work/wenari</id>');
+    expect(feed).toContain('type="text/markdown"');
+
+    const mirrors: Array<[string, string]> = [
+      ['/index.md', 'https://merouanos.com/'],
+      ['/work/wenari.md', 'https://merouanos.com/work/wenari'],
+      ['/work/occibo.md', 'https://merouanos.com/work/occibo'],
+      ['/work/climatecraft.md', 'https://merouanos.com/work/climatecraft'],
+      ['/open-source/yak.md', 'https://merouanos.com/open-source/yak'],
+    ];
+    for (const [mirrorPath, canonical] of mirrors) {
+      const response = await request.get(mirrorPath);
+      expect(response.status(), mirrorPath).toBe(200);
+      expect(response.headers()['content-type'], mirrorPath).toContain('text/markdown');
+      const markdown = await response.text();
+      expect(markdown, mirrorPath).toContain(`canonical: "${canonical}"`);
+      expect(markdown, mirrorPath).toContain('## Contact');
+    }
+
+    const robotsResponse = await request.get('/robots.txt');
+    expect(robotsResponse.status()).toBe(200);
+    const robots = await robotsResponse.text();
+    expect(robots).toContain('User-agent: *');
+    expect(robots).toContain('Allow: /');
+    for (const crawler of ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'CCBot']) {
+      expect(robots, crawler).toContain(`User-agent: ${crawler}`);
+    }
+    expect(robots).not.toMatch(/^Disallow:/m);
+    expect(robots).toContain('Sitemap: https://merouanos.com/sitemap.xml');
+
+    const key = '459f1e99a70a611c0001d5f578c66b75';
+    const keyResponse = await request.get(`/${key}.txt`);
+    expect(keyResponse.status()).toBe(200);
+    expect((await keyResponse.text()).trim()).toBe(key);
   });
 
   test('navigates to project routes and keeps route metadata in sync', async ({ page }) => {
@@ -526,6 +643,14 @@ test.describe('JavaScript-off rendering', () => {
       );
       await expect(page.locator('main')).not.toBeEmpty();
     }
+
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 2, name: 'About Merouane' })).toBeVisible();
+    await expect(page.locator('#faq')).toContainText('Who is Merouane Belmokhtar?');
+    await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveAttribute(
+      'href',
+      'https://merouanos.com/index.md',
+    );
 
     await context.close();
   });
